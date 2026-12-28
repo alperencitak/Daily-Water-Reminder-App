@@ -1,0 +1,26 @@
+{
+  "name": "bob-api",
+  "private": true,
+  "type": "module",
+  "description": "AI and entitlement backend for Daily Water Reminder (Cloudflare Worker).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply bob --local",
+    "db:remote": "wrangler d1 migrations apply bob --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "mock": "node test/mock-ai.mjs",
+    "local": "node test/local.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

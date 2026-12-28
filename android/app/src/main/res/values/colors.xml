@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same as the page colour in theme.dart, so the app opens without a flash. -->
+    <color name="launch">#F4F5FC</color>
+    <color name="widget_air">#0B1024</color>
+    <color name="widget_soft">#D3D9F5</color>
+</resources>

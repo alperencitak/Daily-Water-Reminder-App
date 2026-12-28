@@ -1,7 +1,9 @@
-Sürüm 4.0 ile uygulama yepyeni!
-• Baştan tasarlandı, daha akıcı ve hızlı
-• Uyanma ve yatma saatin arasında daha akıllı hatırlatmalar
-• Bildirimden doğrudan su kaydı
-• Haftalık grafik ve seri takibiyle geçmiş
-• Koyu tema
-• Yeni Bob, artık yüz ifadeleriyle
+Sürüm 5.0: baştan aşağı yeni tasarım.
+• Bob artık bir balık. Sen içtikçe suyu dolar
+• Haftalık plan: spor yaptığın günlerde hedefin kendiliğinden artar
+• Haftalık ve aylık analiz, sana özel su planı
+• Yeni Özellikler sekmesi: adım sayar, hareket ve göz molası, fazlası
+• Dili ayarlardan seçebilirsin
+• Eski esprili hatırlatmalar duruyor, yenileri eklendi
+• Bob Plus: her hafta yapay zekâ analizi, reklamsız
+Kayıtların ve serin seninle geliyor.

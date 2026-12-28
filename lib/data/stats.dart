@@ -28,29 +28,21 @@ class WaterStats {
       for (final d in history)
         if (d.goalMet) d.date,
     };
+    DateTime before(DateTime d) => DateTime(d.year, d.month, d.day - 1);
 
     var current = 0;
-    var cursor = metDays.contains(today)
-        ? today
-        : DateTime(today.year, today.month, today.day - 1);
+    var cursor = metDays.contains(today) ? today : before(today);
     while (metDays.contains(cursor)) {
       current++;
-      cursor = DateTime(cursor.year, cursor.month, cursor.day - 1);
+      cursor = before(cursor);
     }
 
     var best = 0;
     var run = 0;
     DateTime? previous;
     for (final d in history) {
-      if (!d.goalMet) {
-        run = 0;
-        previous = d.date;
-        continue;
-      }
-      final consecutive =
-          previous != null &&
-          DateTime(previous.year, previous.month, previous.day + 1) == d.date;
-      run = consecutive && run > 0 ? run + 1 : 1;
+      if (!d.goalMet) continue;
+      run = previous == before(d.date) ? run + 1 : 1;
       if (run > best) best = run;
       previous = d.date;
     }

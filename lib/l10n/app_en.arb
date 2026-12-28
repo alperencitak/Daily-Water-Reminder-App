@@ -2,62 +2,25 @@
   "@@locale": "en",
   "appTitle": "Daily Water Reminder",
   "navToday": "Today",
-  "navHistory": "History",
+  "navAnalysis": "Analysis",
+  "navFeatures": "Features",
   "navSettings": "Settings",
-  "goalOf": "of {goal} ml",
-  "@goalOf": {
-    "placeholders": {
-      "goal": {
-        "type": "int"
-      }
-    }
-  },
-  "remaining": "{ml} ml to go",
-  "@remaining": {
-    "placeholders": {
-      "ml": {
-        "type": "int"
-      }
-    }
-  },
-  "goalReached": "Goal reached! 🎉",
-  "glassesProgress": "{count} / {total} glasses",
-  "@glassesProgress": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "addWater": "Add water",
-  "customAmount": "Custom",
-  "customAmountTitle": "How much did you drink?",
+  "ok": "OK",
+  "close": "Close",
+  "save": "Save",
   "undo": "Undo",
-  "added": "+{ml} ml added",
-  "@added": {
-    "placeholders": {
-      "ml": {
-        "type": "int"
-      }
-    }
-  },
-  "todayLog": "Today's log",
-  "noEntriesYet": "No water logged yet today. Bob is waiting! 💧",
-  "deleteEntry": "Entry deleted",
-  "nextReminder": "Next reminder at {time}",
-  "@nextReminder": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "remindersOff": "Reminders are off",
-  "remindersDoneToday": "No more reminders today",
-  "streakDays": "{count, plural, =0{No streak yet} =1{1 day streak} other{{count} day streak}}",
+  "skip": "Skip",
+  "notNow": "Not now",
+  "resume": "Resume",
+  "continueLabel": "Continue",
+  "offLabel": "Off",
+  "notSet": "Not set",
+  "aiLabel": "AI",
+  "greetMorning": "Good morning",
+  "greetAfternoon": "Good afternoon",
+  "greetEvening": "Good evening",
+  "greetNight": "Good night",
+  "streakDays": "{count, plural, =1{1 day} other{{count} days}}",
   "@streakDays": {
     "placeholders": {
       "count": {
@@ -65,70 +28,677 @@
       }
     }
   },
-  "last7Days": "Last 7 days",
-  "statAverage": "Daily average",
-  "statBestStreak": "Best streak",
-  "statCurrentStreak": "Current streak",
-  "statGoalDays": "Goals in 30 days",
-  "daysUnit": "{count, plural, =1{1 day} other{{count} days}}",
-  "@daysUnit": {
+  "notificationsBlocked": "Notifications are off. Tap to allow them, so your reminders can reach you.",
+  "tankGoal": "Goal {amount}",
+  "@tankGoal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tankLeft": "{amount} to go",
+  "@tankLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tankFirst": "Waiting for the first glass",
+  "tankGlasses": "{count, plural, =1{About one glass} other{About {count} glasses}}",
+  "@tankGlasses": {
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "pastDays": "Past days",
-  "noHistory": "Your history will appear here once you start logging water.",
-  "sectionGoal": "Daily goal",
-  "calculateCardTitle": "Calculate your daily water needs",
-  "weight": "Weight",
-  "selectDailyActivity": "Select your daily activity level:",
-  "activity1": "I move little during the day",
-  "activity2": "I move a lot during the day",
-  "activity3": "I do light sports",
-  "activity4": "I do heavy sports",
-  "chooseOneActivity": "Choose one activity!",
-  "enterValidWeight": "Enter a valid weight (30-170 kg)!",
-  "calculate": "Calculate",
-  "calculatedResult": "{ml} ml/day",
-  "@calculatedResult": {
+  "tankFull": "The tank is full",
+  "tankFullNote": "Anything more is up to you",
+  "tankSemantics": "You drank {total} today. Goal {goal}. {pace}. {title}. {note}.",
+  "@tankSemantics": {
     "placeholders": {
-      "ml": {
+      "total": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      },
+      "pace": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "paceDone": "Goal reached",
+  "paceBehind": "{amount} behind",
+  "@paceBehind": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paceAhead": "{amount} ahead",
+  "@paceAhead": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paceOn": "Right on track",
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
         "type": "int"
       }
     }
   },
-  "useAsGoal": "Use as my goal",
-  "manuallySetWaterQuantity": "Manually set the amount of water per day",
-  "enterValue": "Enter value (ml)",
-  "invalidGoal": "Enter a value between 900 and 6120 ml",
-  "set": "SET",
-  "goalUpdated": "Daily goal set to {ml} ml",
-  "@goalUpdated": {
+  "durationHours": "{hours} h",
+  "@durationHours": {
     "placeholders": {
-      "ml": {
+      "hours": {
         "type": "int"
       }
     }
   },
-  "currentGoal": "Current goal: {ml} ml",
-  "@currentGoal": {
+  "durationBoth": "{hours} h {minutes} min",
+  "@durationBoth": {
     "placeholders": {
-      "ml": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
         "type": "int"
       }
     }
   },
-  "cupSize": "Default glass size",
+  "added": "{amount} added",
+  "@added": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "entryDeleted": "Entry deleted",
+  "slowDownTitle": "Slow down a little",
+  "slowDownBody": "That is more than a litre within an hour, faster than your body can handle. Take a break before the next glass.",
+  "amountTitle": "How much did you drink?",
+  "editEntry": "Edit entry",
+  "timeLabel": "Time",
+  "nowLabel": "Now",
+  "addAmount": "Add {amount}",
+  "@addAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteLabel": "Delete",
+  "customAmount": "Other amount",
+  "otherAmount": "Enter another amount",
+  "flowTitle": "How your day flows",
+  "flowDrunk": "You drank",
+  "flowPace": "Goal pace",
+  "logTitle": "Today's log",
+  "logTitlePlain": "Entries",
+  "noEntriesYet": "Nothing yet. The first glass is the easiest.",
+  "goalToday": "Today's goal",
+  "goalHint": "A workout, hot weather or a long day? Raise your goal to match.",
+  "goalUsual": "Your usual goal",
+  "goalCapped": "No more than {amount} is added to a day.",
+  "@goalCapped": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalAdd": "Add to today",
+  "goalRaised": "Today's goal is now {amount}",
+  "@goalRaised": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "extraPlanned": "From your weekly plan",
+  "extraOnce": "Today only",
+  "extraSteps": "Your steps",
+  "extraHeat": "Warm weather",
+  "extraSkipped": "Not today",
+  "removeLabel": "Remove",
+  "onceTitle": "What's different today?",
+  "onceBody": "This raises today's goal only.",
+  "onceAdd": "Add {amount} to the goal",
+  "@onceAdd": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "weekPlan": "Weekly plan",
+  "weekEmptyTitle": "A goal that fits your week",
+  "weekEmptyBody": "Add what you do every week. The goal goes up by itself on those days.",
+  "weekActiveDays": "{count, plural, =1{1 active day a week} other{{count} active days a week}}",
+  "@weekActiveDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekExtra": "Those days have a higher goal: {amount} more water a week in total.",
+  "@weekExtra": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "weekActivities": "Your activities",
+  "weekFreeLimit": "The free version holds {count, plural, =1{1 activity} other{{count} activities}}.",
+  "@weekFreeLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityAdd": "Add an activity",
+  "activityEdit": "Edit activity",
+  "activityDays": "Which days?",
+  "activityEffort": "How hard is it?",
+  "effortEasy": "Light",
+  "effortMedium": "Moderate",
+  "effortHard": "Hard",
+  "activityTime": "Start time",
+  "activityTimeBody": "Get a reminder to drink before and after it.",
+  "activityTimeVaries": "Varies",
+  "activityExtra": "Added to the goal of that day",
+  "autoTitle": "Raise it automatically",
+  "autoSteps": "Follow my steps",
+  "autoStepsBody": "After {steps} steps, every 1,000 more add {amount}.",
+  "@autoStepsBody": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "autoHeat": "Follow the weather",
+  "autoHeatBody": "The goal goes up on days warmer than 24 °C (75 °F).",
+  "heatToday": "Up to {degrees}° today",
+  "@heatToday": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "heatLoading": "Checking the forecast",
+  "heatFailed": "Couldn't get the forecast. Tap to try again.",
+  "heatCity": "City",
+  "heatCityBody": "Only the temperature of the city you pick is looked up. No location permission needed.",
+  "heatCityChoose": "Choose",
+  "searchCity": "Search for a city",
+  "noCity": "No city with that name.",
+  "weatherCredit": "Based on data from MET Norway",
+  "moreTitle": "More than water",
+  "moreBody": "Step counter, movement breaks, eye breaks and more. Turn on what you like.",
+  "nextReminder": "Next reminder {time}",
+  "@nextReminder": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderByPlan": "From your water plan",
+  "reminderEvery": "Every {minutes} minutes",
+  "@reminderEvery": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersOff": "Reminders are off",
+  "remindersOffBody": "Tap to turn them on",
+  "remindersPaused": "Reminders are paused",
+  "pausedUntil": "Back at {time}",
+  "@pausedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pausedUntilTomorrow": "Back tomorrow",
+  "remindersDone": "That's it for today",
+  "remindersDoneBody": "No more reminders",
+  "nextTomorrow": "Next one tomorrow at {time}",
+  "@nextTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseTitle": "Pause reminders",
+  "pauseBody": "For a meeting, a film or a nap.",
+  "pauseHours": "{hours, plural, =1{1 hour} other{{hours} hours}}",
+  "@pauseHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseTomorrow": "Until tomorrow",
+  "breaksCount": "{count, plural, =1{1 break} other{{count} breaks}}",
+  "@breaksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noMoreToday": "No more today",
+  "nextAt": "Next at {time}",
+  "@nextAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todayLower": "today",
+  "hoursShort": "{hours} h",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "fastOf": "goal {hours} hours",
+  "@fastOf": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresBody": "Turn on what suits you and leave the rest off. What you turn on shows up under Today.",
+  "featuresBreaks": "Breaks",
+  "featuresTrack": "Tracking",
+  "openSettings": "Open settings",
+  "lastDays": "Last 7 days",
+  "startNow": "Start now",
+  "pauseLabel": "Pause",
   "sectionReminders": "Reminders",
-  "reminderNotifications": "Reminder notifications",
-  "reminderNotificationsDesc": "Regular reminders throughout the day",
-  "wakeTime": "Start (wake up)",
-  "sleepTime": "End (bed time)",
-  "interval": "Remind every",
-  "intervalAuto": "Automatic ({minutes} min)",
-  "@intervalAuto": {
+  "remindMe": "Remind me",
+  "perDay": "{count, plural, =1{1 reminder a day} other{{count} reminders a day}}",
+  "@perDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timesADay": "{count} a day",
+  "@timesADay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "howOften": "How often?",
+  "betweenHours": "Between",
+  "fromTime": "From",
+  "toTime": "To",
+  "breakDoneTitle": "Nice break",
+  "breakDoneBody": "A glass of water goes well with it.",
+  "moveHero": "Move for two minutes",
+  "moveHeroBody": "Six easy moves. Standing up, at the office, without breaking a sweat.",
+  "eyesHero": "Rest your eyes",
+  "eyesHeroBody": "Every 20 minutes, look 6 metres (20 feet) away for 20 seconds.",
+  "stepsDenied": "To count your steps, allow physical activity in the app's settings.",
+  "stepsUnsupported": "This phone has no step counter, or its Google Play services are out of date.",
+  "ofSteps": "of {goal} steps",
+  "@ofSteps": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "distance": "Distance",
+  "energy": "Energy burned",
+  "hourUnit": "h",
+  "activeHours": "Active hours",
+  "stepsByHour": "By hour",
+  "stepsCount": "{count, plural, =1{1 step} other{{count} steps}}",
+  "@stepsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "stepGoal": "Step goal",
+  "stepsStarted": "Counting has started. Your steps show up here a few minutes later.",
+  "stepsNote": "Your phone counts the steps, no account needed. Distance and energy are estimates.",
+  "startLabel": "Start",
+  "durationLabel": "Duration",
+  "breathNote": "If you feel dizzy, stop and breathe normally.",
+  "wellDone": "Well done",
+  "getReady": "Get ready",
+  "breatheIn": "Breathe in",
+  "breatheOut": "Breathe out",
+  "breatheHold": "Hold",
+  "weightNone": "No entries yet",
+  "weightNoneBody": "Add your first weight and follow the trend here.",
+  "weightMore": "Trend chart, 30-day change and target weight",
+  "weightToday": "Your weight today",
+  "weightAdd": "Add weight",
+  "last7Days": "Last 7 days",
+  "last30Days": "Last 30 days",
+  "toTarget": "To target",
+  "weightTarget": "Target weight",
+  "goalFits": "Your water goal fits your weight",
+  "goalOff": "Your water goal could use an update",
+  "goalRange": "For this weight, {low} to {high} is a good range.",
+  "@goalRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "vitaminAdd": "Add a vitamin",
+  "vitaminsNone": "None added yet",
+  "vitaminsDone": "All taken",
+  "vitaminsEmpty": "Your list is empty",
+  "vitaminsEmptyBody": "Add the vitamins or supplements you take and get a reminder on time.",
+  "vitaminHint": "For example vitamin D",
+  "remindAt": "Remind me at",
+  "takenCount": "{count} taken",
+  "@takenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vitaminsNote": "This only reminds you. Ask your doctor what to take.",
+  "vitaminsMore": "The free version keeps track of one vitamin.",
+  "fastStart": "Start fast",
+  "fastEnd": "End fast",
+  "fastReady": "Start when you're ready",
+  "fastReached": "Goal reached",
+  "fastLeft": "{duration} to go",
+  "@fastLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "fastStarted": "Started",
+  "fastGoalAt": "Goal",
+  "fastHistory": "Past fasts",
+  "fastNote": "Water is fine during intermittent fasting. If you are pregnant, have diabetes or take medication, talk to your doctor first.",
+  "fastMore": "The free version has the 12-hour fast and your last two entries.",
+  "unlockPlus": "Unlock with Plus",
+  "aiOffline": "You're offline. This summary was made on your phone.",
+  "aiDailyLimit": "You've used today's AI requests. This summary was made on your phone.",
+  "aiDeclined": "The AI didn't answer this request. This summary was made on your phone.",
+  "aiTrialOver": "This month's free use is gone. This summary was made on your phone.",
+  "aiFreeMonthly": "Free once a month",
+  "aiFreeAgain": "You've used this month's free one. Next: {date}",
+  "@aiFreeAgain": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aiUnavailable": "The AI can't be reached right now. This summary was made on your phone.",
+  "consentTitle": "Know what is sent",
+  "consentBody": "For an analysis, a summary of your water log, the activities in your weekly plan, the photo you choose and any wishes you type go to our server and from there to our AI provider, Anthropic. Your daily step count is added if the step counter is on. Your name is never sent. AI can make mistakes.",
+  "consentAccept": "Agree and continue",
+  "privacyPolicy": "Privacy policy",
+  "week": "Week",
+  "month": "Month",
+  "thisWeek": "This week",
+  "lastWeek": "Last week",
+  "earlier": "Earlier",
+  "later": "Later",
+  "insightsTitle": "Worth noticing",
+  "toolsTitle": "Tools",
+  "aiWeekTitle": "Your week, analysed",
+  "aiMonthTitle": "Your month, analysed",
+  "aiBody": "Looks at {count, plural, =1{1 entry} other{{count} entries}}, finds your patterns and suggests changes you can apply with one tap.",
+  "@aiBody": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "aiTooEarly": "An analysis needs at least {days} full days of entries.",
+  "@aiTooEarly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "analyseWeek": "Analyse the week",
+  "analyseMonth": "Analyse the month",
+  "byPhone": "Made on your phone",
+  "readAll": "Read all",
+  "working1": "Reading your entries",
+  "working2": "Looking for patterns",
+  "working3": "Preparing suggestions",
+  "daysTitle": "Days",
+  "calendarBody": "The fuller the box, the closer to your goal. Tap a day for details.",
+  "goalDaysOf": "Goal reached on {reached} of {days} days",
+  "@goalDaysOf": {
+    "placeholders": {
+      "reached": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "tapADay": "Tap a day for details",
+  "statAverage": "Daily average",
+  "versusBefore": "{percent} vs. before",
+  "@versusBefore": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statGoalDays": "Days on goal",
+  "daysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statStreak": "Streak. Best is {best}",
+  "@statStreak": {
+    "placeholders": {
+      "best": {
+        "type": "int"
+      }
+    }
+  },
+  "statTotal": "Total",
+  "scoreTitle": "Hydration score",
+  "scoreBody": "Out of 100, from three things.",
+  "scoreGoal": "Goal",
+  "scoreGoalBody": "How much of your daily goal you drink",
+  "scoreRegular": "Spread",
+  "scoreRegularBody": "The longest gap between glasses",
+  "scoreSteady": "Consistency",
+  "scoreSteadyBody": "How alike your days are",
+  "scoreUnit": "points",
+  "hoursTitle": "When you drink",
+  "hoursPeak": "Mostly between {from} and {to}",
+  "@hoursPeak": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "addToDay": "Add to this day",
+  "noEntriesDay": "No entries on this day.",
+  "weekReport": "Weekly analysis",
+  "monthReport": "Monthly analysis",
+  "analyseAgain": "Analyse again",
+  "findingsTitle": "Findings",
+  "nextTitle": "What to do next",
+  "writtenAt": "Written {time}",
+  "@writtenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "disclaimer": "General information, not medical advice.",
+  "flagText": "Wrong or inappropriate? Report it",
+  "flagDone": "Thank you, we'll look into it.",
+  "flagFailed": "Couldn't send it. Please try again later.",
+  "adviceGoal": "Set goal to {amount}",
+  "@adviceGoal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adviceInterval": "Remind me every {minutes} minutes",
+  "@adviceInterval": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "adviceQuiet": "Go quiet {minutes} min before bed",
+  "@adviceQuiet": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "advicePlan": "Make a water plan",
+  "apply": "Apply",
+  "applied": "Applied",
+  "planTitle": "Personal water plan",
+  "planBody": "A plan for your day, hour by hour",
+  "planActive": "Your plan is active",
+  "planUse": "Use this plan",
+  "planUsed": "Your reminders now follow the plan",
+  "planSummary": "{count, plural, =1{1 glass} other{{count} glasses}}, {amount} in total",
+  "@planSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planChange": "Change my wishes",
+  "planWorking": "Preparing your plan",
+  "planHeadline": "What are your days like?",
+  "planIntro": "Based on your log, your bedtime and the wishes below.",
+  "planHint": "For example: meetings at noon, workout in the evening",
+  "planCreate": "Create plan",
+  "planCreateNew": "Create a new plan",
+  "planCurrent": "Your current plan",
+  "planDrop": "Stop using the plan",
+  "wishDesk": "I sit at a desk",
+  "wishNight": "No waking up at night",
+  "wishNoon": "I forget around noon",
+  "wishShift": "I work shifts",
+  "measureTitle": "Measure your glass",
+  "measureBody": "Take a photo and find out how much it holds",
+  "measureHow": "Photograph the empty glass or bottle from the side, with all of it in view.",
+  "measureWorking": "Measuring",
+  "measureNotFound": "I couldn't find a glass or bottle in the photo. Try a closer shot.",
+  "measureUnavailable": "Measuring isn't available right now.",
+  "measureUnsure": "A rough estimate. Adjust it if needed.",
+  "photoFailed": "The photo couldn't be opened.",
+  "takePhoto": "Take a photo",
+  "fromGallery": "Choose from gallery",
+  "saveAsCup": "Save as my glass",
+  "cupSaved": "Your glass is now {amount}",
+  "@cupSaved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyGoal": "Daily goal",
+  "goalCalcTitle": "Work it out for me",
+  "suggested": "Suggested",
+  "useThis": "Use this",
+  "goalNote": "A rule of thumb based on weight and activity. If you are pregnant or have a kidney or heart condition, follow your doctor's advice.",
+  "weight": "Weight",
+  "activityLevel": "How active are your days?",
+  "activity1": "Mostly sitting",
+  "activity2": "Some movement",
+  "activity3": "On my feet",
+  "activity4": "Regular workouts",
+  "waterReminders": "Water reminders",
+  "whenTitle": "When",
+  "awakeHours": "Your waking hours",
+  "wakeTime": "Wake up",
+  "sleepTime": "Bedtime",
+  "autoLabel": "Auto",
+  "autoBody": "Based on your goal and glass: every {minutes} minutes right now.",
+  "@autoBody": {
     "placeholders": {
       "minutes": {
         "type": "int"
@@ -143,27 +713,223 @@
       }
     }
   },
-  "stopWhenGoalReached": "Stop for the day when goal is reached",
-  "smartSnooze": "Skip a reminder if I just drank",
-  "testNotification": "Send a test notification",
-  "notificationsBlocked": "Notifications are blocked. Tap to allow them so reminders can reach you.",
-  "openSettings": "Open settings",
-  "remindersPerDay": "{count} reminders per day",
-  "@remindersPerDay": {
+  "quietBeforeBed": "Quiet before bed",
+  "quietBody": "Moves your glasses earlier in the day, so you sleep through.",
+  "onTime": "Right on time",
+  "onTimeBody": "To save battery, Android may hold a reminder back for over half an hour. Turn this on to get it on the minute.",
+  "toneTitle": "Tone",
+  "toneFunny": "Funny",
+  "tonePlain": "Plain",
+  "toneCoach": "Coach",
+  "smartTitle": "Smart behaviour",
+  "stopAtGoal": "Stop once the goal is reached",
+  "skipAfterDrink": "Skip if I just drank",
+  "saveStreak": "Warn me in the evening if my streak is at risk",
+  "analysisReminder": "Tell me when an analysis is ready",
+  "analysisReminderBody": "On Mondays and on the first of the month",
+  "notifChannelName": "Water reminders",
+  "notifChannelDesc": "Reminders to drink water during the day.",
+  "notifExtrasName": "Breaks and tracking",
+  "notifExtrasDesc": "Reminders for movement, eyes, vitamins and fasting.",
+  "notifAnalysisName": "Analyses",
+  "notifAnalysisDesc": "When a weekly or monthly analysis is ready.",
+  "notifTitle": "Time for water",
+  "notifPlanTitle": "Next glass: {amount}",
+  "@notifPlanTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMorningTitle": "Good morning",
+  "notifMorningBody": "Start the day with a glass of water.",
+  "notifStreakTitle": "Your {count}-day streak could end today",
+  "@notifStreakTitle": {
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
+  "notifStreakBody": "There's still time to reach your goal.",
+  "notifBeforeTitle": "Coming up: {activity}",
+  "@notifBeforeTitle": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBeforeBody": "A glass of water before you start will do you good.",
+  "notifAfterTitle": "{activity} done?",
+  "@notifAfterTitle": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAfterBody": "Put back what you lost. Today's goal has {amount} extra for it.",
+  "@notifAfterBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifActionDrink": "I drank {amount}",
+  "@notifActionDrink": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifActionSnooze": "In 15 min",
+  "notifActionDone": "Done",
+  "notifActionTaken": "Taken",
+  "notifVitaminBody": "It's time to take it.",
+  "notifFastTitle": "{hours} hours done",
+  "@notifFastTitle": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "notifFastBody": "You reached your fasting goal. A glass of water is a good first step.",
+  "notifWeekTitle": "Your weekly analysis is ready",
+  "notifWeekBody": "See how last week went.",
+  "notifMonthTitle": "Your monthly analysis is ready",
+  "notifMonthBody": "See how last month went.",
+  "plusName": "Bob Plus",
+  "plusTeaser": "Every analysis, every feature, no ads",
+  "plusActive": "You're a Plus member",
+  "plusActiveBody": "Everything is unlocked. Thank you for your support.",
+  "plusWelcome": "Welcome aboard",
+  "plusHeadline": "Let your data guide you",
+  "plusHeadlineNoAi": "Take care of your whole day",
+  "plusAnalysis": "Weekly and monthly analysis",
+  "plusAnalysisBody": "AI finds your patterns and suggests changes you apply with one tap.",
+  "plusPlan": "Personal water plan",
+  "plusPlanBody": "Reminders hour by hour, built around work and sleep.",
+  "plusWeek": "A goal that follows your day",
+  "plusWeekHeatBody": "Add as many activities as you like. The goal rises by itself on those days and in the heat.",
+  "plusMeasure": "Measure by photo",
+  "plusModules": "Breathing, weight, vitamins, fasting",
+  "plusModulesBody": "Every breathing rhythm, the weight chart, any number of vitamins and fasts of up to 18 hours.",
+  "compareFree": "Free",
+  "compareAMonth": "{count} a month",
+  "@compareAMonth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareActivities": "{count, plural, =1{1 activity} other{{count} activities}}",
+  "@compareActivities": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareNoLimit": "No limit",
+  "compareModules": "Breathing, weight, vitamins, fasting",
+  "compareBasic": "Basic",
+  "compareAll": "All",
+  "compareHeat": "Goal follows the weather",
+  "compareFish": "Fish colours",
+  "compareNo": "No",
+  "compareYes": "Yes",
+  "plusNoAds": "No ads",
+  "plusManage": "Manage subscription",
+  "planYearly": "Yearly",
+  "planMonthly": "Monthly",
+  "pricePerYear": "{price}/year",
+  "@pricePerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerMonth": "{price}/month",
+  "@pricePerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutPerMonth": "about {price} a month",
+  "@aboutPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "savePercent": "Save {percent}%",
+  "@savePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "startTrial": "Try {days} days free",
+  "@startTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "subscribe": "Subscribe",
+  "termsTrial": "{days} days free, then {price}. Renews automatically until you cancel. Cancel any time in Google Play; cancel before the trial ends and you pay nothing.",
+  "@termsTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "termsPaid": "{price}. Renews automatically until you cancel. Cancel any time in Google Play.",
+  "@termsPaid": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "restore": "Restore purchase",
+  "restoreNone": "No active subscription found on this Google account.",
+  "purchaseFailed": "The purchase wasn't completed. You haven't been charged.",
+  "storeUnavailable": "Google Play can't be reached right now. Please try again later.",
+  "fishTitle": "Your fish",
   "sectionAppearance": "Appearance",
+  "languageTitle": "Language",
+  "languageSystem": "Phone language",
+  "testPlusTitle": "Test: Bob Plus",
+  "testPlusBody": "Only shown in test builds. Switches Plus without a subscription.",
+  "sectionMore": "More",
   "themeSystem": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
-  "sectionAbout": "About",
-  "privacyPolicy": "Privacy Policy",
+  "unitTitle": "Unit",
+  "tiltWater": "Water follows the tilt of the phone",
+  "yourName": "Your name",
+  "cupSize": "Your glass",
+  "cupBody": "The amount one tap adds.",
+  "addWidget": "Add a home screen widget",
+  "exportData": "Export your log (CSV)",
   "privacyOptions": "Ad privacy options",
-  "iconsBy": "Icons by Icons8",
   "version": "Version {version}",
   "@version": {
     "placeholders": {
@@ -172,64 +938,46 @@
       }
     }
   },
-  "permissionTitle": "Stay hydrated with reminders",
-  "permissionBody": "Allow notifications so Bob can gently remind you to drink water throughout the day. You can change the times anytime.",
-  "permissionAllow": "Allow",
-  "permissionLater": "Not now",
-  "cancel": "Cancel",
-  "ok": "OK",
-  "notifChannelName": "Reminder Notifications",
-  "notifChannelDesc": "Daily reminders to drink water.",
-  "notifTitle": "Time to Drink Water!",
-  "notifActionDrink": "I drank {ml} ml",
-  "@notifActionDrink": {
-    "placeholders": {
-      "ml": {
-        "type": "int"
-      }
-    }
-  },
-  "notifActionSnooze": "Remind in 15 min",
-  "notifMorningTitle": "Good morning! ☀️",
-  "notifMorningBody": "Start your day with a glass of water.",
-  "notifTestBody": "Reminders are working. Bob says hi! 👋",
-  "greetMorning": "Good morning",
-  "greetAfternoon": "Good afternoon",
-  "greetEvening": "Good evening",
-  "greetNight": "Good night",
-  "percentDone": "{percent}% done",
-  "@percentDone": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "quickAdd": "Quick add",
-  "permBullet1": "Gentle reminders through your day",
-  "permBullet2": "Goes quiet once you hit your goal",
+  "permissionTitle": "Let's turn on reminders",
+  "permBullet1": "Only during your waking hours",
+  "permBullet2": "Quiet once you reach your goal",
   "permBullet3": "Log a glass right from the notification",
-  "dailyGoal": "Daily goal",
-  "enterManually": "Enter manually",
-  "activityLevel": "Activity level",
-  "activityShort1": "Calm",
-  "activityShort2": "Active",
-  "activityShort3": "Light sports",
-  "activityShort4": "Heavy sports",
-  "recommendedForYou": "Recommended for you",
-  "reminderHours": "Reminder hours",
-  "smartReminders": "Smart reminders",
-  "intervalAutoShort": "Auto",
-  "goalLabel": "Goal",
-  "drinksCount": "{count, plural, =0{No drinks yet} =1{1 drink} other{{count} drinks}}",
-  "@drinksCount": {
+  "permissionAllow": "Allow reminders",
+  "onbWelcomeTitle": "This is Bob.",
+  "onbWelcomeBody": "His tank fills up as you drink. Let's have it full by tonight.",
+  "onbStart": "Get started",
+  "onbNameTitle": "What's your name?",
+  "onbNameBody": "It stays on your phone. Leave it empty if you like.",
+  "onbBodyTitle": "How much water do you need?",
+  "onbBodyBody": "Your daily goal depends on your weight and activity.",
+  "onbDayTitle": "What does your day look like?",
+  "onbDayBody": "Reminders only come between these hours.",
+  "onbExtras": "Want these too?",
+  "onbPlanTitle": "Your daily goal",
+  "onbPlanTitleName": "{name}, your daily goal",
+  "@onbPlanTitleName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onbPlanBody": "That's about {count} glasses a day. Expect a reminder every {minutes} minutes while you're awake.",
+  "@onbPlanBody": {
     "placeholders": {
       "count": {
         "type": "int"
+      },
+      "minutes": {
+        "type": "int"
       }
     }
   },
-  "tapBob": "Tap Bob for a new tip",
-  "cupSizeCustomTitle": "Glass size",
-  "invalidCup": "Enter a value between 50 and 1500 ml"
+  "onbFinish": "Meet Bob",
+  "newsTitle": "A fresh start",
+  "news1": "Bob is a fish now. His tank fills up as you drink, to the brim at your goal.",
+  "news2": "Weekly and monthly analyses, and a water plan made for you.",
+  "news3": "Weekly plan: your goal goes up by itself on the days you exercise.",
+  "news4": "Step counter, movement breaks and eye breaks. Turn them on under Features.",
+  "newsButton": "Take a look"
 }

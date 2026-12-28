@@ -2,11 +2,12 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../content/language.dart';
 import 'models.dart';
 
 /// Persistent storage. Uses [SharedPreferencesAsync] (no in-memory cache) so the
-/// UI isolate and background isolates (notification actions, WorkManager) always
-/// see each other's writes.
+/// UI isolate and background isolates (notification actions, widget, WorkManager)
+/// always see each other's writes.
 class WaterRepository {
   WaterRepository([SharedPreferencesAsync? prefs])
     : _prefs = prefs ?? SharedPreferencesAsync();
@@ -17,75 +18,124 @@ class WaterRepository {
   static const _dayPrefix = 'day_';
   static const migratedKey = 'migrated_native_v3';
   static const permissionAskedKey = 'permission_asked';
+  static const onboardedKey = 'onboarded_v5';
+
+  /// Changes to a day are read-modify-write. They run one after another, so two
+  /// quick taps can't both start from the same state and lose a drink.
+  static Future<void>? _last;
+
+  static Future<T> _serial<T>(Future<T> Function() action) {
+    final previous = _last;
+    final run = previous == null ? action() : previous.then((_) => action());
+    late final Future<void> mine;
+    mine = run.then<void>((_) {}, onError: (_) {}).whenComplete(() {
+      if (identical(_last, mine)) _last = null;
+    });
+    _last = mine;
+    return run;
+  }
 
   Future<AppSettings> loadSettings() async {
     final raw = await _prefs.getString(_settingsKey);
-    if (raw == null) return const AppSettings();
-    try {
-      return AppSettings.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-    } catch (_) {
-      return const AppSettings();
+    var settings = const AppSettings();
+    if (raw != null) {
+      try {
+        settings = AppSettings.fromJson(
+          jsonDecode(raw) as Map<String, dynamic>,
+        );
+      } catch (_) {
+        // Damaged settings start over.
+      }
     }
+    chosenLanguage = settings.language;
+    return settings;
   }
 
-  Future<void> saveSettings(AppSettings settings) =>
-      _prefs.setString(_settingsKey, jsonEncode(settings.toJson()));
+  Future<bool> hasSettings() async =>
+      await _prefs.getString(_settingsKey) != null;
 
-  Future<DayLog> loadDay(DateTime day, {required int fallbackGoalMl}) async {
+  Future<void> saveSettings(AppSettings settings) {
+    chosenLanguage = settings.language;
+    return _prefs.setString(_settingsKey, jsonEncode(settings.toJson()));
+  }
+
+  /// [settings] give the goal of a day without a record, and always that of
+  /// today.
+  Future<DayLog> loadDay(DateTime day, AppSettings settings) async {
     final date = dateOnly(day);
+    final fresh = DayLog(date: date, goalMl: settings.goalMl);
     final raw = await _prefs.getString('$_dayPrefix${dayKey(date)}');
-    if (raw == null) return DayLog(date: date, goalMl: fallbackGoalMl);
-    try {
-      return DayLog.fromJson(date, jsonDecode(raw) as Map<String, dynamic>);
-    } catch (_) {
-      return DayLog(date: date, goalMl: fallbackGoalMl);
+    var log = fresh;
+    if (raw != null) {
+      try {
+        log = DayLog.fromJson(date, jsonDecode(raw) as Map<String, dynamic>);
+      } catch (_) {
+        // A damaged record starts over.
+      }
     }
+    return date == dateOnly(appNow()) ? log.synced(settings) : log;
   }
 
-  Future<void> saveDay(DayLog log) => _prefs.setString(
+  Future<void> _saveDay(DayLog log) => _prefs.setString(
     '$_dayPrefix${dayKey(log.date)}',
     jsonEncode(log.toJson()),
   );
 
-  /// Logs from the last [days] days (oldest first). Days without a record are
-  /// omitted.
-  Future<List<DayLog>> loadHistory({int days = 365}) async {
-    final today = dateOnly(DateTime.now());
-    final keys = <String, DateTime>{};
-    for (var i = 0; i < days; i++) {
-      final d = DateTime(today.year, today.month, today.day - i);
-      keys['$_dayPrefix${dayKey(d)}'] = d;
-    }
-    final all = await _prefs.getAll(allowList: keys.keys.toSet());
+  /// Applies [change] to the stored version of [day] and returns the result.
+  Future<DayLog> updateDay(DateTime day, DayLog Function(DayLog) change) =>
+      _serial(() async {
+        final updated = change(await loadDay(day, await loadSettings()));
+        await _saveDay(updated);
+        return updated;
+      });
+
+  /// Every stored day, oldest first.
+  Future<List<DayLog>> loadHistory() async {
+    final keys = (await _prefs.getKeys())
+        .where((k) => k.startsWith(_dayPrefix))
+        .toSet();
+    if (keys.isEmpty) return [];
+    final all = await _prefs.getAll(allowList: keys);
     final logs = <DayLog>[];
-    for (final entry in all.entries) {
-      final value = entry.value;
-      if (value is! String) continue;
+    for (final MapEntry(:key, :value) in all.entries) {
+      final date = DateTime.tryParse(key.substring(_dayPrefix.length));
+      if (value is! String || date == null) continue;
       try {
         logs.add(
-          DayLog.fromJson(
-            keys[entry.key]!,
-            jsonDecode(value) as Map<String, dynamic>,
-          ),
+          DayLog.fromJson(date, jsonDecode(value) as Map<String, dynamic>),
         );
-      } catch (_) {}
+      } catch (_) {
+        // One damaged day must not hide the others.
+      }
     }
     logs.sort((a, b) => a.date.compareTo(b.date));
     return logs;
   }
 
-  /// Adds a drink to today's log and returns the updated day.
+  /// Logs a drink and returns the updated day. Past days keep their own goal.
   Future<DayLog> addDrink(int ml, {DateTime? at}) async {
-    final now = at ?? DateTime.now();
-    final settings = await loadSettings();
-    final day = await loadDay(now, fallbackGoalMl: settings.goalMl);
-    final updated = day.copyWith(
-      goalMl: settings.goalMl,
-      entries: [...day.entries, DrinkEntry(now, ml)],
+    final time = at ?? appNow();
+    return updateDay(
+      time,
+      (day) => day.copyWith(
+        entries: _sorted([...day.entries, DrinkEntry(time, ml)]),
+      ),
     );
-    await saveDay(updated);
-    return updated;
   }
+
+  Future<DayLog> removeEntry(DrinkEntry entry) => updateDay(
+    entry.time,
+    // Only the first match: two identical drinks are two drinks.
+    (day) => day.copyWith(entries: [...day.entries]..remove(entry)),
+  );
+
+  Future<DayLog> restoreEntry(DrinkEntry entry) => updateDay(
+    entry.time,
+    (day) => day.copyWith(entries: _sorted([...day.entries, entry])),
+  );
+
+  static List<DrinkEntry> _sorted(List<DrinkEntry> entries) =>
+      entries..sort((a, b) => a.time.compareTo(b.time));
 
   Future<String?> getString(String key) => _prefs.getString(key);
 

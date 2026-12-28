@@ -49,3 +49,9 @@ Future<void> openNotificationSettings() async {
   if (!_isAndroid) return;
   await _channel.invokeMethod<void>('openNotificationSettings');
 }
+
+/// The system's page of this app, where permissions can be changed.
+Future<void> openAppSettings() async {
+  if (!_isAndroid) return;
+  await _channel.invokeMethod<void>('openAppSettings');
+}

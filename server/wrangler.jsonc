@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bob-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bob",
+      // Replace with the id printed by: npx wrangler d1 create bob
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "MODEL": "claude-opus-5-6",
+    "PACKAGE_NAME": "com.alperencitak.remindertodrinkwaterapp",
+    "PLUS_PRODUCTS": "bob_plus_monthly,bob_plus_yearly",
+    // What a free user gets every calendar month. The analysis of a month is Plus only.
+    "FREE_ANALYSES_PER_MONTH": "1",
+    "FREE_PLANS_PER_MONTH": "1",
+    "FREE_PHOTOS_PER_MONTH": "1",
+    "PLUS_ANALYSES_PER_DAY": "6",
+    "PLUS_PLANS_PER_DAY": "6",
+    "PLUS_PHOTOS_PER_DAY": "10",
+    // Many phones can share one address, so this is generous.
+    "FREE_CALLS_PER_IP_PER_DAY": "20",
+    // Safety net for the bill: all users of a plan together, per day.
+    "GLOBAL_FREE_CALLS_PER_DAY": "200",
+    "GLOBAL_PLUS_CALLS_PER_DAY": "1000"
+  }
+}

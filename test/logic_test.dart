@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:remindertodrinkwaterapp/content/format.dart';
+import 'package:remindertodrinkwaterapp/data/activities.dart';
 import 'package:remindertodrinkwaterapp/data/models.dart';
 import 'package:remindertodrinkwaterapp/data/stats.dart';
 import 'package:remindertodrinkwaterapp/services/reminder_planner.dart';
@@ -52,7 +54,7 @@ void main() {
         now: now,
       );
       expect(plan.first.time, DateTime(2026, 10, 28, 9));
-      expect(plan.first.isFirstOfDay, isTrue);
+      expect(plan.first.kind, ReminderKind.morning);
     });
 
     test('skips slots right after a drink', () {
@@ -75,6 +77,52 @@ void main() {
       expect(plan[2].time, DateTime(2026, 10, 28, 10));
     });
 
+    test('stays quiet until a pause is over', () {
+      final now = DateTime(2026, 10, 27, 12, 30);
+      final plan = planReminders(
+        settings: settings.copyWith(
+          pausedUntil: () => DateTime(2026, 10, 27, 15, 30),
+        ),
+        today: _day(now),
+        now: now,
+      );
+      expect(plan.first.time, DateTime(2026, 10, 27, 16));
+    });
+
+    test('leaves the time before bed free', () {
+      final now = DateTime(2026, 10, 27, 8);
+      final plan = planReminders(
+        settings: settings.copyWith(quietBeforeBed: 90),
+        today: _day(now),
+        now: now,
+      );
+      // Bed time is 21:00.
+      expect(plan.map((r) => r.time.hour).reduce((a, b) => a > b ? a : b), 19);
+    });
+
+    test('follows a personal plan, amounts included', () {
+      final now = DateTime(2026, 10, 27, 10);
+      final plan = planReminders(
+        settings: settings.copyWith(
+          sleepMinutes: 60,
+          plan: const [
+            PlanSlot(9 * 60 + 15, 300),
+            PlanSlot(13 * 60, 250),
+            // After midnight, so it belongs to the evening before.
+            PlanSlot(20, 150),
+          ],
+        ),
+        today: _day(now),
+        now: now,
+      );
+      expect(plan.take(4).map((r) => (r.time, r.ml, r.kind)), [
+        (DateTime(2026, 10, 27, 13), 250, ReminderKind.regular),
+        (DateTime(2026, 10, 28, 0, 20), 150, ReminderKind.regular),
+        (DateTime(2026, 10, 28, 9, 15), 300, ReminderKind.morning),
+        (DateTime(2026, 10, 28, 13), 250, ReminderKind.regular),
+      ]);
+    });
+
     test('nothing when reminders are disabled', () {
       final now = DateTime(2026, 10, 27, 8);
       final plan = planReminders(
@@ -85,11 +133,132 @@ void main() {
       expect(plan, isEmpty);
     });
 
+    test('one evening nudge when a streak is at risk', () {
+      final now = DateTime(2026, 10, 27, 12, 30);
+      List<PlannedReminder> savers({int streak = 5, int drunk = 500}) =>
+          planReminders(
+            settings: settings,
+            today: _day(now, drinks: [drunk]),
+            now: now,
+            streak: streak,
+          ).where((r) => r.kind == ReminderKind.streakSaver).toList();
+      // Bed time is 21:00.
+      expect(savers().single.time, DateTime(2026, 10, 27, 18, 30));
+      expect(savers(streak: 0), isEmpty);
+      expect(savers(drunk: 2000), isEmpty);
+    });
+
     test('automatic interval spreads glasses over the day', () {
       // 14 h window, 2400 ml in 200 ml glasses = 12 glasses -> 70 min -> 75.
       const s = AppSettings(goalMl: 2400, cupMl: 200);
       expect(s.autoIntervalMinutes, 75);
     });
+  });
+
+  group('reminders around an activity', () {
+    // Tuesday to Thursday; the run is on Tuesdays at 18:00.
+    final now = DateTime(2026, 10, 27, 12, 30);
+    const run = WeeklyActivity(
+      id: 1,
+      kind: ActivityKind.run,
+      days: {DateTime.tuesday},
+      at: 18 * 60,
+    );
+    const settings = AppSettings(
+      goalMl: 2000,
+      cupMl: 250,
+      wakeMinutes: 9 * 60,
+      sleepMinutes: 21 * 60,
+      intervalMinutes: 60,
+      week: [run],
+    );
+    DateTime at(int h, [int m = 0]) => DateTime(2026, 10, 27, h, m);
+    List<PlannedReminder> plan(AppSettings s, [DayLog? today]) => planReminders(
+      settings: s,
+      today: (today ?? _day(now)).synced(s),
+      now: now,
+    );
+    bool isAround(PlannedReminder r) => r.activity != null;
+
+    test('one before to fill up, one after to make up', () {
+      final around = plan(settings).where(isAround).toList();
+      expect(around.map((r) => (r.time, r.kind, r.activity)), [
+        (at(17, 15), ReminderKind.beforeActivity, ActivityKind.run),
+        (at(19, 10), ReminderKind.afterActivity, ActivityKind.run),
+      ]);
+      // Half of what the run takes.
+      expect(around.last.ml, 300);
+    });
+
+    test('push the ordinary ones next to them aside', () {
+      final times = plan(settings).map((r) => r.time).toList();
+      expect(times, isNot(contains(at(17))));
+      expect(times, isNot(contains(at(19))));
+      expect(times, containsAll([at(16), at(18), at(20)]));
+    });
+
+    test('are left out when it is skipped or has no time', () {
+      expect(
+        plan(settings, _day(now).copyWith(skipped: {1})).where(isAround),
+        isEmpty,
+      );
+      expect(
+        plan(
+          settings.copyWith(
+            week: const [
+              WeeklyActivity(id: 1, kind: ActivityKind.run, days: {2}),
+            ],
+          ),
+        ).where(isAround),
+        isEmpty,
+      );
+    });
+
+    test('never wake anyone up', () {
+      final early = settings.copyWith(
+        week: const [
+          WeeklyActivity(
+            id: 1,
+            kind: ActivityKind.run,
+            days: {DateTime.wednesday},
+            at: 7 * 60,
+          ),
+        ],
+      );
+      expect(plan(early).where(isAround), isEmpty);
+    });
+
+    test('come closer together on a day with more to drink', () {
+      final auto = settings.copyWith(
+        intervalMinutes: 0,
+        week: const [
+          WeeklyActivity(
+            id: 1,
+            kind: ActivityKind.run,
+            days: {DateTime.wednesday},
+            minutes: 120,
+          ),
+        ],
+      );
+      int on(int day) => plan(auto).where((r) => r.time.day == day).length;
+      expect(on(28), greaterThan(on(29)));
+    });
+
+    test('a personal plan grows with the goal of the day', () {
+      final slots = dailySlots(
+        settings.copyWith(plan: const [PlanSlot(600, 300), PlanSlot(900, 200)]),
+        goalMl: 3000,
+      );
+      expect(slots.map((s) => s.ml), [450, 300]);
+    });
+  });
+
+  test('litres are rounded the way people do it', () {
+    const volume = Volume(VolumeUnit.ml, 'tr');
+    expect(volume.litres(4050), '4,1 L');
+    expect(volume.short(2400), '2,4');
+    expect(volume.short(2849), '2,8');
+    expect(const Volume(VolumeUnit.oz, 'en').short(2400), '81');
   });
 
   group('WaterStats', () {

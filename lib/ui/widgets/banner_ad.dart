@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../services/native_bridge.dart';
 
@@ -8,14 +8,18 @@ import '../../services/native_bridge.dart';
 class Ads {
   static final ready = ValueNotifier<bool>(false);
 
-  /// True while a banner is on screen, so the layout can make room for it.
-  static final bannerVisible = ValueNotifier<bool>(false);
+  /// True as soon as an ad is expected. The room is kept free from then on: a
+  /// banner that pushes the page down makes people tap the wrong thing.
+  static final slotOpen = ValueNotifier<bool>(false);
   static String _unitId = '';
 
+  /// Never called for Plus members, so nothing ad-related even loads for them.
   static Future<void> init() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    if (_unitId.isNotEmpty) return;
     _unitId = await adUnitId();
     if (_unitId.isEmpty) return;
+    slotOpen.value = true;
 
     ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
@@ -25,9 +29,12 @@ class Ads {
   }
 
   static Future<void> _start() async {
-    if (ready.value || !await ConsentInformation.instance.canRequestAds()) {
+    if (ready.value) return;
+    if (!await ConsentInformation.instance.canRequestAds()) {
+      slotOpen.value = false;
       return;
     }
+    slotOpen.value = true;
     await MobileAds.instance.initialize();
     ready.value = true;
   }
@@ -43,8 +50,7 @@ class Ads {
       ConsentForm.showPrivacyOptionsForm((_) => _start());
 }
 
-/// Compact 320x50 banner, shown only once the SDK is ready and an ad has
-/// loaded. It slides in so the layout doesn't jump.
+/// Compact 320x50 banner at the top of the app.
 class BannerAdView extends StatefulWidget {
   const BannerAdView({super.key});
 
@@ -71,13 +77,13 @@ class _BannerAdViewState extends State<BannerAdView> {
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (_) {
-          if (!mounted) return;
-          setState(() => _loaded = true);
-          Ads.bannerVisible.value = true;
+          Ads.slotOpen.value = true;
+          if (mounted) setState(() => _loaded = true);
         },
         onAdFailedToLoad: (ad, _) {
           ad.dispose();
-          Ads.bannerVisible.value = false;
+          // Probably offline.
+          Ads.slotOpen.value = false;
           if (mounted) setState(() => _ad = null);
         },
       ),
@@ -94,20 +100,21 @@ class _BannerAdViewState extends State<BannerAdView> {
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
-    final show = ad != null && _loaded;
-    return AnimatedSize(
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeOutCubic,
-      child: show
-          ? Padding(
-              padding: const EdgeInsets.only(top: 6, bottom: 6),
-              child: SizedBox(
-                width: ad.size.width.toDouble(),
-                height: ad.size.height.toDouble(),
-                child: AdWidget(ad: ad),
-              ),
-            )
-          : const SizedBox(width: double.infinity),
+    return ValueListenableBuilder(
+      valueListenable: Ads.slotOpen,
+      builder: (context, open, child) => AnimatedSize(
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+        child: open ? child : const SizedBox(width: double.infinity),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: SizedBox(
+          width: AdSize.banner.width.toDouble(),
+          height: AdSize.banner.height.toDouble(),
+          child: ad != null && _loaded ? AdWidget(ad: ad) : null,
+        ),
+      ),
     );
   }
 }
