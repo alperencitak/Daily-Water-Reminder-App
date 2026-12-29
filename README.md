@@ -1,4 +1,4 @@
-Daily Water Reminder is an open source app that makes drinking water a habit. A little fish called Bob lives in the water on the home screen. In the morning there is hardly any; it rises as you drink and is full when you reach your goal. Behind that sits a calm, complete tracker with reminders, weekly and monthly analysis and optional extras.
+Daily Water Reminder is an open source app that makes drinking water a habit. A little octopus called Bob lives in the water on the home screen. In the morning there is hardly any; it rises as you drink and is full when you reach your goal. Behind that sits a calm, complete tracker with reminders, weekly and monthly analysis and optional extras.
 
 It is written in **Flutter** (before version 4.0 in Jetpack Compose). It keeps the same package name, so it updates the existing Play Store app in place and carries over the user's data.
 
@@ -13,9 +13,8 @@ It is written in **Flutter** (before version 4.0 in Jetpack Compose). It keeps t
 - A warning when it gets too much in an hour
 
 **A goal that fits the day**
-- Weekly plan: regular activities on their days raise the goal of those days, with a reminder before and after if they have a time
 - One-off extras for today: a hot day, a flight, an unplanned run
-- Steps above 5,000 raise it by themselves (steps of planned walks are not counted twice), and so does heat for Plus members
+- With Plus the goal adapts by itself: to a weekly plan of regular activities (with a reminder before and after if they have a time), to steps above 5,000 (steps of planned walks are not counted twice) and to heat
 
 **Reminders**
 - More than 60 funny ones, or a plain or a coaching tone
@@ -29,7 +28,7 @@ It is written in **Flutter** (before version 4.0 in Jetpack Compose). It keeps t
 
 **Features** (off until the user turns them on)
 - Steps with distance, movement breaks with an illustrated routine, eye breaks
-- Breathing exercises, weight, vitamins and a fasting timer: the basics are free, the rest comes with Plus
+- Breathing exercises, weight, vitamins and an intermittent fasting timer: the basics are free, the rest comes with Plus
 
 **Around it**
 - A home screen widget with a one-tap button, CSV export, light and dark themes, ml and fl oz, English and Turkish (follows the phone or is picked in the settings)
@@ -43,9 +42,9 @@ It is written in **Flutter** (before version 4.0 in Jetpack Compose). It keeps t
 | `lib/modules` | The optional features and the step source |
 | `lib/state` | `ChangeNotifier`s the screens listen to |
 | `lib/services` | Notifications, background work, home screen widget |
-| `lib/ui` | The screens; the water, the fish and the exercise figures are drawn in code |
+| `lib/ui` | The screens; the water and the exercise figures are drawn in code, Bob the octopus is a set of rendered clips |
 | `lib/content` | Reminder texts and number formats |
-| `shaders` | Water light and the aurora behind cards |
+| `shaders` | Water light and the ribbons of light behind cards |
 | `server` | The backend for the AI and the subscription, see [server/README.md](server/README.md) |
 | `test`, `tool` | Tests, and tools that render screens and store images without a device |
 
@@ -70,7 +69,7 @@ flutter test tool/icon/icon_test.dart          # draws the app icon, then: pytho
 
 To try the AI features without a key or costs, start the backend with its mock as described in [server/README.md](server/README.md).
 
-Debug builds have a switch at the top of Settings that turns Plus on and off without a subscription. To get it in a release build as well, for testing on a phone, add `--dart-define=TEST_PLUS=true`. Never use that for the build that goes to the store.
+To see the screens of Plus members without a subscription, use the previews in `tool/preview` or add your account under *License testing* in Play Console.
 
 ## **Building a release**
 

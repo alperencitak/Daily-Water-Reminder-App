@@ -93,7 +93,6 @@ enum Effort {
 }
 
 /// How many of them the free version holds.
-const freeActivities = 2;
 
 /// Something done on the same days every week.
 class WeeklyActivity {

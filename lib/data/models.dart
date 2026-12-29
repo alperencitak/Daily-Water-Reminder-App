@@ -64,11 +64,11 @@ class AppSettings {
     this.quietBeforeBed = 0,
     this.pausedUntil,
     this.plan = const [],
-    this.fish = 'ember',
     this.analysisReminder = true,
     this.onTime = false,
     this.language,
     this.week = const [],
+    this.adaptive = false,
     this.stepsRaiseGoal = true,
     this.heatRaisesGoal = false,
   });
@@ -108,9 +108,6 @@ class AppSettings {
   /// Personal plan, earliest slot first. Empty means "every n minutes".
   final List<PlanSlot> plan;
 
-  /// Look of the fish, see `FishStyle`.
-  final String fish;
-
   /// Tells when the analysis of the past week is ready.
   final bool analysisReminder;
 
@@ -124,12 +121,16 @@ class AppSettings {
   /// What is done on the same days every week.
   final List<WeeklyActivity> week;
 
+  /// The weekly plan, steps and weather count towards the goal. Follows Plus,
+  /// and is stored for the code that runs without the app.
+  final bool adaptive;
+
   /// Counted steps and the forecast raise the goal of the day by themselves.
   final bool stepsRaiseGoal;
   final bool heatRaisesGoal;
 
   Iterable<WeeklyActivity> activitiesOn(DateTime day) =>
-      week.where((a) => a.days.contains(day.weekday));
+      adaptive ? week.where((a) => a.days.contains(day.weekday)) : const [];
 
   /// The goal of a coming [day], as far as it is known.
   int goalOn(DateTime day) =>
@@ -188,11 +189,11 @@ class AppSettings {
     int? quietBeforeBed,
     DateTime? Function()? pausedUntil,
     List<PlanSlot>? plan,
-    String? fish,
     bool? analysisReminder,
     bool? onTime,
     String? Function()? language,
     List<WeeklyActivity>? week,
+    bool? adaptive,
     bool? stepsRaiseGoal,
     bool? heatRaisesGoal,
   }) {
@@ -214,11 +215,11 @@ class AppSettings {
       quietBeforeBed: quietBeforeBed ?? this.quietBeforeBed,
       pausedUntil: pausedUntil == null ? this.pausedUntil : pausedUntil(),
       plan: plan ?? this.plan,
-      fish: fish ?? this.fish,
       analysisReminder: analysisReminder ?? this.analysisReminder,
       onTime: onTime ?? this.onTime,
       language: language == null ? this.language : language(),
       week: week ?? this.week,
+      adaptive: adaptive ?? this.adaptive,
       stepsRaiseGoal: stepsRaiseGoal ?? this.stepsRaiseGoal,
       heatRaisesGoal: heatRaisesGoal ?? this.heatRaisesGoal,
     );
@@ -242,11 +243,11 @@ class AppSettings {
     'quietBeforeBed': quietBeforeBed,
     'pausedUntil': ?pausedUntil?.millisecondsSinceEpoch,
     if (plan.isNotEmpty) 'plan': [for (final s in plan) s.toJson()],
-    'fish': fish,
     'analysisReminder': analysisReminder,
     'onTime': onTime,
     'language': ?language,
     if (week.isNotEmpty) 'week': [for (final a in week) a.toJson()],
+    'adaptive': adaptive,
     'stepsRaiseGoal': stepsRaiseGoal,
     'heatRaisesGoal': heatRaisesGoal,
   };
@@ -284,7 +285,6 @@ class AppSettings {
         for (final s in json['plan'] as List<dynamic>? ?? const [])
           ?PlanSlot.fromJson(s),
       ],
-      fish: json['fish'] as String? ?? d.fish,
       analysisReminder: json['analysisReminder'] as bool? ?? d.analysisReminder,
       onTime: json['onTime'] as bool? ?? d.onTime,
       language: json['language'] as String?,
@@ -292,6 +292,7 @@ class AppSettings {
         for (final a in json['week'] as List<dynamic>? ?? const [])
           ?WeeklyActivity.fromJson(a),
       ],
+      adaptive: json['adaptive'] as bool? ?? d.adaptive,
       stepsRaiseGoal: json['stepsRaiseGoal'] as bool? ?? d.stepsRaiseGoal,
       heatRaisesGoal: json['heatRaisesGoal'] as bool? ?? d.heatRaisesGoal,
     );

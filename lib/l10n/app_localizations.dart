@@ -551,12 +551,6 @@ abstract class AppLocalizations {
   /// **'Your activities'**
   String get weekActivities;
 
-  /// No description provided for @weekFreeLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'The free version holds {count, plural, =1{1 activity} other{{count} activities}}.'**
-  String weekFreeLimit(int count);
-
   /// No description provided for @activityAdd.
   ///
   /// In en, this message translates to:
@@ -1274,7 +1268,7 @@ abstract class AppLocalizations {
   /// No description provided for @fastNote.
   ///
   /// In en, this message translates to:
-  /// **'Water is fine during intermittent fasting. If you are pregnant, have diabetes or take medication, talk to your doctor first.'**
+  /// **'Intermittent fasting is not for you if you are under 18, pregnant or breastfeeding, or have had an eating disorder. If you have diabetes or take medication, talk to your doctor first. Stop if you feel unwell.'**
   String get fastNote;
 
   /// No description provided for @fastMore.
@@ -2315,16 +2309,10 @@ abstract class AppLocalizations {
   /// **'Reminders hour by hour, built around work and sleep.'**
   String get plusPlanBody;
 
-  /// No description provided for @plusWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'A goal that follows your day'**
-  String get plusWeek;
-
   /// No description provided for @plusWeekHeatBody.
   ///
   /// In en, this message translates to:
-  /// **'Add as many activities as you like. The goal rises by itself on those days and in the heat.'**
+  /// **'Weekly plan, weather and steps: your goal is worked out for each day.'**
   String get plusWeekHeatBody;
 
   /// No description provided for @plusMeasure.
@@ -2336,13 +2324,13 @@ abstract class AppLocalizations {
   /// No description provided for @plusModules.
   ///
   /// In en, this message translates to:
-  /// **'Breathing, weight, vitamins, fasting'**
+  /// **'Breathing, weight, vitamins, intermittent fasting'**
   String get plusModules;
 
   /// No description provided for @plusModulesBody.
   ///
   /// In en, this message translates to:
-  /// **'Every breathing rhythm, the weight chart, any number of vitamins and fasts of up to 18 hours.'**
+  /// **'Every breathing rhythm, the weight chart, any number of vitamins and intermittent fasts of up to 18 hours.'**
   String get plusModulesBody;
 
   /// No description provided for @compareFree.
@@ -2363,16 +2351,10 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 activity} other{{count} activities}}'**
   String compareActivities(int count);
 
-  /// No description provided for @compareNoLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'No limit'**
-  String get compareNoLimit;
-
   /// No description provided for @compareModules.
   ///
   /// In en, this message translates to:
-  /// **'Breathing, weight, vitamins, fasting'**
+  /// **'Breathing, weight, vitamins, intermittent fasting'**
   String get compareModules;
 
   /// No description provided for @compareBasic.
@@ -2392,12 +2374,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goal follows the weather'**
   String get compareHeat;
-
-  /// No description provided for @compareFish.
-  ///
-  /// In en, this message translates to:
-  /// **'Fish colours'**
-  String get compareFish;
 
   /// No description provided for @compareNo.
   ///
@@ -2507,12 +2483,6 @@ abstract class AppLocalizations {
   /// **'Google Play can\'t be reached right now. Please try again later.'**
   String get storeUnavailable;
 
-  /// No description provided for @fishTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your fish'**
-  String get fishTitle;
-
   /// No description provided for @sectionAppearance.
   ///
   /// In en, this message translates to:
@@ -2530,18 +2500,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Phone language'**
   String get languageSystem;
-
-  /// No description provided for @testPlusTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Test: Bob Plus'**
-  String get testPlusTitle;
-
-  /// No description provided for @testPlusBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Only shown in test builds. Switches Plus without a subscription.'**
-  String get testPlusBody;
 
   /// No description provided for @sectionMore.
   ///
@@ -2744,7 +2702,7 @@ abstract class AppLocalizations {
   /// No description provided for @news1.
   ///
   /// In en, this message translates to:
-  /// **'Bob is a fish now. His tank fills up as you drink, to the brim at your goal.'**
+  /// **'Bob is an octopus now. His tank fills up as you drink, to the brim at your goal.'**
   String get news1;
 
   /// No description provided for @news2.
@@ -2756,7 +2714,7 @@ abstract class AppLocalizations {
   /// No description provided for @news3.
   ///
   /// In en, this message translates to:
-  /// **'Weekly plan: your goal goes up by itself on the days you exercise.'**
+  /// **'With Plus, your goal follows your weekly plan, the weather and your steps.'**
   String get news3;
 
   /// No description provided for @news4.
@@ -2770,6 +2728,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take a look'**
   String get newsButton;
+
+  /// No description provided for @adaptiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A goal that follows your day'**
+  String get adaptiveTitle;
+
+  /// No description provided for @adaptiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym days, hot weather, lots of steps: your goal goes up by itself.'**
+  String get adaptiveBody;
+
+  /// No description provided for @adaptiveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'See what Plus adds'**
+  String get adaptiveButton;
+
+  /// No description provided for @adaptiveWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get adaptiveWeather;
+
+  /// No description provided for @adaptiveSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get adaptiveSteps;
+
+  /// No description provided for @plusWeekBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Put gym, walks and work on their days. The goal goes up on those days, with a reminder before and after.'**
+  String get plusWeekBody;
+
+  /// No description provided for @plusHeatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your city. When it gets hot, your goal goes up with it.'**
+  String get plusHeatBody;
+
+  /// No description provided for @plusStepsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The more you walk, the more water you need. The goal keeps up with your steps.'**
+  String get plusStepsBody;
+
+  /// No description provided for @compareSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal follows your steps'**
+  String get compareSteps;
+
+  /// No description provided for @nudgeWidgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your water on the home screen'**
+  String get nudgeWidgetTitle;
+
+  /// No description provided for @nudgeWidgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See where you are without opening the app, and add a glass with one tap.'**
+  String get nudgeWidgetBody;
+
+  /// No description provided for @nudgeWidgetButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to home screen'**
+  String get nudgeWidgetButton;
+
+  /// No description provided for @nudgePlusButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Plus'**
+  String get nudgePlusButton;
+
+  /// No description provided for @planCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a water plan for your week'**
+  String get planCardTitle;
+
+  /// No description provided for @planCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your active days. The water goal goes up on those days by itself.'**
+  String get planCardBody;
+
+  /// No description provided for @planCardButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s make my plan'**
+  String get planCardButton;
+
+  /// No description provided for @planCardReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is waiting'**
+  String get planCardReady;
+
+  /// No description provided for @planCardOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my plan'**
+  String get planCardOpen;
+
+  /// No description provided for @planTryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an activity'**
+  String get planTryTitle;
+
+  /// No description provided for @planTryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See right away how your week changes.'**
+  String get planTryBody;
+
+  /// No description provided for @planQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s in your week?'**
+  String get planQuick;
+
+  /// No description provided for @planQuickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change the days and the length later.'**
+  String get planQuickBody;
+
+  /// No description provided for @planPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re trying it out. Your goal follows the plan with Plus.'**
+  String get planPreview;
+
+  /// No description provided for @exampleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try out a day'**
+  String get exampleTitle;
+
+  /// No description provided for @exampleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your steps and the weather count too. Move the sliders.'**
+  String get exampleBody;
+
+  /// No description provided for @exampleSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{steps} steps'**
+  String exampleSteps(String steps);
+
+  /// No description provided for @exampleTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'That day\'s goal'**
+  String get exampleTotal;
+
+  /// No description provided for @nudgePlusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, this is for you'**
+  String nudgePlusTitle(String name);
+
+  /// No description provided for @nudgePlusTitleNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'This is for you'**
+  String get nudgePlusTitleNoName;
+
+  /// No description provided for @nudgePlusStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached your goal {count} days in a row. Plus suits you.'**
+  String nudgePlusStreak(int count);
+
+  /// No description provided for @nudgePlusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You drink the water, Plus takes care of the rest.'**
+  String get nudgePlusBody;
+
+  /// No description provided for @passYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Made for you'**
+  String get passYou;
+
+  /// No description provided for @perkWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'A goal that fits your week'**
+  String get perkWeek;
+
+  /// No description provided for @perkWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusts to the weather'**
+  String get perkWeather;
+
+  /// No description provided for @perkAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Every feature'**
+  String get perkAll;
+
+  /// No description provided for @fastIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Water is fine, food waits'**
+  String get fastIntroTitle;
+
+  /// No description provided for @fastIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For some hours of the day you don\'t eat, for the rest you eat as usual. You never stop drinking water.'**
+  String get fastIntroBody;
+
+  /// No description provided for @fastPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hours without food, {rest} hours to eat'**
+  String fastPlan(int hours, int rest);
+
+  /// No description provided for @fastLevel12.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to start with. You sleep through most of it.'**
+  String get fastLevel12;
+
+  /// No description provided for @fastLevel14.
+  ///
+  /// In en, this message translates to:
+  /// **'The next step once 12 hours feel easy.'**
+  String get fastLevel14;
+
+  /// No description provided for @fastLevel16.
+  ///
+  /// In en, this message translates to:
+  /// **'The best known pattern. Most people skip breakfast.'**
+  String get fastLevel16;
+
+  /// No description provided for @fastLevel18.
+  ///
+  /// In en, this message translates to:
+  /// **'A long stretch. Get used to the shorter ones first.'**
+  String get fastLevel18;
+
+  /// No description provided for @fastBarFast.
+  ///
+  /// In en, this message translates to:
+  /// **'No food, water is fine'**
+  String get fastBarFast;
+
+  /// No description provided for @fastBarEat.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to eat'**
+  String get fastBarEat;
+
+  /// No description provided for @fastExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: last bite at {from}, next meal at {to}.'**
+  String fastExample(String from, String to);
+
+  /// No description provided for @fastHoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'While you fast'**
+  String get fastHoursTitle;
+
+  /// No description provided for @fastYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine'**
+  String get fastYes;
+
+  /// No description provided for @fastYesList.
+  ///
+  /// In en, this message translates to:
+  /// **'Water\nSparkling water\nPlain tea\nBlack coffee'**
+  String get fastYesList;
+
+  /// No description provided for @fastNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Can wait'**
+  String get fastNo;
+
+  /// No description provided for @fastNoList.
+  ///
+  /// In en, this message translates to:
+  /// **'Food and snacks\nMilk\nJuice\nSweet drinks'**
+  String get fastNoList;
+
+  /// No description provided for @fastNotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Often mixed up'**
+  String get fastNotTitle;
+
+  /// No description provided for @fastNotRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a Ramadan fast'**
+  String get fastNotRamadan;
+
+  /// No description provided for @fastNotRamadanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'During Ramadan you don\'t drink by day either. Here water is always fine.'**
+  String get fastNotRamadanBody;
+
+  /// No description provided for @fastNotWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a water fast'**
+  String get fastNotWater;
+
+  /// No description provided for @fastNotWaterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On a water fast people have nothing but water for days. Here you eat every day, only at set hours.'**
+  String get fastNotWaterBody;
+
+  /// No description provided for @fastDrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep drinking water'**
+  String get fastDrink;
+
+  /// No description provided for @notifEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to drink today?'**
+  String get notifEmptyTitle;
+
+  /// No description provided for @notifGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached!'**
+  String get notifGoalTitle;
+
+  /// No description provided for @notifGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bob\'s tank is full to the brim. See you tomorrow.'**
+  String get notifGoalBody;
 }
 
 class _AppLocalizationsDelegate

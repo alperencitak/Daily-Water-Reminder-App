@@ -46,7 +46,7 @@ class WeekdayPicker extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: c.fill,
-                  gradient: selected.contains(d) ? NightSky.line : null,
+                  gradient: selected.contains(d) ? Sea.line : null,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: FittedBox(
@@ -57,7 +57,7 @@ class WeekdayPicker extends StatelessWidget {
                       style: geist(
                         13,
                         600,
-                        color: selected.contains(d) ? Colors.white : c.ink,
+                        color: selected.contains(d) ? Sea.ink : c.ink,
                       ),
                     ),
                   ),

@@ -25,7 +25,7 @@ enum Module {
   ),
   eyes(
     AppIcons.eye,
-    Color(0xFF7C62F2),
+    Color(0xFF2F9BDB),
     Bi('Eye break', 'Göz molası'),
     Bi(
       'The 20-20-20 rule for days in front of a screen.',
@@ -34,7 +34,7 @@ enum Module {
   ),
   breath(
     AppIcons.wind,
-    Color(0xFF1C9ACB),
+    Color(0xFF11A0B4),
     Bi('Breathing', 'Nefes'),
     Bi(
       'Guided breathing for one, three or five minutes.',
@@ -44,7 +44,7 @@ enum Module {
   ),
   weight(
     AppIcons.scale,
-    Color(0xFF3E72F4),
+    Color(0xFF3B7FD9),
     Bi('Weight', 'Kilo takibi'),
     Bi(
       'See the trend and keep your water goal in step.',
@@ -64,11 +64,11 @@ enum Module {
   ),
   fasting(
     AppIcons.timer,
-    Color(0xFFA95BE0),
-    Bi('Fasting timer', 'Oruç sayacı'),
+    Color(0xFFD08A1D),
+    Bi('Intermittent fasting', 'Aralıklı oruç'),
     Bi(
-      'A calm timer for intermittent fasting, 12 to 18 hours.',
-      'Aralıklı oruç için 12–18 saatlik sade bir sayaç.',
+      'No food for a set number of hours. Water is always fine.',
+      'Belli saatlerde yemek yemezsin. Su içmek hep serbest.',
     ),
     plus: true,
   );

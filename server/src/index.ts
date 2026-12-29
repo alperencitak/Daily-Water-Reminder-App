@@ -61,9 +61,6 @@ async function createSession(request: Request, env: Env): Promise<Response> {
       };
     }
   }
-  if (session.plan === "free" && body.test_plus && env.ALLOW_TEST_PLUS === "1") {
-    session = { ...session, sub: `t:${session.sub}`, plan: "plus" };
-  }
   return json({
     token: await signSession(session, env.SESSION_SECRET),
     plan: session.plan,

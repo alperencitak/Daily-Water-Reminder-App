@@ -36,6 +36,7 @@ Future<Sample> openApp(
   String aiUrl = 'https://ai.example',
   List<Module> modules = const [],
   List<WeeklyActivity> week = const [],
+  Future<void> Function(WaterRepository repo)? prepare,
 }) async {
   final sample = await Sample.create(
     now: testNow,
@@ -48,6 +49,7 @@ Future<Sample> openApp(
   );
   final repo = WaterRepository();
   await repo.setFlag(WaterRepository.permissionAskedKey, true);
+  await prepare?.call(repo);
   await tester.pumpWidget(
     sample.wrap(
       AppRoot(repo: repo, greeting: greeting),
@@ -63,6 +65,14 @@ void selectTab(WidgetTester tester, int tab) =>
     tester.widget<NavBar>(find.byType(NavBar)).onChanged(tab);
 
 Future<void> tapText(WidgetTester tester, String text) async {
+  // Lists only build what is near the screen.
+  for (var i = 0; i < 8 && find.text(text).evaluate().isEmpty; i++) {
+    await tester.drag(
+      find.byType(Scrollable).hitTestable().first,
+      const Offset(0, -300),
+    );
+    await tester.pump();
+  }
   await tester.ensureVisible(find.text(text).first);
   await tester.pump();
   await tester.tap(find.text(text).first);
@@ -84,7 +94,8 @@ void setUpApp() {
     );
     messenger.setMockMethodCallHandler(
       const MethodChannel('home_widget'),
-      (call) async => true,
+      (call) async =>
+          call.method == 'getInstalledWidgets' ? const <Object>[] : true,
     );
   });
 }

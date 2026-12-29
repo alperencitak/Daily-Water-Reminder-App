@@ -13,9 +13,9 @@ import '../../data/models.dart';
 import '../../data/pace.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/app_state.dart';
+import '../bob/bob.dart';
+import '../bob/bob_clips.dart';
 import '../theme.dart';
-import 'fish_painter.dart';
-import 'swimmer.dart';
 import 'tank_painter.dart';
 import 'water_sim.dart';
 
@@ -33,7 +33,9 @@ class TankCard extends StatefulWidget {
 class _TankCardState extends State<TankCard>
     with SingleTickerProviderStateMixin {
   final _sim = WaterSim();
-  final _fish = Swimmer();
+  final _bob = Bob();
+  final _scenery = TankScenery();
+  final _random = Random();
   late final Ticker _ticker = createTicker(_tick);
   Duration _last = Duration.zero;
   StreamSubscription<AccelerometerEvent>? _tilt;
@@ -41,10 +43,24 @@ class _TankCardState extends State<TankCard>
 
   DrinkEntry? _lastEntry;
   bool _primed = false;
+  bool _wasMet = false;
 
-  /// What Bob is saying; null shows what is left to drink.
+  /// What Bob is saying, and for how long he has been.
   String? _line;
+  String? _lastLine;
   Timer? _quiet;
+  double _lineAge = 0;
+  double _lineWait = 0;
+
+  /// Only what someone asked for by tapping is read out.
+  bool _asked = false;
+
+  /// Seconds until he says something by himself.
+  double _untilRemark = 1.6;
+  static DateTime? _greeted;
+
+  double _scale = 1;
+  bool _bubbled = false;
 
   Size _size = Size.zero;
 
@@ -92,25 +108,78 @@ class _TankCardState extends State<TankCard>
     final dt = (elapsed - _last).inMicroseconds / 1e6;
     _last = elapsed;
     if (_size.isEmpty) return;
-    _fish.step(min(dt, 0.05), _room);
+    final step = min(dt, 0.05);
+    _bob.step(step, _room);
+    if (_bob.isPushing != _bubbled) {
+      _bubbled = !_bubbled;
+      final at = _bob.position.translate(0, _bobSize * 0.32);
+      if (_bubbled && at.dy > _sim.surface(at.dx)) {
+        _sim.addBubbles(at.dx, at.dy, 4);
+      }
+    }
     _sim.step(dt);
+    if (_line == null) {
+      _untilRemark -= step;
+      if (_untilRemark <= 0) _remark();
+    } else {
+      // He swims over and has waved before he starts.
+      _lineWait += step;
+      final there = _bob.isAt(_room.area.right) || _lineWait > 2.6;
+      if (_lineAge > 0 || there && !_bob.isDue(BobClip.wave) || _lineWait > 8) {
+        _lineAge += step;
+      }
+      if (_lineAge > _readingTime(_line!)) _hush();
+    }
   }
 
-  /// A little smaller in the morning, so all of it fits into the puddle.
-  double get _length =>
-      _size.width * (0.232 + 0.038 * (_sim.level / 0.35).clamp(0, 1));
+  double get _bobSize => min(_size.width * 0.55, _size.height * 0.56);
 
-  /// Where the fish may be: under the surface, and clear of the writing.
-  Rect get _room {
-    final l = _length;
-    final puddle = _sim.level < 0.3;
-    final bottom = _size.height - (puddle ? l * 0.50 : 74 + l * 0.30);
-    final top = max(_sim.restY + l * 0.44, 158 + l * 0.2);
-    return Rect.fromLTRB(
-      puddle ? _size.width * 0.60 : l * 0.95,
-      min(top, bottom),
-      _size.width - l * 0.95,
-      bottom,
+  /// Where Bob may be: in the water, and clear of the writing.
+  BobRoom get _room {
+    final s = _bobSize;
+    final Size(:width, :height) = _size;
+    final writing = TankPainter.smallLine(_scale).$2;
+    final (high, bottom, deep) = BobRoom.depth(
+      s,
+      _sim.restY,
+      height - s * 0.37,
+    );
+    final top = max(high, writing + s * 0.38);
+    final right = max(width / 2, width - s * 0.46);
+    return BobRoom(
+      Rect.fromLTRB(
+        // Without enough water to swim he stays on his side.
+        deep ? min(s * 0.62, right) : right - 6,
+        min(top, bottom),
+        right,
+        bottom,
+      ),
+      corner: Offset(150 * _scale + s * 0.46, height - 66 * _scale - s * 0.44),
+      deep: deep,
+      stay: _line == null ? null : right,
+    );
+  }
+
+  /// Something Bob says without being asked: hello now and then, a word in
+  /// passing later on.
+  void _remark() {
+    final now = appNow();
+    final hello =
+        _greeted == null || now.difference(_greeted!).inMinutes.abs() >= 20;
+    _untilRemark = 70 + _random.nextDouble() * 50;
+    if (!mounted || !_primed) return;
+    final state = context.read<AppState>();
+    final mood = _moodOf(state);
+    if (mood == BobMood.night) return;
+    if (hello) _greeted = now;
+    _say(
+      mood == BobMood.calm && hello ? BobMood.hello : mood,
+      clips: [
+        if (mood == BobMood.calm || mood == BobMood.full) ...[
+          if (hello) BobClip.wave,
+          BobClip.talk,
+        ],
+      ],
     );
   }
 
@@ -120,28 +189,64 @@ class _TankCardState extends State<TankCard>
     _quiet?.cancel();
     _tilt?.cancel();
     _ticker.dispose();
+    _bob.dispose();
+    _scenery.dispose();
     _sim.dispose();
     super.dispose();
   }
 
-  void _say(AppState state) {
-    final now = appNow();
-    final mood = state.settings.isAsleep(now)
-        ? BobMood.night
-        : state.today.goalMet
-        ? BobMood.full
-        : lagNow(state.today, state.settings, now) > worryingLag
-        ? BobMood.low
-        : BobMood.calm;
+  BobMood _moodOf(AppState state) =>
+      bobMood(state.today, state.settings, appNow());
+
+  void _say(
+    BobMood mood, {
+    List<BobClip> clips = const [],
+    bool asked = false,
+  }) {
     String next;
     do {
       next = bobLine(mood, context.lang);
-    } while (next == _line);
+    } while (next == _lastLine);
     _quiet?.cancel();
-    _quiet = Timer(const Duration(seconds: 5), () {
-      if (mounted) setState(() => _line = null);
+    if (context.reduceMotion) {
+      _quiet = Timer(
+        Duration(milliseconds: (_readingTime(next) * 1000).round()),
+        _hush,
+      );
+    }
+    if (!context.reduceMotion) _bob.perform(clips);
+    setState(() {
+      _asked = asked;
+      _line = _lastLine = next;
+      _lineAge = 0;
+      _lineWait = 0;
     });
-    setState(() => _line = next);
+  }
+
+  /// Seconds; longer lines take longer to read.
+  static double _readingTime(String line) => 3.2 + line.length * 0.045;
+
+  void _hush() {
+    if (!mounted) return;
+    setState(() {
+      _line = null;
+      _untilRemark = max(_untilRemark, 60);
+    });
+  }
+
+  void _answer(AppState state) {
+    final mood = _moodOf(state);
+    _bob.drop();
+    _say(
+      mood,
+      asked: true,
+      clips: [
+        if (mood == BobMood.calm || mood == BobMood.full) ...[
+          BobClip.giggle,
+          BobClip.talk,
+        ],
+      ],
+    );
   }
 
   void _onTap(Offset at, AppState state) {
@@ -150,10 +255,9 @@ class _TankCardState extends State<TankCard>
       _sim.poke(at.dx, 200);
       if (at.dy > _sim.surface(at.dx)) {
         _sim.addBubbles(at.dx, at.dy, 4);
-        _fish.call(at, _room);
       }
     }
-    _say(state);
+    _answer(state);
   }
 
   static const _emptyY = 0.8;
@@ -181,8 +285,11 @@ class _TankCardState extends State<TankCard>
     _sim
       ..targetLevel = _levelFor(today.progress, scale)
       ..targetAmount = today.totalMl.toDouble();
-    final lag = lagNow(today, state.settings, appNow());
-    _fish.energy = (1 - lag * 1.6).clamp(0.3, 1.0);
+    _bob.posture = switch (_moodOf(state)) {
+      BobMood.night => BobPosture.asleep,
+      BobMood.low || BobMood.empty => BobPosture.sad,
+      _ => BobPosture.up,
+    };
     final last = state.today.entries.lastOrNull;
     final fresh =
         _primed &&
@@ -195,8 +302,25 @@ class _TankCardState extends State<TankCard>
     } else if (fresh && !context.reduceMotion) {
       final x = _size.width * 0.66;
       _sim.pour(x, Colors.white);
-      _fish.call(Offset(x - _length * 0.4, _room.top), _room);
+      final done = today.goalMet && !_wasMet;
+      if (done) {
+        _sim
+          ..splash(_size.width * 0.3, Colors.white, count: 16)
+          ..splash(_size.width * 0.8, Colors.white, count: 16);
+      }
+      _bob
+        ..drop()
+        ..perform([
+          if (done) ...[BobClip.cheer, BobClip.cheer] else BobClip.drink,
+        ]);
+      if (done || _random.nextDouble() < 0.4) {
+        // Not in the middle of a build.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _say(done ? BobMood.goal : BobMood.thanks);
+        });
+      }
     }
+    _wasMet = today.goalMet;
     _lastEntry = last;
     if (context.reduceMotion) _sim.settle();
   }
@@ -254,7 +378,8 @@ class _TankCardState extends State<TankCard>
           fullY: _size.height * _fullY,
         );
         _follow(state, scale);
-        if (context.reduceMotion) _fish.place(_room.center);
+        _scale = scale;
+        if (context.reduceMotion) _bob.place(_room.area.centerRight);
         return Semantics(
           button: true,
           label: l10n.tankSemantics(
@@ -265,8 +390,8 @@ class _TankCardState extends State<TankCard>
             note,
           ),
           value: _line,
-          liveRegion: _line != null,
-          onTap: () => _say(state),
+          liveRegion: _line != null && _asked,
+          onTap: () => _answer(state),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTapUp: (d) => _onTap(d.localPosition, state),
@@ -277,11 +402,10 @@ class _TankCardState extends State<TankCard>
                   size: _size,
                   painter: TankPainter(
                     sim: _sim,
-                    fish: _fish,
-                    fishPainter: FishPainter(
-                      FishStyle.of(settings.fish).palette,
-                    ),
-                    length: _length,
+                    scenery: _scenery,
+                    bob: _bob,
+                    bobSize: _bobSize,
+                    look: TankLook.of(context),
                     hud: TankHud(
                       scale: scale,
                       number: volume.number,
@@ -297,6 +421,8 @@ class _TankCardState extends State<TankCard>
                       title: title,
                       note: note,
                       line: _line,
+                      lineRight: _room.area.right - _bobSize * 0.25,
+                      lineAge: () => context.reduceMotion ? 1 : _lineAge,
                       behind: behind,
                     ),
                   ),

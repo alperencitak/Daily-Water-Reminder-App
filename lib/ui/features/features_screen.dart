@@ -6,6 +6,9 @@ import '../../l10n/app_localizations.dart';
 import '../../modules/module.dart';
 import '../../modules/module_state.dart';
 import '../../state/app_state.dart';
+import '../../state/premium_state.dart';
+import '../bob/bob_perch.dart';
+import '../goal/plan_card.dart';
 import '../goal/week_page.dart';
 import '../icons.dart';
 import '../kit.dart';
@@ -41,7 +44,12 @@ class FeaturesScreen extends StatelessWidget {
             padding: tabPadding(context),
             children: [
               PageTitle(l10n.navFeatures, subtitle: l10n.featuresBody),
-              const _WeekCard(),
+              // Room for Bob, who sleeps on the card.
+              const SizedBox(height: 38),
+              if (context.select<PremiumState, bool>((p) => p.isPlus))
+                const _WeekCard()
+              else
+                const PlanCard(),
               group(l10n.featuresTrack, const [
                 Module.steps,
                 Module.weight,
@@ -72,45 +80,51 @@ class _WeekCard extends StatelessWidget {
     final active = {for (final a in settings.week) ...a.days}.length;
     return Pressable(
       scale: 0.985,
-      onTap: () => openPage<void>(context, const WeekPage()),
-      child: Aurora(
-        padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.weekPlan,
-                      style: geist(22, 600, color: onAurora),
+      onTap: () => openWeekPlan(context),
+      child: PerchedBob(
+        Perch.lie,
+        right: 14,
+        child: Aurora(
+          padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.weekPlan,
+                        style: geist(22, 600, color: onAurora),
+                      ),
                     ),
-                  ),
-                  const Icon(
-                    AppIcons.chevronRight,
-                    size: 20,
-                    color: Colors.white,
-                  ),
-                ],
+                    const Icon(
+                      AppIcons.chevronRight,
+                      size: 20,
+                      color: Colors.white,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 5),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Text(
-                active == 0 ? l10n.weekEmptyBody : l10n.weekActiveDays(active),
-                style: geist(15, 400, color: onAuroraSoft, height: 1.4),
+              const SizedBox(height: 5),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Text(
+                  active == 0
+                      ? l10n.weekEmptyBody
+                      : l10n.weekActiveDays(active),
+                  style: geist(15, 400, color: onAuroraSoft, height: 1.4),
+                ),
               ),
-            ),
-            const SizedBox(height: 20),
-            WeekGoals(
-              settings: settings,
-              volume: volumeOf(context),
-              height: 60,
-            ),
-          ],
+              const SizedBox(height: 20),
+              WeekGoals(
+                settings: settings,
+                volume: volumeOf(context),
+                height: 60,
+              ),
+            ],
+          ),
         ),
       ),
     );

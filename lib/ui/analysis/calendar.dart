@@ -112,7 +112,7 @@ class _Cell extends StatelessWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: c.chartSoft,
-                          gradient: met ? NightSky.rise : null,
+                          gradient: met ? Sea.rise : null,
                         ),
                       ),
                     ),
@@ -133,7 +133,7 @@ class _Cell extends StatelessWidget {
                       14,
                       600,
                       tabular: true,
-                      color: met ? Colors.white : c.ink,
+                      color: met ? Sea.ink : c.ink,
                     ),
                   ),
                 ),

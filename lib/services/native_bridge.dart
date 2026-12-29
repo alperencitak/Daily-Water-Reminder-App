@@ -36,6 +36,8 @@ Future<void> migrateFromNativeApp(WaterRepository repo) async {
   await repo.setFlag(WaterRepository.migratedKey, true);
 }
 
+/// The banner of this build, see android/app/build.gradle.kts. Empty when it has
+/// none, then there are no ads.
 Future<String> adUnitId() async {
   if (!_isAndroid) return '';
   try {

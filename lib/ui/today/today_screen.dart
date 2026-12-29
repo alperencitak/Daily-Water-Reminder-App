@@ -9,14 +9,18 @@ import '../../modules/module_state.dart';
 import '../../services/native_bridge.dart';
 import '../../state/analysis_state.dart';
 import '../../state/app_state.dart';
+import '../../state/premium_state.dart';
 import '../features/module_tile.dart';
 import '../goal/goal_card.dart';
 import '../icons.dart';
 import '../insight_row.dart';
 import '../kit.dart';
 import '../log_drink.dart';
+import '../plus/adaptive_goal_banner.dart';
 import '../tank/tank_card.dart';
 import '../theme.dart';
+import '../widgets/streak_flame.dart';
+import '../widgets/glass_icon.dart';
 import 'amount_sheet.dart';
 import 'flow_chart.dart';
 import 'reminder_card.dart';
@@ -35,6 +39,7 @@ class TodayScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final l10n = AppLocalizations.of(context);
+    final plus = context.select<PremiumState, bool>((p) => p.isPlus);
     final insight = context.watch<AnalysisState>().insights.firstOrNull;
     return SafeArea(
       bottom: false,
@@ -57,6 +62,12 @@ class TodayScreen extends StatelessWidget {
               const SizedBox(height: 14),
               const ReminderCard(),
               const SizedBox(height: 12),
+              if (!plus) ...[
+                // Room for Bob, who holds on to its corner.
+                const SizedBox(height: 48),
+                const AdaptiveGoalBanner(),
+                const SizedBox(height: 12),
+              ],
               const GoalCard(),
               const _Modules(),
               GroupTitle(l10n.flowTitle),
@@ -134,13 +145,19 @@ class _Header extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: 44),
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 decoration: BoxDecoration(
-                  color: c.card,
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: context.isDark
+                        ? const [Color(0xFF3A2620), Color(0xFF45301A)]
+                        : const [Color(0xFFFFEFE2), Color(0xFFFFE7B8)],
+                  ),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(AppIcons.flame, size: 18, color: c.coral),
+                    const StreakFlame(size: 23),
                     const SizedBox(width: 6),
                     Text(
                       '$streak',
@@ -212,18 +229,18 @@ class _QuickAdd extends StatelessWidget {
           child: Container(
             constraints: const BoxConstraints(minHeight: 66),
             decoration: BoxDecoration(
-              gradient: NightSky.line,
+              gradient: Sea.line,
               borderRadius: BorderRadius.circular(22),
-              boxShadow: NightSky.glow,
+              boxShadow: Sea.glow,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(AppIcons.plus, size: 24, color: Colors.white),
-                const SizedBox(width: 10),
+                GlassIcon(cup, size: 30, color: Sea.ink),
+                const SizedBox(width: 12),
                 Text(
-                  volume(cup),
-                  style: geist(23, 600, color: Colors.white, tabular: true),
+                  '+${volume(cup)}',
+                  style: geist(23, 600, color: Sea.ink, tabular: true),
                 ),
               ],
             ),
@@ -235,6 +252,7 @@ class _QuickAdd extends StatelessWidget {
             for (final ml in others) ...[
               Expanded(
                 child: _Chip(
+                  ml: ml,
                   text: volume.number(ml),
                   label: l10n.addAmount(volume(ml)),
                   onTap: () => logDrink(context, ml),
@@ -257,8 +275,15 @@ class _QuickAdd extends StatelessWidget {
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({this.text, this.icon, required this.label, required this.onTap});
+  const _Chip({
+    this.ml = 0,
+    this.text,
+    this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
+  final int ml;
   final String? text;
   final IconData? icon;
   final String label;
@@ -271,7 +296,8 @@ class _Chip extends StatelessWidget {
       label: label,
       onTap: onTap,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 52),
+        constraints: const BoxConstraints(minHeight: 54),
+        padding: const EdgeInsets.symmetric(horizontal: 6),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: c.card,
@@ -279,7 +305,19 @@ class _Chip extends StatelessWidget {
         ),
         child: icon != null
             ? Icon(icon, size: 20, color: c.ink)
-            : Text(text!, style: geist(17, 600, color: c.ink, tabular: true)),
+            : FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  children: [
+                    GlassIcon(ml, size: 24, color: c.accent),
+                    const SizedBox(width: 6),
+                    Text(
+                      text!,
+                      style: geist(17, 600, color: c.ink, tabular: true),
+                    ),
+                  ],
+                ),
+              ),
       ),
     );
   }

@@ -24,6 +24,15 @@ void main() {
     dark: true,
     lang: 'en',
   );
+  shot('features_free_dark', page, dark: true);
+  shot('features_free_big', page, textScale: 1.6);
+  Widget fasting() => modulePage(Module.fasting);
+  for (final dark in [false, true]) {
+    final suffix = dark ? '_dark' : '';
+    shot('fast_first$suffix', fasting, dark: dark, days: 0);
+    shot('fast_low$suffix', fasting, dark: dark, modules: all, scroll: 700);
+  }
+  shot('fast_big_en', fasting, lang: 'en', textScale: 1.6, scroll: 700);
   for (final m in all) {
     shot('module_${m.name}', () => modulePage(m), modules: all, plus: true);
   }

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remindertodrinkwaterapp/content/format.dart';
+import 'package:remindertodrinkwaterapp/content/messages.dart';
 import 'package:remindertodrinkwaterapp/data/activities.dart';
 import 'package:remindertodrinkwaterapp/data/models.dart';
 import 'package:remindertodrinkwaterapp/data/stats.dart';
@@ -26,7 +27,7 @@ void main() {
       final now = DateTime(2026, 10, 27, 12, 30);
       final plan = planReminders(
         settings: settings,
-        today: _day(now),
+        today: _day(now, drinks: [100]),
         now: now,
       );
       expect(plan.first.time, DateTime(2026, 10, 27, 13));
@@ -112,7 +113,7 @@ void main() {
             PlanSlot(20, 150),
           ],
         ),
-        today: _day(now),
+        today: _day(now, drinks: [100]),
         now: now,
       );
       expect(plan.take(4).map((r) => (r.time, r.ml, r.kind)), [
@@ -148,6 +149,29 @@ void main() {
       expect(savers(drunk: 2000), isEmpty);
     });
 
+    test('an evening without a single glass gets its own call', () {
+      final now = DateTime(2026, 10, 27, 12, 30);
+      List<PlannedReminder> plan(List<int> drinks) => planReminders(
+        settings: settings,
+        today: _day(now, drinks: drinks),
+        now: now,
+        streak: 3,
+      );
+      List<DateTime> calls(List<int> drinks) => [
+        for (final r in plan(drinks))
+          if (r.kind == ReminderKind.empty) r.time,
+      ];
+      // Bed time is 21:00.
+      expect(calls([]).first, DateTime(2026, 10, 27, 17, 30));
+      // One glass is enough for today; the days to come are still open.
+      expect(calls([100]).first, DateTime(2026, 10, 28, 17, 30));
+      // Its neighbours stay away.
+      final times = plan([]).map((r) => r.time);
+      expect(times, isNot(contains(DateTime(2026, 10, 27, 17))));
+      expect(times, isNot(contains(DateTime(2026, 10, 27, 18))));
+      expect(times, contains(DateTime(2026, 10, 27, 16)));
+    });
+
     test('automatic interval spreads glasses over the day', () {
       // 14 h window, 2400 ml in 200 ml glasses = 12 glasses -> 70 min -> 75.
       const s = AppSettings(goalMl: 2400, cupMl: 200);
@@ -165,6 +189,7 @@ void main() {
       at: 18 * 60,
     );
     const settings = AppSettings(
+      adaptive: true,
       goalMl: 2000,
       cupMl: 250,
       wakeMinutes: 9 * 60,
@@ -282,5 +307,24 @@ void main() {
       expect(stats.goalDaysLast30, 5);
       expect(stats.averageMl, (2000 * 4 + 500 + 2100 + 300) ~/ 7);
     });
+  });
+
+  test('Bob knows how the day is going', () {
+    const settings = AppSettings(
+      goalMl: 2000,
+      wakeMinutes: 8 * 60,
+      sleepMinutes: 23 * 60,
+    );
+    BobMood at(int hour, List<int> drinks) {
+      final now = DateTime(2026, 10, 27, hour);
+      return bobMood(_day(now, drinks: drinks), settings, now);
+    }
+
+    expect(at(9, []), BobMood.calm);
+    expect(at(13, []), BobMood.low);
+    expect(at(20, []), BobMood.empty);
+    expect(at(20, [250]), BobMood.low);
+    expect(at(20, [2000]), BobMood.full);
+    expect(at(2, []), BobMood.night);
   });
 }

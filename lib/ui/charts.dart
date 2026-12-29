@@ -143,7 +143,7 @@ class _BarsPainter extends CustomPainter {
   final AppColors colors;
   final Color color;
 
-  /// Runs from blue to violet instead of one [color].
+  /// Gets lighter towards the top instead of having one [color].
   final bool rise;
   final Color soft;
 
@@ -183,7 +183,7 @@ class _BarsPainter extends CustomPainter {
           Paint()
             ..color = (reached ? color : soft).withValues(alpha: dim ? 0.4 : 1)
             ..shader = reached && rise
-                ? NightSky.rise
+                ? Sea.rise
                       .withOpacity(dim ? 0.4 : 1)
                       .createShader(Rect.fromLTWH(0, top, size.width, h))
                 : null,
@@ -320,12 +320,12 @@ class _RingPainter extends CustomPainter {
     canvas.drawArc(rect, 0, 2 * pi, false, paint..color = track);
     if (value > 0) {
       if (size.width > 100) {
-        // Large rings drift towards the violet of the night sky. The seam
+        // Large rings get lighter on their way round. The seam
         // lies just before the round cap at the start.
         final cap = stroke / size.width * 1.4;
         paint.shader = SweepGradient(
           endAngle: min(2 * pi, 2 * pi * value + cap * 2),
-          colors: [color, Color.lerp(color, const Color(0xFF9A6BFF), 0.6)!],
+          colors: [color, Color.lerp(color, const Color(0xFF8FDCFF), 0.6)!],
           transform: GradientRotation(-pi / 2 - cap),
         ).createShader(rect);
       }

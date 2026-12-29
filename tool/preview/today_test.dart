@@ -18,5 +18,8 @@ void main() {
   shot('today_low', page, share: 0.1, hour: 15);
   shot('today_dark', page, dark: true, share: 0.8, modules: some);
   shot('today_full_en', page, lang: 'en', share: 1.05, hour: 19);
+  shot('today_morning', page, share: 0, hour: 8);
+  shot('today_empty', page, share: 0, hour: 20, dark: true);
+  shot('today_night', page, share: 0.5, hour: 23, dark: true);
   shot('today_big', page, textScale: 1.6);
 }

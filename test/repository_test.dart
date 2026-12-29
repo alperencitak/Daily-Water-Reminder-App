@@ -82,7 +82,6 @@ void main() {
       quietBeforeBed: 60,
       pausedUntil: () => DateTime(2026, 12, 1, 9),
       plan: const [PlanSlot(480, 300), PlanSlot(600, 250)],
-      fish: 'jade',
       analysisReminder: false,
       onTime: true,
       language: () => 'tr',
@@ -96,6 +95,7 @@ void main() {
           at: 7 * 60 + 30,
         ),
       ],
+      adaptive: true,
       stepsRaiseGoal: false,
       heatRaisesGoal: true,
     );
@@ -111,6 +111,7 @@ void main() {
     expect(odd.goalMl, 1800);
     expect(odd.plan, isEmpty);
     expect(odd.week, isEmpty);
+    expect(odd.adaptive, isFalse);
     expect(odd.stepsRaiseGoal, isTrue);
   });
 

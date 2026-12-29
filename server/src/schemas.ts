@@ -11,7 +11,6 @@ export const SessionRequest = z.object({
       token: z.string().min(10).max(4000),
     })
     .nullish(),
-  test_plus: z.boolean().optional(),
 });
 
 /** The summary is free-form JSON for the model; only its size is limited. */

@@ -54,19 +54,9 @@ class PremiumState extends ChangeNotifier {
   StreamSubscription<List<PurchaseDetails>>? _purchases;
   GooglePlayPurchaseDetails? _active;
 
-  static const _testKey = 'test_plus';
-
-  /// Builds that show a switch for Plus in the settings: debug builds, and
-  /// release builds made with --dart-define=TEST_PLUS=true. Never the one for
-  /// the store.
-  static const isTestBuild = kDebugMode || bool.fromEnvironment('TEST_PLUS');
-
   bool _owned = false;
 
-  /// Plus without a subscription, for trying it out in a test build.
-  bool testPlus = false;
-
-  bool get isPlus => _owned || testPlus;
+  bool get isPlus => _owned;
   StoreStatus store = StoreStatus.loading;
   List<PlusOffer> offers = const [];
   bool buying = false;
@@ -83,10 +73,6 @@ class PremiumState extends ChangeNotifier {
   Future<void> init() => _started ??= _start();
 
   Future<void> _start() async {
-    if (isTestBuild) {
-      testPlus = await _repo.getFlag(_testKey);
-      _ai.testPlus = testPlus;
-    }
     final until = int.tryParse(await _repo.getString(_cacheKey) ?? '');
     if (until != null && DateTime.now().millisecondsSinceEpoch < until) {
       _owned = true;
@@ -266,14 +252,6 @@ class PremiumState extends ChangeNotifier {
     final m = RegExp(r'^P(\d+)([DWMY])$').firstMatch(period);
     if (m == null) return 0;
     return int.parse(m[1]!) * const {'D': 1, 'W': 7, 'M': 30, 'Y': 365}[m[2]!]!;
-  }
-
-  Future<void> setTestPlus(bool on) async {
-    if (!isTestBuild) return;
-    testPlus = on;
-    _ai.testPlus = on;
-    notifyListeners();
-    await _repo.setFlag(_testKey, on);
   }
 
   /// Tests and the store screenshot tool.

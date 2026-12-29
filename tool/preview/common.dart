@@ -7,6 +7,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:remindertodrinkwaterapp/ui/bob/bob_clips.dart';
+import 'package:remindertodrinkwaterapp/ui/bob/bob_perch.dart';
 import 'package:remindertodrinkwaterapp/ui/shaders.dart';
 
 /// Fonts are not loaded by flutter_test unless asked for.
@@ -29,6 +31,8 @@ Future<void> loadPreviewFonts() async {
     '$cache/artifacts/material_fonts/materialicons-regular.otf',
   );
   await Shaders.load();
+  await BobStill.load(BobStill.values);
+  await Future.wait([for (final perch in Perch.values) perch.load()]);
 }
 
 Future<ui.Image> capture(WidgetTester tester, GlobalKey key, double ratio) =>

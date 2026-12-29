@@ -87,7 +87,7 @@ class AiClient {
 
   void _count(AiFeature feature, int left) {
     _left[feature] = left;
-    if (_purchase != null || _testPlus) return;
+    if (_purchase != null) return;
     unawaited(
       _repo.setString(
         _usageKey,
@@ -99,22 +99,9 @@ class AiClient {
     );
   }
 
-  bool _testPlus = false;
-
-  /// Asks for Plus without a purchase; servers in production say no.
-  set testPlus(bool value) {
-    if (value == _testPlus) return;
-    _testPlus = value;
-    _forget();
-  }
-
   set purchase(PurchaseProof? value) {
     if (value?.token == _purchase?.token) return;
     _purchase = value;
-    _forget();
-  }
-
-  void _forget() {
     _token = null;
     _left.clear();
     unawaited(load());
@@ -200,7 +187,6 @@ class AiClient {
             'product_id': purchase.productId,
             'token': purchase.token,
           },
-        if (_testPlus) 'test_plus': true,
       }, null),
     );
     _token = json['token'] as String;

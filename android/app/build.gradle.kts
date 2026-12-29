@@ -60,6 +60,11 @@ android {
             manifestPlaceholders["ADMOB_APP_ID"] = admobTestAppId
             buildConfigField("String", "ADMOB_AD_UNIT_ID", "\"$admobTestBannerId\"")
         }
+        // For measuring (flutter run --profile): test ads as well.
+        getByName("profile") {
+            manifestPlaceholders["ADMOB_APP_ID"] = admobTestAppId
+            buildConfigField("String", "ADMOB_AD_UNIT_ID", "\"$admobTestBannerId\"")
+        }
         release {
             signingConfig = if (keystoreProperties.isNotEmpty()) {
                 signingConfigs.getByName("release")

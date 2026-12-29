@@ -2,7 +2,7 @@
 #include <flutter/runtime_effect.glsl>
 
 // Water seen through the side of a glass tank: colour by depth, slow clouds of
-// aurora light, soft shafts from the surface and a faint net of caustics.
+// light, soft shafts from the surface and a faint net of caustics.
 
 precision highp float;
 
@@ -10,6 +10,7 @@ uniform vec2 uSize;
 uniform float uTime;
 uniform float uTop;     // y of the calm surface
 uniform float uLight;   // strength of the light, lower in the dark theme
+uniform float uShade;   // how much the corners darken
 uniform vec3 uShallow;
 uniform vec3 uMid;
 uniform vec3 uDeep;
@@ -52,13 +53,13 @@ void main() {
       ? mix(uShallow, uMid, smoothstep(0.0, 0.45, depth))
       : mix(uMid, uDeep, smoothstep(0.45, 1.0, depth));
 
-  // The night sky goes on under water.
+  // Lighter and greener water drifts through.
   vec2 uv = p / w;
   float t = uTime * 0.06;
   float a1 = noise(uv * 2.3 + vec2(t, -t * 0.7));
   float a2 = noise(uv * 2.0 + vec2(7.3 - t * 0.8, 2.1 + t * 0.5) + a1 * 0.9);
-  col = mix(col, vec3(0.52, 0.27, 0.95), smoothstep(0.42, 0.95, a1) * 0.62 * (1.0 - 0.45 * depth));
-  col = mix(col, vec3(0.10, 0.62, 0.92), smoothstep(0.50, 0.95, a2) * 0.46 * (1.0 - 0.6 * depth));
+  col = mix(col, uShallow * 0.75 + 0.25 * vec3(0.62, 0.92, 1.0), smoothstep(0.42, 0.95, a1) * 0.55 * (1.0 - 0.45 * depth));
+  col = mix(col, uShallow * vec3(0.70, 1.02, 1.03), smoothstep(0.50, 0.95, a2) * 0.42 * (1.0 - 0.6 * depth));
 
   // Shafts fan out from a point above the tank.
   vec2 from = vec2(w * 0.24, uTop - w * 0.75);
@@ -79,7 +80,7 @@ void main() {
 
   // Corners fall away.
   vec2 v = p / uSize - 0.5;
-  col *= 1.0 - 0.34 * smoothstep(0.32, 0.86, length(v * vec2(0.9, 1.0)));
+  col *= 1.0 - uShade * smoothstep(0.32, 0.86, length(v * vec2(0.9, 1.0)));
 
   // Break up banding.
   float n = fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);

@@ -14,7 +14,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   // Awake from 9 to 23.
-  const settings = AppSettings(goalMl: 2000);
+  const settings = AppSettings(goalMl: 2000, adaptive: true);
   final day = DateTime(2026, 11, 12); // a Thursday
   DateTime at(int h, [int m = 0]) => DateTime(2026, 11, 12, h, m);
 
@@ -292,6 +292,24 @@ void main() {
       await again.heatChanged(null);
       expect(again.today.goalMl, 2150);
       again.dispose();
+    });
+
+    test('without Plus only what is added by hand counts', () async {
+      await state.updateSettings(
+        state.settings.copyWith(week: const [gym], heatRaisesGoal: true),
+      );
+      await state.stepsChanged(9200);
+      await state.heatChanged(33);
+      expect(await goal(), greaterThan(2450));
+
+      await state.setAdaptive(false);
+      expect(await goal(), 2000);
+      expect(state.settings.week, [gym]);
+      await state.stepsChanged(12000);
+      await state.heatChanged(35);
+      expect(await goal(), 2000);
+      await state.addExtra(ActivityKind.walk, 60, Effort.medium);
+      expect(await goal(), greaterThan(2000));
     });
 
     test('heat only counts when it was asked for', () async {

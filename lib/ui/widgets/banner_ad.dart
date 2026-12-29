@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,13 +14,19 @@ class Ads {
   /// banner that pushes the page down makes people tap the wrong thing.
   static final slotOpen = ValueNotifier<bool>(false);
   static String _unitId = '';
+  static bool _starting = false;
 
   /// Never called for Plus members, so nothing ad-related even loads for them.
+  /// Safe to call again: a start that failed is tried once more.
   static Future<void> init() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
-    if (_unitId.isNotEmpty) return;
-    _unitId = await adUnitId();
-    if (_unitId.isEmpty) return;
+    if (_starting || ready.value) return;
+    _starting = true;
+    if (_unitId.isEmpty) _unitId = await adUnitId();
+    if (_unitId.isEmpty) {
+      _starting = false;
+      return;
+    }
     slotOpen.value = true;
 
     ConsentInformation.instance.requestConsentInfoUpdate(
@@ -29,6 +37,7 @@ class Ads {
   }
 
   static Future<void> _start() async {
+    _starting = false;
     if (ready.value) return;
     if (!await ConsentInformation.instance.canRequestAds()) {
       slotOpen.value = false;
@@ -61,6 +70,7 @@ class BannerAdView extends StatefulWidget {
 class _BannerAdViewState extends State<BannerAdView> {
   BannerAd? _ad;
   bool _loaded = false;
+  Timer? _retry;
 
   @override
   void initState() {
@@ -82,9 +92,12 @@ class _BannerAdViewState extends State<BannerAdView> {
         },
         onAdFailedToLoad: (ad, _) {
           ad.dispose();
-          // Probably offline.
+          // Probably offline. The room closes until there is one.
           Ads.slotOpen.value = false;
-          if (mounted) setState(() => _ad = null);
+          if (!mounted) return;
+          setState(() => _ad = null);
+          _retry?.cancel();
+          _retry = Timer(const Duration(minutes: 1), _load);
         },
       ),
     )..load();
@@ -93,6 +106,7 @@ class _BannerAdViewState extends State<BannerAdView> {
   @override
   void dispose() {
     Ads.ready.removeListener(_load);
+    _retry?.cancel();
     _ad?.dispose();
     super.dispose();
   }

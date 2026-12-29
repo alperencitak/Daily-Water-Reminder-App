@@ -47,11 +47,9 @@ describe("sessions", () => {
     expect(json).toMatchObject({ plan: "free", remaining: left });
   });
 
-  it("only turn into Plus for testing where that is allowed", async () => {
-    const ask = () => call(env, "/v1/session", { install_id: installId(1), test_plus: true });
-    expect((await ask()).json.plan).toBe("free");
-    env.ALLOW_TEST_PLUS = "1";
-    expect((await ask()).json).toMatchObject({ plan: "plus", remaining: { analysis: 4 } });
+  it("don't turn into Plus just because the app says so", async () => {
+    const { json } = await call(env, "/v1/session", { install_id: installId(1), test_plus: true });
+    expect(json).toMatchObject({ plan: "free", remaining: left });
   });
 
   it("are refused when missing, changed or expired", async () => {

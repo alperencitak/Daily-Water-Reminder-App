@@ -81,7 +81,7 @@ class WaterWidgetProvider : HomeWidgetProvider() {
     }
 
     /**
-     * The night sky of the app with the water in front of it, stretched by the view to the size of
+     * Light water under light air, as in the app by day (TankLook.day), stretched by the view to the size of
      * the widget.
      */
     private fun water(level: Float): Bitmap {
@@ -96,11 +96,10 @@ class WaterWidgetProvider : HomeWidgetProvider() {
             )
             canvas.drawPaint(paint)
         }
-        canvas.drawColor(0xFF0B1024.toInt())
-        glow(1f, 0f, 0.95f, 0xA67A3FE8.toInt())
-        glow(0.35f, 0.1f, 0.6f, 0x663A4BE0)
+        canvas.drawColor(0xFFDDF1FD.toInt())
+        glow(1f, 0f, 0.95f, 0xE6FFFFFF.toInt())
 
-        // A little is always left for the fish.
+        // A little is always left for Bob.
         val top = size * (1 - (0.06f + 0.88f * level.coerceIn(0f, 1f)))
 
         fun surface(x: Int) = top + 4 * sin(2 * PI * x / size).toFloat()
@@ -115,14 +114,14 @@ class WaterWidgetProvider : HomeWidgetProvider() {
         }
         paint.shader = LinearGradient(
             0f, top, 0f, size.toFloat(),
-            intArrayOf(0xFF3B63F3.toInt(), 0xFF2B35B4.toInt(), 0xFF171A57.toInt()),
+            intArrayOf(0xFF93D9FC.toInt(), 0xFF5DBFF7.toInt(), 0xFF35A3EC.toInt()),
             null, Shader.TileMode.CLAMP,
         )
         canvas.drawPath(body, paint)
 
         // Light on the edge of the water.
         paint.shader = null
-        paint.color = 0x99CDD8FF.toInt()
+        paint.color = 0xF2FFFFFF.toInt()
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 2.5f
         canvas.drawPath(line, paint)

@@ -1,16 +1,15 @@
-// Draws the launcher icon with the app's own fish and colours.
+// Draws the launcher icon: a glass of water in the app's light blue.
 //
 //   flutter test tool/icon/icon_test.dart
 //   python tool/icon/pack.py
 //
 // The first command writes the layers to build/icon, the second one puts them
 // into every size Android and the store need (Pillow has to be installed).
-import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:remindertodrinkwaterapp/ui/tank/fish_painter.dart';
-import 'package:remindertodrinkwaterapp/ui/tank/tank_painter.dart';
+import 'package:material_ui/material_ui.dart' show Matrix4;
+import 'package:remindertodrinkwaterapp/ui/widgets/glass_icon.dart';
 
 import '../preview/common.dart';
 
@@ -18,9 +17,6 @@ import '../preview/common.dart';
 /// and the middle 66 are never cut off.
 const _layer = 108.0;
 const _pixels = 1296;
-
-/// Body length of the fish; with its tail it is about 1.6 times as long.
-const _fish = 37.5;
 
 void main() {
   testWidgets('icon layers', (tester) async {
@@ -36,64 +32,116 @@ void main() {
     }
 
     await layer('background', _background);
-    await layer('foreground', _drawFish);
+    await layer('foreground', _glass);
+    await layer('monochrome', _shape);
   });
 }
 
-void _drawFish(ui.Canvas canvas) {
+/// Stands a little low, as the water makes its lower half heavier.
+const _box = ui.Rect.fromLTWH(35.2, 30.2, 37.6, 47.6);
+const _wall = 3.3;
+
+/// The water inside the glass, with its surface at [y] in the glass's height.
+ui.Path _water(double y, {double height = 2.6, bool mirrored = false}) {
+  final surface = wave(_layer, 0, height);
+  final path = surface
+    ..lineTo(_layer, _layer)
+    ..lineTo(0, _layer)
+    ..close();
+  // One wave is as wide as the glass.
+  final scale = _box.width / _layer;
+  final at = Matrix4.translationValues(
+    mirrored ? _box.right : _box.left,
+    _box.top + _box.height * y,
+    0,
+  )..scaleByDouble(mirrored ? -scale : scale, 1, 1, 1);
+  return path.transform(at.storage);
+}
+
+void _glass(ui.Canvas canvas) {
+  final glass = glassPath(_box);
   canvas
-    ..translate(_layer / 2 + _fish * 0.29, _layer / 2 + 1.5)
-    ..rotate(-0.07)
-    ..scale(_fish);
-  FishPainter(FishStyle.of('ember').palette)
-      .paint(canvas, const FishPose(time: 1.4, speed: 0.2));
+    ..drawPath(
+      glass.shift(const ui.Offset(0, 2.4)),
+      ui.Paint()
+        ..color = const ui.Color(0x47064A80)
+        ..maskFilter = const ui.MaskFilter.blur(ui.BlurStyle.normal, 3),
+    )
+    // The empty part is thick, frosted glass.
+    ..drawPath(glass, ui.Paint()..color = const ui.Color(0xFFE9F7FF))
+    ..save()
+    ..clipPath(glass)
+    ..drawPath(
+      _water(0.36, mirrored: true),
+      ui.Paint()..color = const ui.Color(0xFF7FD3FC),
+    )
+    ..drawPath(
+      _water(0.41),
+      ui.Paint()
+        ..shader = ui.Gradient.linear(
+          ui.Offset(0, _box.top + _box.height * 0.4),
+          _box.bottomCenter,
+          const [ui.Color(0xFF2FA6F0), ui.Color(0xFF0B6FC2)],
+        ),
+    )
+    ..restore();
+  // A reflection along the left side.
+  canvas
+    ..drawLine(
+      const ui.Offset(42.6, 53.2),
+      const ui.Offset(43.8, 65),
+      ui.Paint()
+        ..color = const ui.Color(0x8CFFFFFF)
+        ..strokeWidth = 2.4
+        ..strokeCap = ui.StrokeCap.round,
+    )
+    ..drawPath(
+      glass,
+      ui.Paint()
+        ..style = ui.PaintingStyle.stroke
+        ..strokeWidth = _wall
+        ..strokeJoin = ui.StrokeJoin.round
+        ..color = const ui.Color(0xFFFFFFFF),
+    );
+}
+
+/// Only the shape, for themed icons.
+void _shape(ui.Canvas canvas) {
+  final glass = glassPath(_box);
+  final white = ui.Paint()..color = const ui.Color(0xFFFFFFFF);
+  canvas
+    ..save()
+    ..clipPath(glass)
+    ..drawPath(_water(0.41), white)
+    ..restore()
+    ..drawPath(
+      glass,
+      ui.Paint()
+        ..style = ui.PaintingStyle.stroke
+        ..strokeWidth = _wall
+        ..strokeJoin = ui.StrokeJoin.round
+        ..color = const ui.Color(0xFFFFFFFF),
+    );
 }
 
 void _background(ui.Canvas canvas) {
   const all = ui.Rect.fromLTWH(0, 0, _layer, _layer);
-  void glow(double x, double y, double radius, int color) => canvas.drawRect(
-    all,
-    ui.Paint()
-      ..shader = ui.Gradient.radial(ui.Offset(x, y), radius, [
-        ui.Color(color),
-        ui.Color(color & 0xFFFFFF),
-      ]),
-  );
-  canvas.drawRect(all, ui.Paint()..color = const ui.Color(0xFF0E1330));
-  glow(84, 16, 52, 0xE68A48F0);
-  glow(28, 22, 40, 0x994257F0);
-
-  double surface(double x) => 35.5 + 1.8 * sin(x / _layer * 4 * pi + 0.6);
-  final line = ui.Path()..moveTo(0, surface(0));
-  for (var x = 1.0; x <= _layer; x++) {
-    line.lineTo(x, surface(x));
-  }
-  final body = ui.Path.from(line)
-    ..lineTo(_layer, _layer)
-    ..lineTo(0, _layer)
-    ..close();
-  canvas.drawPath(
-    body,
-    ui.Paint()
-      ..shader = ui.Gradient.linear(
-        const ui.Offset(0, 33),
-        const ui.Offset(0, 100),
-        const [ui.Color(0xFF4A74FF), TankLook.mid, ui.Color(0xFF1B1E66)],
-        const [0, 0.55, 1],
-      ),
-  );
-  canvas.drawPath(
-    line,
-    ui.Paint()
-      ..style = ui.PaintingStyle.stroke
-      ..strokeWidth = 1.1
-      ..color = const ui.Color(0xD9E4EAFF),
-  );
-  for (final (x, y, r) in const [(83.0, 46.0, 1.8), (78.5, 41.0, 1.1)]) {
-    canvas.drawCircle(
-      ui.Offset(x, y),
-      r,
-      ui.Paint()..color = const ui.Color(0x73FFFFFF),
+  canvas
+    ..drawRect(
+      all,
+      ui.Paint()
+        ..shader = ui.Gradient.linear(
+          const ui.Offset(30, 14),
+          const ui.Offset(78, 98),
+          const [ui.Color(0xFF7FD8FF), ui.Color(0xFF3DB2F6)],
+        ),
+    )
+    ..drawRect(
+      all,
+      ui.Paint()
+        ..shader = ui.Gradient.radial(const ui.Offset(78, 22), 52, const [
+          ui.Color(0x80FFFFFF),
+          ui.Color(0x00FFFFFF),
+        ]),
     );
-  }
 }

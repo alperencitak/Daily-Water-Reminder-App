@@ -18,6 +18,7 @@ import '../plus/paywall_screen.dart';
 import '../plus/plus_hint.dart';
 import '../tank/tank_card.dart' show durationText;
 import '../theme.dart';
+import '../widgets/aurora.dart';
 
 class FastingPage extends StatefulWidget {
   const FastingPage({super.key});
@@ -89,6 +90,10 @@ class _FastingPageState extends State<FastingPage> {
         },
       ),
       children: [
+        if (start == null && data.fasts.isEmpty) ...[
+          const _Intro(),
+          const SizedBox(height: 12),
+        ],
         SurfaceCard(
           padding: const EdgeInsets.fromLTRB(20, 30, 20, 24),
           child: Column(
@@ -122,7 +127,9 @@ class _FastingPageState extends State<FastingPage> {
                 ),
               ),
               if (start != null) ...[
-                const SizedBox(height: 26),
+                const SizedBox(height: 20),
+                const _KeepDrinking(),
+                const SizedBox(height: 22),
                 Row(
                   children: [
                     Expanded(
@@ -157,6 +164,8 @@ class _FastingPageState extends State<FastingPage> {
           onChanged: (h) =>
               plus || h == free ? state.setFastHours(h) : openPaywall(context),
         ),
+        const SizedBox(height: 12),
+        _PlanOfTheDay(hours),
         if (data.fasts.isNotEmpty) ...[
           GroupTitle(l10n.fastHistory),
           RowsCard(
@@ -173,6 +182,23 @@ class _FastingPageState extends State<FastingPage> {
           ),
         ],
         if (!plus) ...[const SizedBox(height: 12), PlusHint(l10n.fastMore)],
+        GroupTitle(l10n.fastHoursTitle),
+        const _Allowed(),
+        GroupTitle(l10n.fastNotTitle),
+        RowsCard(
+          children: [
+            ListRow(
+              icon: AppIcons.moon,
+              title: l10n.fastNotRamadan,
+              subtitle: l10n.fastNotRamadanBody,
+            ),
+            ListRow(
+              icon: AppIcons.droplets,
+              title: l10n.fastNotWater,
+              subtitle: l10n.fastNotWaterBody,
+            ),
+          ],
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(6, 16, 6, 0),
           child: Text(
@@ -181,6 +207,207 @@ class _FastingPageState extends State<FastingPage> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// What this is, for people who have only heard the word.
+class _Intro extends StatelessWidget {
+  const _Intro();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Aurora(
+      padding: const EdgeInsets.fromLTRB(22, 20, 22, 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.fastIntroTitle,
+            style: geist(24, 600, color: onAurora, height: 1.15),
+          ),
+          const SizedBox(height: 7),
+          Text(
+            l10n.fastIntroBody,
+            style: geist(15.5, 400, color: onAuroraSoft, height: 1.45),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _KeepDrinking extends StatelessWidget {
+  const _KeepDrinking();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(13, 8, 15, 8),
+      decoration: BoxDecoration(
+        color: c.fill,
+        borderRadius: BorderRadius.circular(13),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(AppIcons.glassWater, size: 18, color: c.accent),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              AppLocalizations.of(context).fastDrink,
+              style: geist(15, 550, color: c.ink),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 24 hours with the chosen plan, after an early dinner.
+class _PlanOfTheDay extends StatelessWidget {
+  const _PlanOfTheDay(this.hours);
+
+  final int hours;
+
+  static const _lastBite = 20;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.colors;
+    String at(int hour) =>
+        TimeOfDay(hour: hour % 24, minute: 0).format(context);
+    const round = Radius.circular(14);
+    final fasting = Module.fasting.color;
+    final eating = c.success;
+    Widget part(int flex, Color color, IconData icon, {required bool first}) =>
+        Expanded(
+          flex: flex,
+          child: Container(
+            height: 46,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: context.isDark ? 0.34 : 0.2),
+              borderRadius: BorderRadius.horizontal(
+                left: first ? round : const Radius.circular(4),
+                right: first ? const Radius.circular(4) : round,
+              ),
+            ),
+            child: Icon(icon, size: 20, color: onTint(context, color)),
+          ),
+        );
+    Widget key(Color color, String text) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(4),
+          ),
+        ),
+        const SizedBox(width: 7),
+        Flexible(
+          child: Text(text, style: geist(14, 500, color: c.ink)),
+        ),
+      ],
+    );
+    return SurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.fastPlan(hours, 24 - hours),
+            style: geist(18, 600, color: c.ink, height: 1.25),
+          ),
+          const SizedBox(height: 5),
+          Text(switch (hours) {
+            12 => l10n.fastLevel12,
+            14 => l10n.fastLevel14,
+            16 => l10n.fastLevel16,
+            _ => l10n.fastLevel18,
+          }, style: geist(15, 400, color: c.muted, height: 1.4)),
+          const SizedBox(height: 18),
+          ExcludeSemantics(
+            child: Row(
+              children: [
+                part(hours, fasting, AppIcons.moon, first: true),
+                const SizedBox(width: 3),
+                part(24 - hours, eating, AppIcons.utensils, first: false),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 18,
+            runSpacing: 6,
+            children: [
+              key(fasting, l10n.fastBarFast),
+              key(eating, l10n.fastBarEat),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.fastExample(at(_lastBite), at(_lastBite + hours)),
+            style: geist(14, 400, color: c.muted, height: 1.4),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// What may be had while fasting, and what has to wait.
+class _Allowed extends StatelessWidget {
+  const _Allowed();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.colors;
+    Widget column(IconData icon, Color color, String title, String list) =>
+        Expanded(
+          child: SurfaceCard(
+            padding: const EdgeInsets.fromLTRB(16, 16, 12, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(icon, size: 19, color: color),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(title, style: geist(16, 600, color: c.ink)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 9),
+                for (final line in list.split('\n'))
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Text(
+                      line,
+                      style: geist(15, 400, color: c.muted, height: 1.3),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          column(AppIcons.check, c.success, l10n.fastYes, l10n.fastYesList),
+          const SizedBox(width: 10),
+          column(AppIcons.clock, c.warning, l10n.fastNo, l10n.fastNoList),
+        ],
+      ),
     );
   }
 }

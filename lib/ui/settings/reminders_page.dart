@@ -218,7 +218,7 @@ class _Preview extends StatelessWidget {
               height: 34,
               alignment: Alignment.center,
               decoration: const BoxDecoration(
-                color: Color(0xFF1763E5),
+                color: Color(0xFF0A79C9),
                 shape: BoxShape.circle,
               ),
               child: const Icon(

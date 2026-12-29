@@ -43,7 +43,7 @@
                 android:drawableStart="@drawable/ic_widget_flame"
                 android:drawablePadding="3dp"
                 android:maxLines="1"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/widget_ink"
                 android:textSize="14sp"
                 android:fontFamily="sans-serif-medium" />
         </LinearLayout>
@@ -59,7 +59,7 @@
             android:fontFamily="sans-serif-medium"
             android:gravity="center_vertical"
             android:maxLines="1"
-            android:textColor="#FFFFFF" />
+            android:textColor="@color/widget_ink" />
 
         <TextView
             android:id="@+id/goal"
@@ -77,7 +77,7 @@
             android:background="@drawable/widget_button"
             android:gravity="center"
             android:maxLines="1"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/widget_ink"
             android:textSize="15sp"
             android:fontFamily="sans-serif-medium" />
     </LinearLayout>

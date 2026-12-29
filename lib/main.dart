@@ -19,6 +19,7 @@ import 'state/analysis_state.dart';
 import 'state/app_state.dart';
 import 'state/premium_state.dart';
 import 'state/weather_state.dart';
+import 'ui/bob/bob_clips.dart';
 import 'ui/shaders.dart';
 import 'ui/shell.dart';
 import 'ui/theme.dart';
@@ -32,7 +33,7 @@ Future<void> main() async {
   final notifications = NotificationService.instance;
   await notifications.init();
   await notifications.readLaunch();
-  await Shaders.load();
+  await Future.wait([Shaders.load(), BobStill.load()]);
 
   final water = AppState(repo, notifications);
   await water.load();
@@ -44,6 +45,7 @@ Future<void> main() async {
   final premium = PremiumState(repo, ai);
   final weather = WeatherState(repo, water, premium, WeatherApi());
   followSteps(water, modules);
+  followPlus(water, premium);
 
   final greeting = await Greeting.pick(repo, water);
   runApp(
@@ -79,6 +81,11 @@ void followSteps(AppState water, ModuleState modules) {
   modules.addListener(sync);
   sync();
 }
+
+/// The goal only adapts by itself for members. Waits for the first answer, so
+/// nobody loses today's extras while the app is starting.
+void followPlus(AppState water, PremiumState premium) =>
+    premium.addListener(() => unawaited(water.setAdaptive(premium.isPlus)));
 
 class WaterApp extends StatelessWidget {
   const WaterApp({super.key, required this.home});

@@ -4,5 +4,4 @@ SESSION_SECRET=any-long-random-text
 # and put a real key in the first one to talk to the real model.
 ANTHROPIC_API_KEY=not-used-by-the-mock
 ANTHROPIC_BASE_URL=http://127.0.0.1:9797
-# Lets the "Bob Plus" test switch of a debug build count as a membership.
-ALLOW_TEST_PLUS=1
+

@@ -14,6 +14,7 @@ import '../settings/body_form.dart';
 import '../settings/hours_row.dart';
 import '../settings/language_sheet.dart';
 import '../tank/live_tank.dart';
+import '../tank/tank_painter.dart';
 import '../theme.dart';
 
 /// First run: a few short steps while the tank fills up above them.
@@ -87,11 +88,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         if (!popped) _go(_step - 1);
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        // The tank reaches up behind the status bar and is dark in any theme.
-        value: pageOverlay(context).copyWith(
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
-        ),
+        value: pageOverlay(context),
         child: Scaffold(
           backgroundColor: c.page,
           body: Column(
@@ -114,14 +111,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: LiveTank(
-                        level: 0.24 + _step * 0.17,
-                        fishSize: switch (_step) {
-                          0 => 0.36,
-                          4 => 0.27,
-                          _ => 0.21,
-                        },
-                      ),
+                      child: LiveTank(level: 0.44 + _step * 0.13, waves: true),
                     ),
                     if (_step == 0)
                       Positioned(
@@ -133,8 +123,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             'tr' => 'Türkçe',
                             _ => 'English',
                           },
-                          color: Colors.white.withValues(alpha: 0.16),
-                          onColor: Colors.white,
+                          color: Colors.white.withValues(
+                            alpha: context.isDark ? 0.16 : 0.6,
+                          ),
+                          onColor: TankLook.of(context).ink,
                           onTap: () => showLanguageSheet(context),
                         ),
                       )
@@ -146,8 +138,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           icon: AppIcons.chevronLeft,
                           label: MaterialLocalizations.of(context)
                               .backButtonTooltip,
-                          color: Colors.white.withValues(alpha: 0.16),
-                          onColor: Colors.white,
+                          color: Colors.white.withValues(
+                            alpha: context.isDark ? 0.16 : 0.6,
+                          ),
+                          onColor: TankLook.of(context).ink,
                           onTap: () => _go(_step - 1),
                         ),
                       ),

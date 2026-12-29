@@ -5,6 +5,7 @@ import '../../data/activities.dart';
 import '../../l10n/app_localizations.dart';
 import '../../modules/module_state.dart';
 import '../../state/app_state.dart';
+import '../../state/premium_state.dart';
 import '../../state/weather_state.dart';
 import '../icons.dart';
 import '../kit.dart';
@@ -24,6 +25,7 @@ class GoalCard extends StatelessWidget {
     final lang = l10n.localeName;
     final state = context.watch<AppState>();
     final volume = volumeOf(context);
+    final plus = context.select<PremiumState, bool>((p) => p.isPlus);
     final today = state.today;
     final skipped = [
       for (final a in state.settings.activitiesOn(today.date))
@@ -113,15 +115,18 @@ class GoalCard extends StatelessWidget {
                   onTap: () => showOnceSheet(context),
                 ),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: SoftButton(
-                  icon: AppIcons.calendarRange,
-                  label: l10n.weekPlan,
-                  expand: true,
-                  onTap: () => openPage<void>(context, const WeekPage()),
+              // Everyone else has the banner above this card.
+              if (plus) ...[
+                const SizedBox(width: 8),
+                Expanded(
+                  child: SoftButton(
+                    icon: AppIcons.calendarRange,
+                    label: l10n.weekPlan,
+                    expand: true,
+                    onTap: () => openWeekPlan(context),
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ],

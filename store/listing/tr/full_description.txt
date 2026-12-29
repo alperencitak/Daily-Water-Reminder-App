@@ -1,4 +1,4 @@
-Su içmeyi unutuyor musun? Bob'a bak. Bob, ekranındaki suda yaşayan küçük bir balık. Sabah suyu çok azdır, sen içtikçe yükselir ve hedefine ulaştığında tamamen dolar.
+Su içmeyi unutuyor musun? Bob'a bak. Bob, ekranındaki suda yaşayan küçük bir ahtapot. Sabah suyu çok azdır, sen içtikçe yükselir ve hedefine ulaştığında tamamen dolar.
 
 Günlük Su Hatırlatıcı günde ne kadar içmen gerektiğini hesaplar, uyanık olduğun saatlerde hatırlatır ve alışkanlığını anlaşılır grafiklerle gösterir.
 
@@ -8,11 +8,12 @@ TEK DOKUNUŞLA KAYIT
 • Günün temposunu gör: önde misin, geride mi?
 
 GÜNÜNE UYAN HEDEF
-• Haftalık plan: spor, yürüyüş, yüzme gibi düzenli aktivitelerini günlerine yerleştir, hedefin o günlerde kendiliğinden artsın
-• Saatini yazarsan aktiviteden önce ve sonra da hatırlatır
-• Planda olmayan bir şey mi çıktı? Yalnızca bugünün hedefini yükselt
-• Adım sayar açıksa çok yürüdüğün günlerde hedefe ekler
-• Sıcak havada hedefi yükseltir (Plus)
+• Hedefini kilona ve ne kadar hareketli olduğuna göre hesapla
+• Beklenmedik bir şey mi çıktı? Yalnızca bugünün hedefini yükselt
+Bob Plus ile hedefin kendiliğinden de artar:
+• Haftalık plan: spor, yürüyüş, yüzme gibi düzenli aktivitelerini günlerine yerleştir, öncesinde ve sonrasında hatırlatılsın
+• Hava durumu: seçtiğin şehirde sıcak günlerde daha fazla
+• Adımlar: çok yürüdüğün günler de hesaba katılır
 
 GÜLDÜREN HATIRLATMALAR
 • 60'tan fazla esprili hatırlatma. İstersen sade olanları seç
@@ -30,7 +31,7 @@ HAFTALIK VE AYLIK ANALİZ
 • Adım sayar: günlük adım, km ve hedef
 • Hareket molası: iki dakikalık, görselli esneme
 • Göz molası: 20-20-20 kuralı
-• Nefes egzersizi, kilo takibi, vitamin listesi ve oruç sayacı
+• Nefes egzersizi, kilo takibi, vitamin listesi ve aralıklı oruç sayacı (su hep serbest)
 Kullanmadıkların kapalı kalır, ekranını doldurmaz.
 
 HEP ELİNİN ALTINDA
@@ -41,13 +42,12 @@ HEP ELİNİN ALTINDA
 • Hesap açman gerekmez
 
 ÜCRETSİZ SÜRÜMDE
-Su takibi, hatırlatmalar, grafikler, adım sayar, hareket ve göz molası sınırsızdır. Haftalık plana iki aktivite ekleyebilirsin. Yapay zekâyı her ay birer kez denersin: bir haftalık analiz, bir su planı, bir bardak ölçümü. Nefes, kilo, vitamin ve oruç özelliklerinin temel hali de açıktır.
+Su takibi, hatırlatmalar, grafikler, adım sayar, hareket ve göz molası sınırsızdır. Yapay zekâyı her ay birer kez denersin: bir haftalık analiz, bir su planı, bir bardak ölçümü. Nefes, kilo, vitamin ve aralıklı oruç özelliklerinin temel hali de açıktır.
 
 BOB PLUS (İSTEĞE BAĞLI ABONELİK)
 • Her hafta ve her ay yapay zekâ analizi, su planı ve fotoğrafla ölçüm
-• Haftalık plana dilediğin kadar aktivite, sıcak havaya göre hedef
-• Nefes, kilo, vitamin ve oruç özelliklerinin tamamı
-• Dört yeni balık rengi
+• Haftalık plana, havaya ve adımlarına uyan hedef
+• Nefes, kilo, vitamin ve aralıklı oruç özelliklerinin tamamı
 • Reklam yok
 Abonelik otomatik yenilenir, Google Play'den istediğin zaman iptal edebilirsin.
 

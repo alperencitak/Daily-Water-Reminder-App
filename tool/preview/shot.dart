@@ -20,7 +20,6 @@ void shot(
   double textScale = 1,
   List<Module> modules = const [],
   String aiUrl = 'https://ai.example',
-  String? fish,
   List<WeeklyActivity> week = const [],
   Future<void> Function(WidgetTester tester, Sample sample)? act,
 }) => testWidgets(name, (tester) async {
@@ -34,7 +33,6 @@ void shot(
     days: days,
     enabled: modules,
     aiUrl: aiUrl,
-    fish: fish,
     week: week,
   );
   final key = GlobalKey();

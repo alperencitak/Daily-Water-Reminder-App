@@ -1,13 +1,17 @@
 #version 460 core
 #include <flutter/runtime_effect.glsl>
 
-// The look of everything the AI makes: slow ribbons of light on a night sky.
+// Slow ribbons of light on a plain ground, in the colours of an AuroraLook.
 
 precision highp float;
 
 uniform vec2 uSize;
 uniform float uTime;
 uniform float uEnergy;  // 0 resting, 1 while the AI is working
+uniform vec3 uGround;
+uniform vec3 uFirst;
+uniform vec3 uSecond;
+uniform vec3 uThird;
 
 out vec4 fragColor;
 
@@ -40,21 +44,14 @@ void main() {
   float a = fbm(uv * 1.5 + q * 1.9 + t * 0.4);
   float b = fbm(uv * 1.3 - q * 1.6 + 9.7 - t * 0.3);
 
-  vec3 night = vec3(0.035, 0.052, 0.115);
-  vec3 blue = vec3(0.09, 0.36, 0.95);
-  vec3 cyan = vec3(0.16, 0.78, 0.86);
-  vec3 violet = vec3(0.47, 0.27, 0.93);
-  vec3 coral = vec3(1.0, 0.42, 0.36);
-
-  vec3 col = night;
+  vec3 col = uGround;
   // Light gathers in the upper right; text sits on the dark side.
   vec2 k = p / uSize;
   float glow = smoothstep(1.25, 0.05, length((k - vec2(0.95, 0.02)) * vec2(0.95, 0.8)));
   glow = mix(glow, 0.75, 0.25 * uEnergy);
-  col = mix(col, blue, smoothstep(0.34, 0.78, a) * glow * 0.95);
-  col = mix(col, violet, smoothstep(0.42, 0.80, b) * glow * 0.85);
-  col = mix(col, cyan, smoothstep(0.52, 0.84, q.x) * glow * 0.62);
-  col = mix(col, coral, smoothstep(0.60, 0.86, q.y) * glow * glow * 0.55);
+  col = mix(col, uFirst, smoothstep(0.30, 0.74, a) * glow * 0.95);
+  col = mix(col, uSecond, smoothstep(0.42, 0.80, b) * glow * 0.80);
+  col = mix(col, uThird, smoothstep(0.52, 0.86, q.x) * glow * glow * 0.60);
 
   float n = fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
   col += (n - 0.5) / 160.0;

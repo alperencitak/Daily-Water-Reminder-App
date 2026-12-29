@@ -297,17 +297,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weekActivities => 'Your activities';
 
   @override
-  String weekFreeLimit(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count activities',
-      one: '1 activity',
-    );
-    return 'The free version holds $_temp0.';
-  }
-
-  @override
   String get activityAdd => 'Add an activity';
 
   @override
@@ -743,7 +732,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fastNote =>
-      'Water is fine during intermittent fasting. If you are pregnant, have diabetes or take medication, talk to your doctor first.';
+      'Intermittent fasting is not for you if you are under 18, pregnant or breastfeeding, or have had an eating disorder. If you have diabetes or take medication, talk to your doctor first. Stop if you feel unwell.';
 
   @override
   String get fastMore =>
@@ -1354,21 +1343,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminders hour by hour, built around work and sleep.';
 
   @override
-  String get plusWeek => 'A goal that follows your day';
-
-  @override
   String get plusWeekHeatBody =>
-      'Add as many activities as you like. The goal rises by itself on those days and in the heat.';
+      'Weekly plan, weather and steps: your goal is worked out for each day.';
 
   @override
   String get plusMeasure => 'Measure by photo';
 
   @override
-  String get plusModules => 'Breathing, weight, vitamins, fasting';
+  String get plusModules => 'Breathing, weight, vitamins, intermittent fasting';
 
   @override
   String get plusModulesBody =>
-      'Every breathing rhythm, the weight chart, any number of vitamins and fasts of up to 18 hours.';
+      'Every breathing rhythm, the weight chart, any number of vitamins and intermittent fasts of up to 18 hours.';
 
   @override
   String get compareFree => 'Free';
@@ -1390,10 +1376,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get compareNoLimit => 'No limit';
-
-  @override
-  String get compareModules => 'Breathing, weight, vitamins, fasting';
+  String get compareModules =>
+      'Breathing, weight, vitamins, intermittent fasting';
 
   @override
   String get compareBasic => 'Basic';
@@ -1403,9 +1387,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareHeat => 'Goal follows the weather';
-
-  @override
-  String get compareFish => 'Fish colours';
 
   @override
   String get compareNo => 'No';
@@ -1479,9 +1460,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Google Play can\'t be reached right now. Please try again later.';
 
   @override
-  String get fishTitle => 'Your fish';
-
-  @override
   String get sectionAppearance => 'Appearance';
 
   @override
@@ -1489,13 +1467,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSystem => 'Phone language';
-
-  @override
-  String get testPlusTitle => 'Test: Bob Plus';
-
-  @override
-  String get testPlusBody =>
-      'Only shown in test builds. Switches Plus without a subscription.';
 
   @override
   String get sectionMore => 'More';
@@ -1607,7 +1578,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get news1 =>
-      'Bob is a fish now. His tank fills up as you drink, to the brim at your goal.';
+      'Bob is an octopus now. His tank fills up as you drink, to the brim at your goal.';
 
   @override
   String get news2 =>
@@ -1615,7 +1586,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get news3 =>
-      'Weekly plan: your goal goes up by itself on the days you exercise.';
+      'With Plus, your goal follows your weekly plan, the weather and your steps.';
 
   @override
   String get news4 =>
@@ -1623,4 +1594,206 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newsButton => 'Take a look';
+
+  @override
+  String get adaptiveTitle => 'A goal that follows your day';
+
+  @override
+  String get adaptiveBody =>
+      'Gym days, hot weather, lots of steps: your goal goes up by itself.';
+
+  @override
+  String get adaptiveButton => 'See what Plus adds';
+
+  @override
+  String get adaptiveWeather => 'Weather';
+
+  @override
+  String get adaptiveSteps => 'Steps';
+
+  @override
+  String get plusWeekBody =>
+      'Put gym, walks and work on their days. The goal goes up on those days, with a reminder before and after.';
+
+  @override
+  String get plusHeatBody =>
+      'Pick your city. When it gets hot, your goal goes up with it.';
+
+  @override
+  String get plusStepsBody =>
+      'The more you walk, the more water you need. The goal keeps up with your steps.';
+
+  @override
+  String get compareSteps => 'Goal follows your steps';
+
+  @override
+  String get nudgeWidgetTitle => 'Your water on the home screen';
+
+  @override
+  String get nudgeWidgetBody =>
+      'See where you are without opening the app, and add a glass with one tap.';
+
+  @override
+  String get nudgeWidgetButton => 'Add to home screen';
+
+  @override
+  String get nudgePlusButton => 'Discover Plus';
+
+  @override
+  String get planCardTitle => 'Make a water plan for your week';
+
+  @override
+  String get planCardBody =>
+      'Pick your active days. The water goal goes up on those days by itself.';
+
+  @override
+  String get planCardButton => 'Let\'s make my plan';
+
+  @override
+  String get planCardReady => 'Your plan is waiting';
+
+  @override
+  String get planCardOpen => 'Open my plan';
+
+  @override
+  String get planTryTitle => 'Tap an activity';
+
+  @override
+  String get planTryBody => 'See right away how your week changes.';
+
+  @override
+  String get planQuick => 'What\'s in your week?';
+
+  @override
+  String get planQuickBody => 'You can change the days and the length later.';
+
+  @override
+  String get planPreview =>
+      'You\'re trying it out. Your goal follows the plan with Plus.';
+
+  @override
+  String get exampleTitle => 'Try out a day';
+
+  @override
+  String get exampleBody =>
+      'Your steps and the weather count too. Move the sliders.';
+
+  @override
+  String exampleSteps(String steps) {
+    return '$steps steps';
+  }
+
+  @override
+  String get exampleTotal => 'That day\'s goal';
+
+  @override
+  String nudgePlusTitle(String name) {
+    return '$name, this is for you';
+  }
+
+  @override
+  String get nudgePlusTitleNoName => 'This is for you';
+
+  @override
+  String nudgePlusStreak(int count) {
+    return 'You have reached your goal $count days in a row. Plus suits you.';
+  }
+
+  @override
+  String get nudgePlusBody =>
+      'You drink the water, Plus takes care of the rest.';
+
+  @override
+  String get passYou => 'Made for you';
+
+  @override
+  String get perkWeek => 'A goal that fits your week';
+
+  @override
+  String get perkWeather => 'Adjusts to the weather';
+
+  @override
+  String get perkAll => 'Every feature';
+
+  @override
+  String get fastIntroTitle => 'Water is fine, food waits';
+
+  @override
+  String get fastIntroBody =>
+      'For some hours of the day you don\'t eat, for the rest you eat as usual. You never stop drinking water.';
+
+  @override
+  String fastPlan(int hours, int rest) {
+    return '$hours hours without food, $rest hours to eat';
+  }
+
+  @override
+  String get fastLevel12 => 'Good to start with. You sleep through most of it.';
+
+  @override
+  String get fastLevel14 => 'The next step once 12 hours feel easy.';
+
+  @override
+  String get fastLevel16 =>
+      'The best known pattern. Most people skip breakfast.';
+
+  @override
+  String get fastLevel18 =>
+      'A long stretch. Get used to the shorter ones first.';
+
+  @override
+  String get fastBarFast => 'No food, water is fine';
+
+  @override
+  String get fastBarEat => 'Time to eat';
+
+  @override
+  String fastExample(String from, String to) {
+    return 'Example: last bite at $from, next meal at $to.';
+  }
+
+  @override
+  String get fastHoursTitle => 'While you fast';
+
+  @override
+  String get fastYes => 'Fine';
+
+  @override
+  String get fastYesList => 'Water\nSparkling water\nPlain tea\nBlack coffee';
+
+  @override
+  String get fastNo => 'Can wait';
+
+  @override
+  String get fastNoList => 'Food and snacks\nMilk\nJuice\nSweet drinks';
+
+  @override
+  String get fastNotTitle => 'Often mixed up';
+
+  @override
+  String get fastNotRamadan => 'Not a Ramadan fast';
+
+  @override
+  String get fastNotRamadanBody =>
+      'During Ramadan you don\'t drink by day either. Here water is always fine.';
+
+  @override
+  String get fastNotWater => 'Not a water fast';
+
+  @override
+  String get fastNotWaterBody =>
+      'On a water fast people have nothing but water for days. Here you eat every day, only at set hours.';
+
+  @override
+  String get fastDrink => 'Keep drinking water';
+
+  @override
+  String get notifEmptyTitle => 'Nothing to drink today?';
+
+  @override
+  String get notifGoalTitle => 'Goal reached!';
+
+  @override
+  String get notifGoalBody =>
+      'Bob\'s tank is full to the brim. See you tomorrow.';
 }

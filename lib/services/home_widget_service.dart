@@ -38,6 +38,16 @@ Future<bool> canPinHomeWidget() async {
   }
 }
 
+/// Whether the widget is worth suggesting: possible, and not there yet.
+Future<bool> canSuggestHomeWidget() async {
+  if (!await canPinHomeWidget()) return false;
+  try {
+    return (await HomeWidget.getInstalledWidgets()).isEmpty;
+  } on Exception {
+    return false;
+  }
+}
+
 /// Opens the system's "add to home screen" dialog.
 Future<void> pinHomeWidget() =>
     HomeWidget.requestPinWidget(qualifiedAndroidName: _provider);

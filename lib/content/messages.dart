@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../data/models.dart';
+import '../data/pace.dart';
 import 'bilingual.dart';
 
 /// Texts that are picked at random. Kept out of the ARB files because they are
@@ -169,8 +170,8 @@ const _funny = [
     'Bob su seviyesine baktı. Sonra dönüp sana baktı.',
   ),
   Bi(
-    "Bob is a fish. He can't fill a glass. You, however...",
-    'Bob balık, bardak dolduramıyor. Sen doldurabiliyorsun ama.',
+    "Bob has eight arms and still can't fill your glass. You, however...",
+    "Bob'un sekiz kolu var ama bardağını dolduramıyor. Senin iki kolun yeter.",
   ),
   Bi(
     'The water is right there. So are you. What are we waiting for?',
@@ -193,7 +194,7 @@ const _funny = [
     'Bugün telefonu kırk kere açtın. Şişeyi de bir kere aç.',
   ),
   Bi(
-    'This is a gentle nudge. The next one will be a fish.',
+    'This is a gentle nudge. The next one has eight arms.',
     'Bu nazik bir hatırlatma. Bir sonrakini Bob yazacak.',
   ),
   Bi(
@@ -253,7 +254,7 @@ const _funny = [
     'Your future self just called. They said thanks for the glass.',
     'Akşamki halin aradı, içtiğin bardak için teşekkür etti. Daha içmedin mi?',
   ),
-  Bi('Do it for the fish.', 'Kendin için değilse balık için.'),
+  Bi('Do it for the octopus.', 'Kendin için değilse ahtapot için.'),
 ];
 
 const _plain = [
@@ -327,8 +328,56 @@ class MessageDeck {
   }
 }
 
-/// What Bob the fish says when he is tapped.
-enum BobMood { calm, low, full, night }
+/// When nothing was drunk all day, in the evening.
+const bobWaits = [
+  Bi(
+    "Bob has been holding an empty glass all day. One glass and he puts it down.",
+    "Bob bütün gün boş bardakla bekledi. Bir bardak iç, o da bıraksın.",
+  ),
+  Bi(
+    "Not a single drop today? Bob counted twice.",
+    "Bugün tek damla yok mu? Bob iki kere saydı.",
+  ),
+  Bi(
+    "Come on, drink now. Bob is sitting in a puddle.",
+    "Hadi iç artık. Bob su birikintisinde oturuyor.",
+  ),
+  Bi(
+    "Bob won't say anything. He just looks at you with those eyes.",
+    "Bob bir şey demiyor. Sadece o gözlerle sana bakıyor.",
+  ),
+  Bi(
+    "Eight arms, zero glasses. Help him out?",
+    "Sekiz kol, sıfır bardak. Bob'a yardım eder misin?",
+  ),
+];
+
+/// What Bob the octopus says, tapped or not.
+enum BobMood {
+  calm,
+  low,
+
+  /// The evening has come and nothing was drunk.
+  empty,
+  full,
+  night,
+
+  /// At the first look, after a glass, and in the moment the goal is reached.
+  hello,
+  thanks,
+  goal,
+}
+
+BobMood bobMood(DayLog today, AppSettings settings, DateTime now) {
+  if (settings.isAsleep(now)) return BobMood.night;
+  if (today.goalMet) return BobMood.full;
+  if (today.totalMl == 0 && paceShare(settings, now) > 0.65) {
+    return BobMood.empty;
+  }
+  return lagNow(today, settings, now) > worryingLag
+      ? BobMood.low
+      : BobMood.calm;
+}
 
 const _bob = <BobMood, List<Bi>>{
   BobMood.calm: [
@@ -359,7 +408,7 @@ const _bob = <BobMood, List<Bi>>{
   ],
   BobMood.low: [
     Bi("Bob is sad because you didn't drink.", 'Bob su içmediğin için üzüldü.'),
-    Bi('I can touch the bottom. Help?', 'Karnım kuma değiyor. Yardım?'),
+    Bi('I can touch the bottom. Help?', 'Kollarım dibe değiyor. Yardım?'),
     Bi('The water is taking its time today.', 'Su bugün biraz ağırdan alıyor.'),
     Bi('One glass and I can swim again.', 'Bir bardak iç, yine rahat yüzeyim.'),
   ],
@@ -377,6 +426,66 @@ const _bob = <BobMood, List<Bi>>{
       'Goal reached. I am off to swim a victory lap.',
       'Hedef tamam. Ben zafer turuna çıkıyorum.',
     ),
+  ],
+  BobMood.hello: [
+    Bi(
+      "Hi! I warmed the water up a little.",
+      "Selam! Suyu senin için biraz ısıttım.",
+    ),
+    Bi(
+      "There you are. I was about to start without you.",
+      "Geldin demek. Az kalsın sensiz başlıyordum.",
+    ),
+    Bi(
+      "Eight arms, and not one of them can drink for you.",
+      "Sekiz kolum var, hiçbiri senin yerine içemiyor.",
+    ),
+    Bi(
+      "Hello! Shall we have a glass together?",
+      "Merhaba! Birlikte bir bardak içelim mi?",
+    ),
+    Bi(
+      "Good to see you. How is the glass doing?",
+      "Seni görmek güzel. Bardak ne durumda?",
+    ),
+  ],
+  BobMood.empty: [
+    Bi(
+      "Nothing all day? Come on, just one glass.",
+      "Bütün gün hiç mi? Hadi, bir bardakla başla.",
+    ),
+    Bi(
+      "The day is nearly over and my glass is still empty.",
+      "Gün bitiyor, bardağım hâlâ boş.",
+    ),
+    Bi(
+      "I'm not angry. I'm just sitting here. In a puddle.",
+      "Kızgın değilim. Sadece oturuyorum. Su birikintisinde.",
+    ),
+    Bi(
+      "Come on, drink now. I'm drying out here.",
+      "Hadi iç artık, burada kuruyorum.",
+    ),
+    Bi(
+      "One glass before bed? For the octopus?",
+      "Yatmadan bir bardak? Ahtapotun hatırına?",
+    ),
+  ],
+  BobMood.thanks: [
+    Bi("Ah, that was good!", "Ohh, iyi geldi!"),
+    Bi("I had one too. Cheers!", "Ben de içtim. Şerefe!"),
+    Bi("Feel that? The water is rising.", "Hissettin mi? Su yükseliyor."),
+    Bi("Like that. Keep going!", "İşte böyle, devam!"),
+    Bi("More room to swim. Thank you!", "Yüzecek yer açıldı. Sağ ol!"),
+  ],
+  BobMood.goal: [
+    Bi("We did it! High eight!", "Başardık! Çak sekiz kol!"),
+    Bi(
+      "Goal reached! I'm dancing, you can't stop me.",
+      "Hedef tamam! Dans ediyorum, durduramazsın.",
+    ),
+    Bi("Full to the brim. You are amazing!", "Ağzına kadar doldu. Harikasın!"),
+    Bi("That's my human!", "İşte benim insanım!"),
   ],
   BobMood.night: [
     Bi('Shh! Bob is asleep.', 'Sessiz ol! Bob uyuyor.'),

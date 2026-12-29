@@ -1,9 +1,8 @@
 Version 5.0: a new design from top to bottom.
-• Bob is a fish now, and his water rises as you drink
-• Weekly plan: your goal goes up on the days you are active
+• Bob is an octopus now, and his water rises as you drink
 • Weekly and monthly analysis, and a water plan made for you
 • New Features tab: step counter, movement and eye breaks, and more
 • Pick the language in the settings
 • The funny reminders are still here, with new ones added
-• Bob Plus: AI analysis every week, no ads
+• Bob Plus: a goal that follows your week, weather and steps, AI analysis, no ads
 Your log and streak come with you.

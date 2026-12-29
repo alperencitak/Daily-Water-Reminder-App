@@ -46,7 +46,9 @@ void main() {
   }) async {
     final repo = WaterRepository();
     if (city != null) await repo.setString('weather_place', city);
-    await repo.saveSettings(AppSettings(goalMl: 2000, heatRaisesGoal: on));
+    await repo.saveSettings(
+      AppSettings(goalMl: 2000, adaptive: plus, heatRaisesGoal: on),
+    );
     final api = WeatherApi(
       client: MockClient((request) async {
         asked.add(request);

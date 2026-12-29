@@ -192,12 +192,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
     final stepMl = next(
       ExtraSource.steps,
-      settings.stepsRaiseGoal,
+      settings.adaptive && settings.stepsRaiseGoal,
       (steps) => stepExtraMl(steps.toInt(), today.extras),
     );
     final heatMl = next(
       ExtraSource.weather,
-      settings.heatRaisesGoal,
+      settings.adaptive && settings.heatRaisesGoal,
       heatExtraMl,
     );
     if (stepMl == (today.extra(ExtraSource.steps)?.ml ?? 0) &&
@@ -212,6 +212,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
             .withExtra(ExtraSource.weather, heatMl),
       ),
     );
+  }
+
+  /// The weekly plan, steps and weather belong to Plus. What was set up stays
+  /// for when it comes back.
+  Future<void> setAdaptive(bool on) async {
+    if (on != settings.adaptive) {
+      await updateSettings(settings.copyWith(adaptive: on));
+    }
   }
 
   /// Adds [activity] to the week, or replaces the one with the same id.
@@ -251,7 +259,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         next.language != old.language) {
       unawaited(_notifications.scheduleModules());
     }
-    if (goalChanged || !identical(next.week, old.week)) {
+    if (goalChanged ||
+        next.adaptive != old.adaptive ||
+        !identical(next.week, old.week)) {
       // Today's progress is measured against the new goal from now on.
       today = today.isEmpty
           ? today.synced(next)

@@ -11,6 +11,7 @@ import '../../state/analysis_state.dart';
 import '../../state/app_state.dart';
 import '../../state/premium_state.dart';
 import '../analysis/measure_sheet.dart';
+import '../bob/bob_perch.dart';
 import '../goal/week_page.dart';
 import '../icons.dart';
 import '../kit.dart';
@@ -18,9 +19,6 @@ import '../links.dart';
 import '../log_drink.dart';
 import '../number_sheet.dart';
 import '../plus/paywall_screen.dart';
-import '../tank/fish_painter.dart';
-import '../tank/swimmer.dart';
-import '../tank/tank_painter.dart';
 import '../theme.dart';
 import '../widgets/aurora.dart';
 import '../widgets/banner_ad.dart';
@@ -47,13 +45,7 @@ class SettingsScreen extends StatelessWidget {
               PageTitle(l10n.navSettings),
               const _PlusCard(),
               const SizedBox(height: 12),
-              if (PremiumState.isTestBuild) ...[
-                const _TestSwitch(),
-                const SizedBox(height: 12),
-              ],
               const _Basics(),
-              GroupTitle(l10n.fishTitle),
-              const _FishPicker(),
               GroupTitle(l10n.sectionAppearance),
               const _Appearance(),
               GroupTitle(l10n.sectionMore),
@@ -76,54 +68,36 @@ class _PlusCard extends StatelessWidget {
     return Pressable(
       scale: 0.985,
       onTap: () => openPaywall(context),
-      child: Aurora(
-        radius: 24,
-        padding: const EdgeInsets.fromLTRB(20, 20, 16, 20),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    plus ? l10n.plusActive : l10n.plusName,
-                    style: geist(21, 600, color: onAurora),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    plus ? l10n.plusActiveBody : l10n.plusTeaser,
-                    style: geist(15, 400, color: onAuroraSoft, height: 1.4),
-                  ),
-                ],
+      child: PerchedBob(
+        Perch.peek,
+        right: 26,
+        child: Aurora(
+          radius: 24,
+          padding: const EdgeInsets.fromLTRB(20, 20, 16, 20),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      plus ? l10n.plusActive : l10n.plusName,
+                      style: geist(21, 600, color: onAurora),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      plus ? l10n.plusActiveBody : l10n.plusTeaser,
+                      style: geist(15, 400, color: onAuroraSoft, height: 1.4),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            const Icon(AppIcons.chevronRight, size: 20, color: Colors.white),
-          ],
+              const SizedBox(width: 12),
+              const Icon(AppIcons.chevronRight, size: 20, color: Colors.white),
+            ],
+          ),
         ),
       ),
-    );
-  }
-}
-
-/// Tries Plus on and off. Not part of the build for the store.
-class _TestSwitch extends StatelessWidget {
-  const _TestSwitch();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final premium = context.watch<PremiumState>();
-    return RowsCard(
-      children: [
-        ToggleRow(
-          icon: AppIcons.flaskConical,
-          title: l10n.testPlusTitle,
-          subtitle: l10n.testPlusBody,
-          value: premium.testPlus,
-          onChanged: premium.setTestPlus,
-        ),
-      ],
     );
   }
 }
@@ -138,6 +112,7 @@ class _Basics extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final s = context.select<AppState, AppSettings>((s) => s.settings);
+    final plus = context.select<PremiumState, bool>((p) => p.isPlus);
     final volume = volumeOf(context);
     return RowsCard(
       children: [
@@ -150,8 +125,11 @@ class _Basics extends StatelessWidget {
         ListRow(
           icon: AppIcons.calendarRange,
           title: l10n.weekPlan,
-          value: s.week.isEmpty ? null : l10n.compareActivities(s.week.length),
-          onTap: () => openPage<void>(context, const WeekPage()),
+          tag: plus ? null : const PlusTag(),
+          value: s.week.isEmpty || !plus
+              ? null
+              : l10n.compareActivities(s.week.length),
+          onTap: () => openWeekPlan(context),
         ),
         ListRow(
           icon: AppIcons.glassWater,
@@ -205,7 +183,7 @@ class _CupSheet extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: c.fill,
-                  gradient: ml == s.cupMl ? NightSky.line : null,
+                  gradient: ml == s.cupMl ? Sea.line : null,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
@@ -216,12 +194,12 @@ class _CupSheet extends StatelessWidget {
                         style: geist(
                           16,
                           600,
-                          color: ml == s.cupMl ? Colors.white : c.ink,
+                          color: ml == s.cupMl ? Sea.ink : c.ink,
                         ),
                       ),
                     ),
                     if (ml == s.cupMl)
-                      const Icon(AppIcons.check, size: 19, color: Colors.white),
+                      const Icon(AppIcons.check, size: 19, color: Sea.ink),
                   ],
                 ),
               ),
@@ -262,110 +240,6 @@ class _CupSheet extends StatelessWidget {
       ],
     );
   }
-}
-
-class _FishPicker extends StatelessWidget {
-  const _FishPicker();
-
-  @override
-  Widget build(BuildContext context) {
-    final state = context.watch<AppState>();
-    final plus = context.select<PremiumState, bool>((p) => p.isPlus);
-    final c = context.colors;
-    final lang = context.lang;
-    return SizedBox(
-      height: 118 + MediaQuery.textScalerOf(context).scale(14) * 1.6,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        clipBehavior: Clip.none,
-        itemCount: fishStyles.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 10),
-        itemBuilder: (context, i) {
-          final style = fishStyles[i];
-          final selected = state.settings.fish == style.id;
-          final locked = style.plus && !plus;
-          return Pressable(
-            label: style.name.of(lang),
-            selected: selected,
-            onTap: () => locked
-                ? openPaywall(context)
-                : state.updateSettings(state.settings.copyWith(fish: style.id)),
-            child: Column(
-              children: [
-                Container(
-                  width: 132,
-                  height: 108,
-                  padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      width: 2.5,
-                      color: selected ? c.accent : Colors.transparent,
-                    ),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(19),
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        CustomPaint(painter: _FishPortrait(style.palette, i)),
-                        if (locked)
-                          const Positioned(
-                            right: 8,
-                            top: 8,
-                            child: Icon(
-                              AppIcons.lock,
-                              size: 15,
-                              color: Colors.white,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 7),
-                Text(
-                  style.name.of(lang),
-                  style: geist(
-                    14,
-                    selected ? 600 : 500,
-                    color: selected ? c.ink : c.muted,
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _FishPortrait extends CustomPainter {
-  _FishPortrait(this.palette, this.seed);
-
-  final FishPalette palette;
-  final int seed;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [TankLook.shallow, TankLook.mid, TankLook.deep],
-        ).createShader(Offset.zero & size),
-    );
-    (Swimmer()
-          ..place(Offset(size.width * 0.42, size.height * 0.48))
-          ..time = 2.4 + seed * 1.7)
-        .paint(canvas, FishPainter(palette), size.width * 0.46);
-  }
-
-  @override
-  bool shouldRepaint(_FishPortrait old) => old.palette != palette;
 }
 
 class _Appearance extends StatelessWidget {

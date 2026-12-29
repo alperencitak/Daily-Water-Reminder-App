@@ -78,9 +78,6 @@ phone from fixed rules and labelled that way, and measuring by photo is hidden.
    financial data and manage orders and subscriptions.
 4. Add your own account under *License testing* to buy without being charged.
 
-`ALLOW_TEST_PLUS=1` makes the server accept the Plus switch of test builds. It belongs in
-`.dev.vars` only: with it, anyone could use Plus for free.
-
 Without `GOOGLE_SERVICE_ACCOUNT` the server can't verify purchases, so it treats everyone
 as a free user.
 

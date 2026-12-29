@@ -30,11 +30,18 @@ const _actionDrink = 'drink';
 const _actionSnooze = 'snooze';
 const _actionDone = 'done';
 
+// Pictures of Bob, in drawable-nodpi.
+const _bobDrink = 'bob_drink';
+const _bobSad = 'bob_sad';
+const _bobCheer = 'bob_cheer';
+const _bobWave = 'bob_wave';
+
 /// Every kind of notification has its own range of ids, so one can be planned
 /// again without touching the others.
 enum _Group {
   water(1, 899999),
-  snooze(900000, 909999),
+  snooze(900000, 908999),
+  goal(909000, 909999),
   move(910000, 919999),
   eyes(920000, 929999),
   vitamins(930000, 939999),
@@ -206,7 +213,12 @@ class NotificationService {
       ? AndroidScheduleMode.exactAllowWhileIdle
       : AndroidScheduleMode.inexactAllowWhileIdle;
 
-  NotificationDetails _waterDetails(AppSettings settings, int ml) {
+  /// Bob comes along with every word about water: [bob] is his picture.
+  NotificationDetails _waterDetails(
+    AppSettings settings,
+    int ml, {
+    String bob = _bobDrink,
+  }) {
     final l10n = _l10n;
     final amount = Volume(settings.unit, l10n.localeName)(ml);
     return NotificationDetails(
@@ -218,7 +230,8 @@ class NotificationService {
         priority: Priority.high,
         category: AndroidNotificationCategory.reminder,
         icon: 'ic_stat_water',
-        color: const Color(0xFF1763E5),
+        largeIcon: DrawableResourceAndroidBitmap(bob),
+        color: const Color(0xFF1F94E0),
         styleInformation: const DefaultStyleInformation(true, true),
         actions: [
           AndroidNotificationAction(
@@ -234,7 +247,7 @@ class NotificationService {
   }
 
   /// For breaks, vitamins and the fasting timer; [action] is its one button.
-  NotificationDetails _extrasDetails(String? action) {
+  NotificationDetails _extrasDetails(String? action, {String? bob}) {
     final l10n = _l10n;
     return NotificationDetails(
       android: AndroidNotificationDetails(
@@ -243,7 +256,8 @@ class NotificationService {
         channelDescription: l10n.notifExtrasDesc,
         category: AndroidNotificationCategory.reminder,
         icon: 'ic_stat_water',
-        color: const Color(0xFF1763E5),
+        largeIcon: bob == null ? null : DrawableResourceAndroidBitmap(bob),
+        color: const Color(0xFF1F94E0),
         styleInformation: const DefaultStyleInformation(true, true),
         actions: [
           if (action != null) AndroidNotificationAction(_actionDone, action),
@@ -261,7 +275,7 @@ class NotificationService {
         l10n.notifAnalysisName,
         channelDescription: l10n.notifAnalysisDesc,
         icon: 'ic_stat_water',
-        color: const Color(0xFF1763E5),
+        color: const Color(0xFF1F94E0),
         styleInformation: const DefaultStyleInformation(true, true),
       ),
       iOS: const DarwinNotificationDetails(),
@@ -382,6 +396,7 @@ class NotificationService {
     final l10n = _l10n;
     final volume = Volume(settings.unit, l10n.localeName);
     final deck = MessageDeck(reminderMessages(settings.tone));
+    final waits = MessageDeck(bobWaits);
     final funny = settings.tone == ReminderTone.funny;
     var id = _Group.water.first;
     for (final reminder in plan) {
@@ -391,10 +406,19 @@ class NotificationService {
       await _at(
         id++,
         reminder.time,
-        details: _waterDetails(settings, ml),
+        details: _waterDetails(
+          settings,
+          ml,
+          bob: switch (reminder.kind) {
+            ReminderKind.empty || ReminderKind.streakSaver => _bobSad,
+            ReminderKind.morning => _bobWave,
+            _ => _bobDrink,
+          },
+        ),
         title: switch (reminder.kind) {
           ReminderKind.morning => l10n.notifMorningTitle,
           ReminderKind.streakSaver => l10n.notifStreakTitle(streak),
+          ReminderKind.empty => l10n.notifEmptyTitle,
           ReminderKind.beforeActivity => l10n.notifBeforeTitle(activity),
           ReminderKind.afterActivity => l10n.notifAfterTitle(activity),
           ReminderKind.regular =>
@@ -405,6 +429,7 @@ class NotificationService {
         body: switch (reminder.kind) {
           ReminderKind.morning when !funny => l10n.notifMorningBody,
           ReminderKind.streakSaver => l10n.notifStreakBody,
+          ReminderKind.empty => waits.next().of(_languageCode),
           ReminderKind.beforeActivity => l10n.notifBeforeBody,
           ReminderKind.afterActivity => l10n.notifAfterBody(volume(ml)),
           _ => message,
@@ -550,10 +575,25 @@ class NotificationService {
   /// Logs one glass of water from outside the app (notification or widget).
   Future<void> logOutsideApp([int? ml]) async {
     final settings = await _repo.loadSettings();
+    final before = await _repo.loadDay(DateTime.now(), settings);
     final today = await _repo.addDrink(ml ?? settings.cupMl);
     final streak = await _currentStreak();
     await reschedule(settings, today, streak: streak);
     await pushToHomeWidget(settings, today, streak);
+    if (today.goalMet && !before.goalMet) await _celebrate();
+  }
+
+  /// Bob is happy even when nobody has the app open.
+  Future<void> _celebrate() async {
+    await init();
+    final l10n = _l10n;
+    await _plugin.show(
+      id: _Group.goal.first,
+      title: l10n.notifGoalTitle,
+      body: l10n.notifGoalBody,
+      notificationDetails: _extrasDetails(null, bob: _bobCheer),
+      payload: 'water',
+    );
   }
 
   /// Handles notification buttons. Returns true if stored data changed.

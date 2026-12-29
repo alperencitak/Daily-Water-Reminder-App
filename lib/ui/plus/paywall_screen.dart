@@ -5,23 +5,28 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../ai/ai_client.dart';
-import '../../data/activities.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/analysis_state.dart';
 import '../../state/premium_state.dart';
 import '../icons.dart';
 import '../kit.dart';
 import '../links.dart';
-import '../tank/fish_painter.dart';
 import '../theme.dart';
 import '../widgets/aurora.dart';
+import 'plus_pass.dart';
 
-Future<void> openPaywall(BuildContext context) {
+/// What the paywall opens with.
+enum PlusTopic { everything, adaptiveGoal }
+
+Future<void> openPaywall(
+  BuildContext context, [
+  PlusTopic topic = PlusTopic.everything,
+]) {
   FocusManager.instance.primaryFocus?.unfocus();
   return Navigator.of(context, rootNavigator: true).push(
     MaterialPageRoute<void>(
       fullscreenDialog: true,
-      builder: (_) => const PaywallScreen(),
+      builder: (_) => PaywallScreen(topic: topic),
     ),
   );
 }
@@ -29,7 +34,9 @@ Future<void> openPaywall(BuildContext context) {
 /// What Plus is and what it costs. Prices, trial and renewal are stated
 /// exactly as Google Play reports them.
 class PaywallScreen extends StatefulWidget {
-  const PaywallScreen({super.key});
+  const PaywallScreen({super.key, this.topic = PlusTopic.everything});
+
+  final PlusTopic topic;
 
   @override
   State<PaywallScreen> createState() => _PaywallScreenState();
@@ -74,12 +81,19 @@ class _PaywallScreenState extends State<PaywallScreen> {
       });
     }
 
+    final adaptive = widget.topic == PlusTopic.adaptiveGoal;
     final features = [
+      if (adaptive) ...[
+        (AppIcons.calendarRange, l10n.weekPlan, l10n.plusWeekBody),
+        (AppIcons.thermometerSun, l10n.compareHeat, l10n.plusHeatBody),
+        (AppIcons.footprints, l10n.compareSteps, l10n.plusStepsBody),
+      ],
       if (hasAi) ...[
         (AppIcons.sparkles, l10n.plusAnalysis, l10n.plusAnalysisBody),
         (AppIcons.wandSparkles, l10n.plusPlan, l10n.plusPlanBody),
       ],
-      (AppIcons.calendarRange, l10n.plusWeek, l10n.plusWeekHeatBody),
+      if (!adaptive)
+        (AppIcons.calendarRange, l10n.adaptiveTitle, l10n.plusWeekHeatBody),
       (AppIcons.layoutGrid, l10n.plusModules, l10n.plusModulesBody),
     ];
     const free = Comparison.no;
@@ -91,25 +105,17 @@ class _PaywallScreenState extends State<PaywallScreen> {
         (l10n.plusPlan, monthly, null),
         (l10n.plusMeasure, monthly, null),
       ],
-      (
-        l10n.weekPlan,
-        l10n.compareActivities(freeActivities),
-        l10n.compareNoLimit,
-      ),
+      (l10n.weekPlan, free, null),
       (l10n.compareHeat, free, null),
+      (l10n.compareSteps, free, null),
       (l10n.compareModules, l10n.compareBasic, l10n.compareAll),
-      (
-        l10n.compareFish,
-        '${fishStyles.where((s) => !s.plus).length}',
-        '${fishStyles.length}',
-      ),
       (l10n.plusNoAds, free, null),
     ];
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: deepOverlay,
       child: Scaffold(
-        backgroundColor: NightSky.night,
+        backgroundColor: Sea.deep,
         body: Column(
           children: [
             Expanded(
@@ -133,27 +139,31 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           onColor: Colors.white,
                           onTap: () => Navigator.pop(context),
                         ),
-                        const SizedBox(height: 44),
+                        const SizedBox(height: 14),
+                        const Center(
+                          child: Padding(
+                            padding: EdgeInsets.only(left: 8),
+                            child: ExcludeSemantics(child: PlusPass()),
+                          ),
+                        ),
+                        const SizedBox(height: 46),
                         Padding(
                           padding: const EdgeInsets.only(left: 8),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                l10n.plusName,
-                                style: geist(17, 600, color: onAuroraSoft),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
                                 premium.isPlus
                                     ? (_wasPlus
                                           ? l10n.plusActive
                                           : l10n.plusWelcome)
+                                    : adaptive
+                                    ? l10n.adaptiveTitle
                                     : hasAi
                                     ? l10n.plusHeadline
                                     : l10n.plusHeadlineNoAi,
                                 style: geist(
-                                  37,
+                                  34,
                                   600,
                                   color: onAurora,
                                   height: 1.06,
@@ -186,7 +196,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                                 Icon(
                                   icon,
                                   size: 22,
-                                  color: const Color(0xFFA9B6FF),
+                                  color: const Color(0xFF8AD5FF),
                                 ),
                                 const SizedBox(width: 17),
                                 Expanded(
@@ -239,7 +249,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
     return Container(
       decoration: const BoxDecoration(
-        color: NightSky.panel,
+        color: Sea.panel,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: SafeArea(
@@ -257,7 +267,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     PrimaryButton(
                       label: l10n.plusManage,
                       color: Colors.white,
-                      onColor: NightSky.night,
+                      onColor: Sea.deep,
                       onTap: () => launchUrl(
                         subscriptionsUrl,
                         mode: LaunchMode.externalApplication,
@@ -313,8 +323,6 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           ? l10n.startTrial(selected.trialDays)
                           : l10n.subscribe,
                       busy: premium.buying,
-                      color: Colors.white,
-                      onColor: NightSky.night,
                       onTap: () => premium.buy(selected),
                     ),
                     const SizedBox(height: 12),
@@ -404,7 +412,7 @@ class Comparison extends StatelessWidget {
             alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
             decoration: BoxDecoration(
-              color: plus ? const Color(0x2E6B5CF6) : null,
+              color: plus ? const Color(0x2645B9F7) : null,
               borderRadius: plus && last
                   ? const BorderRadius.vertical(bottom: Radius.circular(16))
                   : null,
@@ -439,10 +447,10 @@ class Comparison extends StatelessWidget {
               child: Container(
                 alignment: Alignment.center,
                 decoration: const BoxDecoration(
-                  gradient: NightSky.line,
+                  gradient: Sea.line,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
                 ),
-                child: text('Plus', strong: true),
+                child: Text('Plus', style: geist(14, 700, color: Sea.ink)),
               ),
             ),
           ],
@@ -501,6 +509,7 @@ class _Header extends StatelessWidget {
     children: [
       const Positioned.fill(
         child: Aurora(
+          deep: true,
           radius: 0,
           padding: EdgeInsets.zero,
           child: SizedBox.expand(),
@@ -512,7 +521,7 @@ class _Header extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0x00090D1D), Color(0x33090D1D), NightSky.night],
+              colors: [Color(0x0006192B), Color(0x3306192B), Sea.deep],
               stops: [0, 0.55, 1],
             ),
           ),
@@ -548,7 +557,7 @@ class _Plan extends StatelessWidget {
       duration: const Duration(milliseconds: 160),
       padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
       decoration: BoxDecoration(
-        color: selected ? const Color(0xFF29336B) : const Color(0xFF1C2443),
+        color: selected ? const Color(0xFF174A73) : const Color(0xFF12304D),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: selected ? Colors.white : Colors.transparent,

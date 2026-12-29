@@ -272,7 +272,7 @@ Map<String, Object?> settingsDigest(AppSettings s) => {
   else
     'reminder_interval_min': s.effectiveIntervalMinutes,
   'quiet_before_bed_min': s.quietBeforeBed,
-  if (s.week.isNotEmpty)
+  if (s.adaptive && s.week.isNotEmpty)
     'weekly_activities': [
       for (final a in s.week)
         {

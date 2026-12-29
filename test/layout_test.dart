@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:remindertodrinkwaterapp/ai/period.dart';
 import 'package:remindertodrinkwaterapp/data/places.dart';
 import 'package:remindertodrinkwaterapp/modules/module.dart';
+import 'package:remindertodrinkwaterapp/services/nudges.dart';
 import 'package:remindertodrinkwaterapp/state/premium_state.dart';
 import 'package:remindertodrinkwaterapp/ui/analysis/plan_page.dart';
 import 'package:remindertodrinkwaterapp/ui/analysis/report_page.dart';
@@ -15,6 +16,7 @@ import 'package:remindertodrinkwaterapp/ui/goal/activity_sheet.dart';
 import 'package:remindertodrinkwaterapp/ui/goal/city_page.dart';
 import 'package:remindertodrinkwaterapp/ui/goal/once_sheet.dart';
 import 'package:remindertodrinkwaterapp/ui/goal/week_page.dart';
+import 'package:remindertodrinkwaterapp/ui/nudge_sheet.dart';
 import 'package:remindertodrinkwaterapp/ui/plus/paywall_screen.dart';
 import 'package:remindertodrinkwaterapp/ui/settings/goal_page.dart';
 import 'package:remindertodrinkwaterapp/ui/settings/language_sheet.dart';
@@ -107,6 +109,7 @@ void main() {
         const GoalPage(),
         const RemindersPage(),
         const PaywallScreen(),
+        const PaywallScreen(topic: PlusTopic.adaptiveGoal),
       ]) {
         navigator.push(MaterialPageRoute<void>(builder: (_) => page));
         await check('$page');
@@ -118,6 +121,7 @@ void main() {
         ('once', () => showOnceSheet(context)),
         ('activity', () => showActivitySheet(context, sampleWeek.first)),
         ('language', () => showLanguageSheet(context)),
+        for (final n in Nudge.values) ('$n', () => showNudge(context, n)),
       ]) {
         unawaited(open());
         await check('$name sheet');

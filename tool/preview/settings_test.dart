@@ -23,6 +23,8 @@ void main() {
   setUp(mockPackageInfo);
   shot('settings', page);
   shot('settings_low', page, scroll: 900);
+  shot('settings_plus_dark', page, dark: true, plus: true);
+  shot('settings_big_en', page, lang: 'en', textScale: 1.6);
   shot(
     'settings_dark_en',
     page,

@@ -7,15 +7,49 @@ import '../../l10n/app_localizations.dart';
 import '../icons.dart';
 import '../shaders.dart';
 import '../theme.dart';
+import 'shader_image.dart';
 
-/// A piece of the night sky, dark in either theme: AI content, Plus and the
-/// one thing on a page that matters most.
+/// The colours of an [Aurora]: the ground and three ribbons of light.
+class AuroraLook {
+  const AuroraLook._(this.ground, this.first, this.second, this.third);
+
+  final Color ground;
+  final Color first;
+  final Color second;
+  final Color third;
+
+  /// Under white writing, in the light and the dark theme.
+  static const day = AuroraLook._(
+    Color(0xFF0B62AA),
+    Color(0xFF1784D6),
+    Color(0xFF3FAEF2),
+    Color(0xFF8FDCFF),
+  );
+  static const night = AuroraLook._(
+    Color(0xFF0A2238),
+    Color(0xFF0F5088),
+    Color(0xFF1B86C6),
+    Color(0xFF49B9EE),
+  );
+
+  /// The air above light water, under dark writing.
+  static const air = AuroraLook._(
+    Color(0xFFDDF1FD),
+    Color(0xFFFFFFFF),
+    Color(0xFFC3E8FC),
+    Color(0xFFEFFBFF),
+  );
+}
+
+/// Slow ribbons of light in blue water, under white writing in either theme: AI
+/// content, Plus and the one thing on a page that matters most.
 class Aurora extends StatefulWidget {
   const Aurora({
     super.key,
     required this.child,
     this.radius = 28,
     this.working = false,
+    this.deep = false,
     this.padding = const EdgeInsets.all(22),
   });
 
@@ -24,6 +58,9 @@ class Aurora extends StatefulWidget {
 
   /// Livelier while the AI is busy.
   final bool working;
+
+  /// Dark in the light theme as well.
+  final bool deep;
   final EdgeInsetsGeometry padding;
 
   @override
@@ -38,7 +75,7 @@ class _AuroraState extends State<Aurora> with SingleTickerProviderStateMixin {
   void _tick(Duration elapsed) {
     // Slow ribbons don't need every frame.
     final dt = (elapsed - _last).inMicroseconds / 1e6;
-    if (dt < 1 / 32) return;
+    if (dt < 1 / 14) return;
     _last = elapsed;
     _clock.step(dt.clamp(0, 0.1), widget.working);
   }
@@ -68,7 +105,14 @@ class _AuroraState extends State<Aurora> with SingleTickerProviderStateMixin {
       children: [
         Positioned.fill(
           child: RepaintBoundary(
-            child: CustomPaint(painter: _AuroraPainter(_clock)),
+            child: CustomPaint(
+              painter: _AuroraPainter(
+                _clock,
+                widget.deep || context.isDark
+                    ? AuroraLook.night
+                    : AuroraLook.day,
+              ),
+            ),
           ),
         ),
         Padding(padding: widget.padding, child: widget.child),
@@ -78,6 +122,7 @@ class _AuroraState extends State<Aurora> with SingleTickerProviderStateMixin {
 }
 
 class _AuroraClock extends ChangeNotifier {
+  final picture = ShaderImage(scale: 0.2, every: 0);
   double time = 20;
   double energy = 0;
 
@@ -86,29 +131,41 @@ class _AuroraClock extends ChangeNotifier {
     energy += ((working ? 1 : 0) - energy) * (dt * 2.4).clamp(0, 1);
     notifyListeners();
   }
+
+  @override
+  void dispose() {
+    picture.dispose();
+    super.dispose();
+  }
 }
 
 class _AuroraPainter extends CustomPainter {
-  _AuroraPainter(this.clock) : super(repaint: clock);
+  _AuroraPainter(this.clock, this.look) : super(repaint: clock);
 
   final _AuroraClock clock;
+  final AuroraLook look;
 
   @override
-  void paint(Canvas canvas, Size size) => canvas.drawRect(
+  void paint(Canvas canvas, Size size) => clock.picture.paint(
+    canvas,
     Offset.zero & size,
-    Paint()..shader = auroraShader(clock, size, clock.time, clock.energy),
+    clock.time,
+    (size, look),
+    (size, _) => auroraShader(clock, look, size, clock.time, clock.energy),
   );
 
   @override
-  bool shouldRepaint(_AuroraPainter old) => old.clock != clock;
+  bool shouldRepaint(_AuroraPainter old) =>
+      old.clock != clock || old.look != look;
 }
 
 final _shaders = Expando<ui.FragmentShader>();
 
-/// The night sky at [time], for a surface of [size]. Every surface needs a
+/// The ribbons of [look] at [time], for a surface of [size]. Every surface needs a
 /// shader of its own, which is kept under [owner].
 ui.Shader auroraShader(
   Object owner,
+  AuroraLook look,
   Size size,
   double time, [
   double energy = 0,
@@ -118,15 +175,23 @@ ui.Shader auroraShader(
     return ui.Gradient.linear(
       Offset(size.width, 0),
       Offset(0, size.height),
-      const [Color(0xFF3A4FE0), Color(0xFF172150), NightSky.night],
-      const [0, 0.45, 1],
+      [look.second, look.first, look.ground],
+      const [0, 0.35, 1],
     );
   }
-  return (_shaders[owner] ??= program.fragmentShader())
+  final shader = (_shaders[owner] ??= program.fragmentShader())
     ..setFloat(0, size.width)
     ..setFloat(1, size.height)
     ..setFloat(2, time)
     ..setFloat(3, energy);
+  var i = 4;
+  for (final c in [look.ground, look.first, look.second, look.third]) {
+    shader
+      ..setFloat(i++, c.r)
+      ..setFloat(i++, c.g)
+      ..setFloat(i++, c.b);
+  }
+  return shader;
 }
 
 /// "Yapay zekâ" with its spark, for use on an [Aurora].

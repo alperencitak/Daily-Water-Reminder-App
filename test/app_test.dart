@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:remindertodrinkwaterapp/ai/period.dart';
 import 'package:remindertodrinkwaterapp/data/activities.dart';
+import 'package:remindertodrinkwaterapp/data/models.dart';
 import 'package:remindertodrinkwaterapp/data/water_repository.dart';
 import 'package:remindertodrinkwaterapp/main.dart';
 import 'package:remindertodrinkwaterapp/modules/module.dart';
@@ -17,8 +20,10 @@ import 'package:remindertodrinkwaterapp/ui/features/guide_page.dart';
 import 'package:remindertodrinkwaterapp/ui/goal/week_page.dart';
 import 'package:remindertodrinkwaterapp/ui/kit.dart';
 import 'package:remindertodrinkwaterapp/ui/onboarding/onboarding_screen.dart';
+import 'package:remindertodrinkwaterapp/ui/plus/adaptive_goal_banner.dart';
 import 'package:remindertodrinkwaterapp/ui/plus/paywall_screen.dart';
 import 'package:remindertodrinkwaterapp/ui/shell.dart';
+import 'package:remindertodrinkwaterapp/ui/tank/tank_card.dart';
 import 'package:remindertodrinkwaterapp/ui/widgets/nav_bar.dart';
 import 'package:remindertodrinkwaterapp/ui/widgets/weekday_picker.dart';
 
@@ -65,10 +70,33 @@ void main() {
   testWidgets('drinking fills the day and can be undone', (tester) async {
     usePhone(tester);
     final sample = await openApp(tester, share: 0, days: 0);
-    await tapText(tester, '250 ml');
+    await tapText(tester, '+250 ml');
     expect(sample.app.today.totalMl, 250);
     await tapText(tester, 'Undo');
     expect(sample.app.today.totalMl, 0);
+    await close(tester);
+  });
+
+  testWidgets('Bob answers when he is tapped, then falls silent', (
+    tester,
+  ) async {
+    usePhone(tester);
+    await openApp(tester, share: 1);
+    String? said() => tester
+        .widgetList<Semantics>(
+          find.descendant(
+            of: find.byType(TankCard),
+            matching: find.byType(Semantics),
+          ),
+        )
+        .first
+        .properties
+        .value;
+    await tester.tap(find.byType(TankCard));
+    await tester.pump();
+    expect(said(), isNotEmpty);
+    await frames(tester, 240);
+    expect(said(), isNull);
     await close(tester);
   });
 
@@ -119,7 +147,7 @@ void main() {
 
   testWidgets('an activity in the weekly plan raises the goal', (tester) async {
     usePhone(tester);
-    final sample = await openApp(tester);
+    final sample = await openApp(tester, plus: true);
     expect(sample.app.today.goalMl, 2400);
     await tapText(tester, 'Weekly plan');
     expect(find.byType(WeekPage), findsOneWidget);
@@ -142,10 +170,148 @@ void main() {
     await add({DateTime.sunday});
     expect(sample.app.today.goalMl, 2850);
 
-    // The third one needs Plus.
-    await tapText(tester, 'Add an activity');
-    expect(find.byType(PaywallScreen), findsOneWidget);
+    // Without Plus the plan is kept, but no longer counts.
+    await sample.app.setAdaptive(false);
     expect(sample.app.settings.week, hasLength(2));
+    expect(sample.app.today.goalMl, 2400);
+    await sample.app.setAdaptive(true);
+    expect(sample.app.today.goalMl, 2850);
+    await close(tester);
+  });
+
+  testWidgets('the plan, weather and steps lead to Plus', (tester) async {
+    usePhone(tester);
+    final sample = await openApp(tester, week: sampleWeek);
+    expect(sample.app.today.goalMl, 2400);
+    final banner = find.byType(AdaptiveGoalBanner);
+    await tester.ensureVisible(banner);
+    await tester.pump();
+    await tester.tap(banner);
+    await frames(tester);
+    expect(find.byType(WeekPage), findsNothing);
+    expect(find.byType(PaywallScreen), findsOneWidget);
+    expect(find.text('A goal that follows your day'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await frames(tester);
+
+    selectTab(tester, 3);
+    await frames(tester);
+    await tapText(tester, 'Weekly plan');
+    expect(find.byType(WeekPage), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await frames(tester);
+
+    // Members have the plan itself in its place.
+    // ignore: invalid_use_of_visible_for_testing_member
+    sample.premium.debugSet(plus: true);
+    selectTab(tester, 0);
+    await frames(tester);
+    expect(banner, findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('the weekly plan can be tried before Plus comes up', (
+    tester,
+  ) async {
+    usePhone(tester);
+    final sample = await openApp(tester);
+    selectTab(tester, 2);
+    await frames(tester);
+    await tapText(tester, "Let's make my plan");
+    expect(find.byType(WeekPage), findsOneWidget);
+    expect(find.byType(PaywallScreen), findsNothing);
+    expect(find.text('Use this plan'), findsNothing);
+
+    // One tap adds an activity, another takes it off again.
+    await tapText(tester, 'Swimming');
+    await tapText(tester, 'Gym');
+    await tapText(tester, 'Swimming');
+    expect(sample.app.settings.week.single.kind, ActivityKind.gym);
+    expect(sample.app.settings.week.single.days, hasLength(3));
+    // The goal itself stays as it was.
+    expect(sample.app.today.goalMl, 2400);
+
+    await tapText(tester, 'Use this plan');
+    expect(find.byType(PaywallScreen), findsOneWidget);
+    // ignore: invalid_use_of_visible_for_testing_member
+    sample.premium.debugSet(plus: true);
+    await tester.binding.handlePopRoute();
+    await frames(tester);
+    expect(find.byType(WeekPage), findsOneWidget);
+    expect(find.text('Use this plan'), findsNothing);
+    expect(sample.app.settings.week, hasLength(1));
+    await close(tester);
+  });
+
+  /// The app comes back after [away]. In a test the store never answers, so the
+  /// first visit passes without a suggestion.
+  Future<void> comeBack(WidgetTester tester, Duration away) async {
+    await frames(tester, 110);
+    expect(find.text('Not now'), findsNothing);
+    final binding = tester.binding;
+    for (final state in const [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      binding.handleAppLifecycleStateChanged(state);
+    }
+    appNow = () => testNow.add(away);
+    for (final state in const [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      binding.handleAppLifecycleStateChanged(state);
+    }
+    await frames(tester, 50);
+  }
+
+  Future<void> usedForAWeek(WaterRepository repo) =>
+      repo.setString('nudges', jsonEncode({'first': '2026-11-05'}));
+
+  // The next one is in nudges_test.dart.
+  for (final plus in [false, true]) {
+    testWidgets('the widget is suggested to ${plus ? 'members' : 'all'}', (
+      tester,
+    ) async {
+      usePhone(tester);
+      await openApp(tester, plus: plus, prepare: usedForAWeek);
+      await comeBack(tester, const Duration(hours: 1));
+      expect(find.text('Your water on the home screen'), findsOneWidget);
+      await tapText(tester, 'Not now');
+      expect(find.text('Your water on the home screen'), findsNothing);
+      await comeBack(tester, const Duration(hours: 3));
+      expect(find.text('Not now'), findsNothing);
+      await close(tester);
+    });
+  }
+
+  testWidgets('a short look elsewhere brings no suggestion', (tester) async {
+    usePhone(tester);
+    await openApp(tester, prepare: usedForAWeek);
+    await comeBack(tester, const Duration(minutes: 5));
+    expect(find.text('Not now'), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('the suggestion for Plus shows what it adds', (tester) async {
+    usePhone(tester);
+    await openApp(
+      tester,
+      prepare: (repo) => repo.setString(
+        'nudges',
+        jsonEncode({
+          'first': '2026-11-01',
+          'last': '2026-11-08',
+          'widgetAt': '2026-11-08',
+          'widgets': 1,
+        }),
+      ),
+    );
+    await comeBack(tester, const Duration(hours: 1));
+    await tapText(tester, 'Discover Plus');
+    expect(find.byType(PaywallScreen), findsOneWidget);
     await close(tester);
   });
 
@@ -194,18 +360,6 @@ void main() {
     expect(sample.app.settings.language, 'tr');
     expect(find.text('Ayarlar'), findsWidgets);
     expect(find.text('Settings'), findsNothing);
-    await close(tester);
-  });
-
-  testWidgets('a test build can switch Plus on and off', (tester) async {
-    usePhone(tester);
-    final sample = await openApp(tester);
-    selectTab(tester, 3);
-    await frames(tester, 6);
-    await tapText(tester, 'Test: Bob Plus');
-    expect(sample.premium.isPlus, isTrue);
-    await tapText(tester, 'Test: Bob Plus');
-    expect(sample.premium.isPlus, isFalse);
     await close(tester);
   });
 

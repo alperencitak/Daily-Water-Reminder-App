@@ -3,26 +3,27 @@ import 'dart:math';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../bob/bob.dart';
+import '../bob/bob_clips.dart';
 import '../theme.dart';
-import 'fish_painter.dart';
-import 'swimmer.dart';
 import 'tank_painter.dart';
 import 'water_sim.dart';
 
-/// A tank to look at, without numbers: the first run and the fish picker.
+/// A tank to look at, without numbers: the first run and the news.
 class LiveTank extends StatefulWidget {
   const LiveTank({
     super.key,
     required this.level,
-    this.fish = 'ember',
-    this.fishSize = 0.3,
+    this.showsBob = true,
+    this.waves = false,
   });
 
   final double level;
-  final String fish;
 
-  /// Body length as a share of the width.
-  final double fishSize;
+  final bool showsBob;
+
+  /// Bob says hello first.
+  final bool waves;
 
   @override
   State<LiveTank> createState() => _LiveTankState();
@@ -31,29 +32,37 @@ class LiveTank extends StatefulWidget {
 class _LiveTankState extends State<LiveTank>
     with SingleTickerProviderStateMixin {
   late final _sim = WaterSim(level: widget.level);
-  final _fish = Swimmer();
+  final _bob = Bob();
+  final _scenery = TankScenery();
   late final Ticker _ticker = createTicker(_tick);
   Duration _last = Duration.zero;
   Size _size = Size.zero;
 
-  double get _length => _size.width * widget.fishSize;
+  double get _bobSize => min(_size.width * 0.62, _size.height * 0.66);
 
-  Rect get _room {
-    final l = _length;
-    final bottom = _size.height - l * 0.5;
-    return Rect.fromLTRB(
-      l * 0.8,
-      min(_sim.restY + l * 0.46, bottom),
-      max(l * 0.8, _size.width - l * 0.8),
-      bottom,
+  BobRoom get _room {
+    final s = _bobSize;
+    final bottom = _size.height - s * 0.40;
+    final (high, low, deep) = BobRoom.depth(s, _sim.restY, bottom);
+    final top = min(max(high, s * 0.42), low);
+    final side = min(s * 0.44, _size.width / 2);
+    return BobRoom(
+      Rect.fromLTRB(side, top, _size.width - side, low),
+      deep: deep,
     );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.waves) _bob.perform(const [BobClip.wave]);
   }
 
   void _tick(Duration elapsed) {
     final dt = (elapsed - _last).inMicroseconds / 1e6;
     _last = elapsed;
     if (_size.isEmpty) return;
-    _fish.step(min(dt, 0.05), _room);
+    _bob.step(min(dt, 0.05), _room);
     _sim.step(dt);
   }
 
@@ -74,13 +83,15 @@ class _LiveTankState extends State<LiveTank>
     if (widget.level > old.level && !context.reduceMotion) {
       final x = _size.width * 0.68;
       _sim.pour(x, Colors.white);
-      _fish.call(Offset(x - _length * 0.5, _room.top), _room);
+      _bob.perform(const [BobClip.giggle]);
     }
   }
 
   @override
   void dispose() {
     _ticker.dispose();
+    _bob.dispose();
+    _scenery.dispose();
     _sim.dispose();
     super.dispose();
   }
@@ -91,7 +102,7 @@ class _LiveTankState extends State<LiveTank>
     return ExcludeSemantics(
       child: LayoutBuilder(
         builder: (context, box) {
-          _fish.resize(_size, box.biggest);
+          _bob.resize(_size, box.biggest);
           _size = box.biggest;
           _sim.layout(
             _size,
@@ -100,7 +111,7 @@ class _LiveTankState extends State<LiveTank>
           );
           if (context.reduceMotion) {
             _sim.settle();
-            _fish.place(_room.center);
+            _bob.place(_room.area.center);
           }
           return GestureDetector(
             onTapDown: (d) {
@@ -108,7 +119,9 @@ class _LiveTankState extends State<LiveTank>
               _sim
                 ..poke(d.localPosition.dx, 220)
                 ..addBubbles(d.localPosition.dx, d.localPosition.dy, 4);
-              _fish.call(d.localPosition, _room);
+              _bob
+                ..goTo(d.localPosition, _room)
+                ..perform(const [BobClip.giggle]);
             },
             child: RepaintBoundary(
               child: ClipRect(
@@ -116,9 +129,10 @@ class _LiveTankState extends State<LiveTank>
                   size: _size,
                   painter: TankPainter(
                     sim: _sim,
-                    fish: _fish,
-                    fishPainter: FishPainter(FishStyle.of(widget.fish).palette),
-                    length: _length,
+                    scenery: _scenery,
+                    bob: widget.showsBob ? _bob : null,
+                    bobSize: _bobSize,
+                    look: TankLook.of(context),
                     framed: false,
                   ),
                 ),

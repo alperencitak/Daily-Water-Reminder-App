@@ -21,9 +21,6 @@ export interface Env {
   GLOBAL_FREE_CALLS_PER_DAY: string;
   GLOBAL_PLUS_CALLS_PER_DAY: string;
 
-  /** "1" lets test builds of the app use Plus without a purchase. Never in production. */
-  ALLOW_TEST_PLUS?: string;
-
   /** Only for local tests. */
   ANTHROPIC_BASE_URL?: string;
   GOOGLE_API_BASE?: string;

@@ -48,9 +48,7 @@ abstract final class AppIcons {
   static const externalLink = IconData(0xe0b9, fontFamily: 'Lucide');
   static const eye = IconData(0xe0ba, fontFamily: 'Lucide');
   static const fileText = IconData(0xe0cc, fontFamily: 'Lucide');
-  static const fish = IconData(0xe3a6, fontFamily: 'Lucide');
   static const flame = IconData(0xe0d2, fontFamily: 'Lucide');
-  static const flaskConical = IconData(0xe0d5, fontFamily: 'Lucide');
   static const flower2 = IconData(0xe2d4, fontFamily: 'Lucide');
   static const footprints = IconData(0xe3b9, fontFamily: 'Lucide');
   static const gauge = IconData(0xe1bf, fontFamily: 'Lucide');
@@ -124,6 +122,7 @@ abstract final class AppIcons {
   static const triangleAlert = IconData(0xe193, fontFamily: 'Lucide');
   static const undo2 = IconData(0xe2a1, fontFamily: 'Lucide');
   static const user = IconData(0xe19f, fontFamily: 'Lucide');
+  static const utensils = IconData(0xe2f6, fontFamily: 'Lucide');
   static const volleyball = IconData(0xe62f, fontFamily: 'Lucide');
   static const wandSparkles = IconData(0xe357, fontFamily: 'Lucide');
   static const waves = IconData(0xe283, fontFamily: 'Lucide');

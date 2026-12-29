@@ -12,7 +12,7 @@ const maxPageWidth = 560.0;
 EdgeInsets tabPadding(BuildContext context) =>
     EdgeInsets.fromLTRB(16, 0, 16, MediaQuery.paddingOf(context).bottom + 20);
 
-/// A trace of the night sky at the top of a page.
+/// Light falling in at the top of a page, like at the surface of the sea.
 class AuroraWash extends StatelessWidget {
   const AuroraWash({super.key, required this.child});
 
@@ -43,12 +43,12 @@ class _WashPainter extends CustomPainter {
     light(
       Offset(w * 0.92, -30),
       w * 0.95,
-      dark ? const Color(0x5C3F55F5) : const Color(0x80A9B9FF),
+      dark ? const Color(0x4D1C86D1) : const Color(0x99A5DEFF),
     );
     light(
       Offset(w * 0.02, 40),
       w * 0.75,
-      dark ? const Color(0x387A45EE) : const Color(0x73D8C4FF),
+      dark ? const Color(0x2E19A7B8) : const Color(0x80C4F0F7),
     );
   }
 
@@ -174,7 +174,7 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = onColor ?? Colors.white;
+    final fg = onColor ?? (color == null ? Sea.ink : Colors.white);
     return Pressable(
       onTap: busy ? null : onTap,
       child: Container(
@@ -183,9 +183,9 @@ class PrimaryButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         decoration: BoxDecoration(
           color: color,
-          gradient: color == null ? NightSky.line : null,
+          gradient: color == null ? Sea.line : null,
           borderRadius: BorderRadius.circular(20),
-          boxShadow: color == null && onTap != null ? NightSky.glow : null,
+          boxShadow: color == null && onTap != null ? Sea.glow : null,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -659,7 +659,7 @@ class Segments<T> extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: context.isDark
-                          ? const Color(0xFF35406F)
+                          ? const Color(0xFF2B4F70)
                           : Colors.white,
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: const [
@@ -863,25 +863,27 @@ Future<T?> openPage<T>(BuildContext context, Widget page) =>
 
 /// Bottom sheet with the app's padding; grows with its content and moves up
 /// with the keyboard.
-Future<T?> openSheet<T>(BuildContext context, WidgetBuilder builder) =>
-    showModalBottomSheet<T>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      constraints: const BoxConstraints(maxWidth: maxPageWidth),
-      builder: (context) => Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: SafeArea(
-          top: false,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-            child: builder(context),
-          ),
-        ),
+Future<T?> openSheet<T>(
+  BuildContext context,
+  WidgetBuilder builder, {
+  Color? color,
+}) => showModalBottomSheet<T>(
+  context: context,
+  backgroundColor: color,
+  isScrollControlled: true,
+  useSafeArea: true,
+  constraints: const BoxConstraints(maxWidth: maxPageWidth),
+  builder: (context) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: builder(context),
       ),
-    );
+    ),
+  ),
+);
 
 /// Title and short text at the top of a sheet.
 class SheetHeader extends StatelessWidget {
@@ -926,10 +928,10 @@ class PlusTag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        gradient: NightSky.line,
+        gradient: Sea.line,
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Text('PLUS', style: geist(11, 700, color: Colors.white)),
+      child: Text('PLUS', style: geist(11, 700, color: Sea.ink)),
     );
   }
 }
@@ -971,7 +973,7 @@ class ProgressLine extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: color,
-                  gradient: color == null ? NightSky.line : null,
+                  gradient: color == null ? Sea.line : null,
                   borderRadius: BorderRadius.circular(height),
                 ),
               ),

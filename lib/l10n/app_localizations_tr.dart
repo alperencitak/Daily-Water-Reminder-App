@@ -279,11 +279,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get weekActivities => 'Aktivitelerin';
 
   @override
-  String weekFreeLimit(int count) {
-    return 'Ücretsiz sürümde $count aktivite ekleyebilirsin.';
-  }
-
-  @override
   String get activityAdd => 'Aktivite ekle';
 
   @override
@@ -694,7 +689,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fastNote =>
-      'Aralıklı oruçta su serbesttir. Hamileysen, diyabetin varsa ya da ilaç kullanıyorsan önce doktoruna danış.';
+      '18 yaşından küçüksen, hamileysen, emziriyorsan ya da yeme bozukluğu yaşadıysan aralıklı oruç sana uygun değil. Diyabetin varsa ya da ilaç kullanıyorsan önce doktoruna danış. Kendini kötü hissedersen orucu bitir.';
 
   @override
   String get fastMore =>
@@ -1284,21 +1279,18 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çalışma ve uyku saatine göre saat saat hatırlatma.';
 
   @override
-  String get plusWeek => 'Gününe uyan hedef';
-
-  @override
   String get plusWeekHeatBody =>
-      'Dilediğin kadar aktivite ekle. Hedef o günlerde ve sıcak havalarda kendiliğinden artsın.';
+      'Haftalık plan, hava durumu ve adımlar: hedefin her gün için ayrı hesaplanır.';
 
   @override
   String get plusMeasure => 'Fotoğrafla ölçüm';
 
   @override
-  String get plusModules => 'Nefes, kilo, vitamin ve oruç';
+  String get plusModules => 'Nefes, kilo, vitamin, aralıklı oruç';
 
   @override
   String get plusModulesBody =>
-      'Tüm nefes ritimleri, kilo grafiği, sınırsız vitamin ve 18 saate kadar oruç.';
+      'Tüm nefes ritimleri, kilo grafiği, sınırsız vitamin ve 18 saate kadar aralıklı oruç.';
 
   @override
   String get compareFree => 'Ücretsiz';
@@ -1314,10 +1306,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get compareNoLimit => 'Sınırsız';
-
-  @override
-  String get compareModules => 'Nefes, kilo, vitamin, oruç';
+  String get compareModules => 'Nefes, kilo, vitamin, aralıklı oruç';
 
   @override
   String get compareBasic => 'Temel';
@@ -1327,9 +1316,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get compareHeat => 'Havaya göre hedef';
-
-  @override
-  String get compareFish => 'Balık renkleri';
 
   @override
   String get compareNo => 'Yok';
@@ -1402,9 +1388,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Google Play\'e şu an ulaşılamıyor. Lütfen sonra tekrar dene.';
 
   @override
-  String get fishTitle => 'Balığın rengi';
-
-  @override
   String get sectionAppearance => 'Görünüm';
 
   @override
@@ -1412,13 +1395,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get languageSystem => 'Telefonun dili';
-
-  @override
-  String get testPlusTitle => 'Test: Bob Plus';
-
-  @override
-  String get testPlusBody =>
-      'Yalnızca test sürümünde görünür. Aboneliksiz açıp kapatırsın.';
 
   @override
   String get sectionMore => 'Diğer';
@@ -1529,14 +1505,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get news1 =>
-      'Bob artık bir balık. Sen içtikçe tankı doluyor, hedefte ağzına kadar.';
+      'Bob artık bir ahtapot. Sen içtikçe tankı doluyor, hedefte ağzına kadar.';
 
   @override
   String get news2 => 'Haftalık ve aylık analizler, sana özel bir su planı.';
 
   @override
   String get news3 =>
-      'Haftalık plan: Spor yaptığın günlerde hedefin kendiliğinden artıyor.';
+      'Plus ile hedefin haftalık planına, havaya ve adımlarına uyuyor.';
 
   @override
   String get news4 =>
@@ -1544,4 +1520,203 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get newsButton => 'Bir bakayım';
+
+  @override
+  String get adaptiveTitle => 'Hedefin gününe uysun';
+
+  @override
+  String get adaptiveBody =>
+      'Spor günü, sıcak hava, bol adım: hedefin kendiliğinden artar.';
+
+  @override
+  String get adaptiveButton => 'Plus\'ın avantajlarını gör';
+
+  @override
+  String get adaptiveWeather => 'Hava durumu';
+
+  @override
+  String get adaptiveSteps => 'Adımlar';
+
+  @override
+  String get plusWeekBody =>
+      'Sporu, yürüyüşü, işi günlerine yerleştir. O günlerin hedefi artar, öncesinde ve sonrasında hatırlatılır.';
+
+  @override
+  String get plusHeatBody => 'Şehrini seç. Hava ısınınca hedefin de artsın.';
+
+  @override
+  String get plusStepsBody =>
+      'Çok yürüdüğün gün daha çok su gerekir. Hedefin adımlarına ayak uydurur.';
+
+  @override
+  String get compareSteps => 'Adımlara göre hedef';
+
+  @override
+  String get nudgeWidgetTitle => 'Su takibin ana ekranında dursun';
+
+  @override
+  String get nudgeWidgetBody =>
+      'Uygulamayı açmadan ne kadar içtiğini gör, tek dokunuşla bir bardak ekle.';
+
+  @override
+  String get nudgeWidgetButton => 'Ana ekrana ekle';
+
+  @override
+  String get nudgePlusButton => 'Plus\'ı keşfet';
+
+  @override
+  String get planCardTitle => 'Haftanın su planını yap';
+
+  @override
+  String get planCardBody =>
+      'Hareketli günlerini seç, o günlerin su hedefi kendiliğinden artsın.';
+
+  @override
+  String get planCardButton => 'Hadi, planımı yapalım';
+
+  @override
+  String get planCardReady => 'Planın seni bekliyor';
+
+  @override
+  String get planCardOpen => 'Planımı aç';
+
+  @override
+  String get planTryTitle => 'Bir aktiviteye dokun';
+
+  @override
+  String get planTryBody => 'Haftanın nasıl değiştiğini hemen gör.';
+
+  @override
+  String get planQuick => 'Haftanda neler var?';
+
+  @override
+  String get planQuickBody => 'Günleri ve süreyi sonra değiştirebilirsin.';
+
+  @override
+  String get planPreview =>
+      'Şu an deniyorsun. Hedefinin plana uyması Plus ile.';
+
+  @override
+  String get exampleTitle => 'Bir günü dene';
+
+  @override
+  String get exampleBody =>
+      'Adımların ve hava da hedefini değiştirir. Çubukları kaydır.';
+
+  @override
+  String exampleSteps(String steps) {
+    return '$steps adım';
+  }
+
+  @override
+  String get exampleTotal => 'O günün hedefi';
+
+  @override
+  String nudgePlusTitle(String name) {
+    return '$name, bu senin için';
+  }
+
+  @override
+  String get nudgePlusTitleNoName => 'Bu senin için';
+
+  @override
+  String nudgePlusStreak(int count) {
+    return '$count gündür hedefini tutturuyorsun. Plus sana yakışır.';
+  }
+
+  @override
+  String get nudgePlusBody => 'Sen suyunu iç, gerisini Plus düşünsün.';
+
+  @override
+  String get passYou => 'Sana özel';
+
+  @override
+  String get perkWeek => 'Haftana uyan hedef';
+
+  @override
+  String get perkWeather => 'Havaya göre ayar';
+
+  @override
+  String get perkAll => 'Tüm özellikler';
+
+  @override
+  String get fastIntroTitle => 'Su serbest, yemek beklesin';
+
+  @override
+  String get fastIntroBody =>
+      'Günün belli saatlerinde yemek yemezsin, kalan saatlerde normal yersin. Su içmeye hiç ara vermezsin.';
+
+  @override
+  String fastPlan(int hours, int rest) {
+    return '$hours saat yemek yok, $rest saat yemek zamanı';
+  }
+
+  @override
+  String get fastLevel12 => 'Başlangıç için uygun. Büyük kısmı uykuda geçer.';
+
+  @override
+  String get fastLevel14 => '12 saat kolay geldiyse sıradaki adım.';
+
+  @override
+  String get fastLevel16 => 'En bilinen düzen. Çoğu kişi kahvaltıyı atlar.';
+
+  @override
+  String get fastLevel18 => 'Uzun bir aralık. Önce kısa olanlara alış.';
+
+  @override
+  String get fastBarFast => 'Yemek yok, su serbest';
+
+  @override
+  String get fastBarEat => 'Yemek zamanı';
+
+  @override
+  String fastExample(String from, String to) {
+    return 'Örnek: Son lokman $from, sonraki öğünün $to.';
+  }
+
+  @override
+  String get fastHoursTitle => 'Oruç saatlerinde';
+
+  @override
+  String get fastYes => 'Serbest';
+
+  @override
+  String get fastYesList => 'Su\nMaden suyu\nŞekersiz çay\nSade kahve';
+
+  @override
+  String get fastNo => 'Beklesin';
+
+  @override
+  String get fastNoList =>
+      'Yemek, atıştırmalık\nSüt, ayran\nMeyve suyu\nŞekerli içecek';
+
+  @override
+  String get fastNotTitle => 'Karıştırılan oruçlar';
+
+  @override
+  String get fastNotRamadan => 'Ramazan orucu değil';
+
+  @override
+  String get fastNotRamadanBody =>
+      'Ramazan orucunda gündüz su da içilmez. Burada su hep serbest.';
+
+  @override
+  String get fastNotWater => 'Su orucu değil';
+
+  @override
+  String get fastNotWaterBody =>
+      'Su orucunda günlerce yalnızca su içilir. Burada her gün yemek yersin, yalnızca saatleri bellidir.';
+
+  @override
+  String get fastDrink => 'Su içmeye devam et';
+
+  @override
+  String get notifEmptyTitle => 'Bugün hiç su içmedin';
+
+  @override
+  String get notifGoalTitle => 'Hedef tamam!';
+
+  @override
+  String get notifGoalBody =>
+      'Bob\'un tankı ağzına kadar doldu. Yarın görüşürüz.';
 }

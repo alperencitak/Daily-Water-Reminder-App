@@ -231,7 +231,7 @@ class _BreathPlayerState extends State<BreathPlayer>
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: deepOverlay,
       child: Scaffold(
-        backgroundColor: const Color(0xFF070C18),
+        backgroundColor: const Color(0xFF06192B),
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
@@ -287,7 +287,7 @@ class _BreathPlayerState extends State<BreathPlayer>
                   PrimaryButton(
                     label: l10n.close,
                     color: Colors.white,
-                    onColor: const Color(0xFF070C18),
+                    onColor: const Color(0xFF06192B),
                     onTap: () => Navigator.pop(context),
                   )
                 else
@@ -337,11 +337,11 @@ class _OrbPainter extends CustomPainter {
     );
     const colors = [
       Color(0xFF1BA3B8),
-      Color(0xFF3A7BFF),
-      Color(0xFF7A5CFF),
+      Color(0xFF2F8FE8),
+      Color(0xFF38BDF2),
       Color(0xFF2AD0B0),
-      Color(0xFF4F97FA),
-      Color(0xFF9A6BFF),
+      Color(0xFF4FB0FA),
+      Color(0xFF6FD6E8),
     ];
     for (var i = 0; i < 6; i++) {
       final a = i * pi / 3 + time * 0.12;

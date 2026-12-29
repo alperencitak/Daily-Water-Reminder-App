@@ -13,6 +13,7 @@ import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/analysis_state.dart';
 import '../../state/app_state.dart';
+import '../bob/bob_perch.dart';
 import '../charts.dart';
 import '../icons.dart';
 import '../insight_row.dart';
@@ -131,6 +132,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                         _day = null;
                       }),
               ),
+              // Room for Bob, who sits on the card.
+              const SizedBox(height: 50),
               _AiCard(period: period, facts: facts),
               const SizedBox(height: 12),
               _DaysCard(
@@ -260,57 +263,65 @@ class _AiCard extends StatelessWidget {
       return Pressable(
         scale: 0.985,
         onTap: () => openPage<void>(context, ReportPage(period: period)),
-        child: Aurora(
-          child: _Summary(analysis: analysis, score: facts.score),
+        child: PerchedBob(
+          Perch.sit,
+          right: facts.score == null ? 16 : 84,
+          child: Aurora(
+            child: _Summary(analysis: analysis, score: facts.score),
+          ),
         ),
       );
     }
-    return Aurora(
-      working: busy,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AiTag(onPhone: !state.aiConfigured),
-          const SizedBox(height: 40),
-          if (busy)
-            const _Working()
-          else ...[
-            Text(
-              week ? l10n.aiWeekTitle : l10n.aiMonthTitle,
-              style: geist(27, 600, color: onAurora, height: 1.12),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              facts.canAnalyse
-                  ? l10n.aiBody(facts.drinks)
-                  : l10n.aiTooEarly(PeriodFacts.minScoredDays),
-              style: geist(15, 400, color: onAuroraSoft, height: 1.45),
-            ),
-            const SizedBox(height: 20),
-            PrimaryButton(
-              label: week ? l10n.analyseWeek : l10n.analyseMonth,
-              icon: needsPlus(context, AiFeature.analysis, plusOnly: !week)
-                  ? AppIcons.lock
-                  : AppIcons.sparkles,
-              color: Colors.white,
-              onColor: const Color(0xFF0B1330),
-              onTap: facts.canAnalyse && state.busy == null
-                  ? () => _analyse(context)
-                  : null,
-            ),
-            if (free != null && facts.canAnalyse)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Center(
-                  child: Text(
-                    free,
-                    textAlign: TextAlign.center,
-                    style: geist(14, 400, color: onAuroraSoft),
+    return PerchedBob(
+      Perch.sit,
+      right: 16,
+      child: Aurora(
+        working: busy,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AiTag(onPhone: !state.aiConfigured),
+            const SizedBox(height: 40),
+            if (busy)
+              const _Working()
+            else ...[
+              Text(
+                week ? l10n.aiWeekTitle : l10n.aiMonthTitle,
+                style: geist(27, 600, color: onAurora, height: 1.12),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                facts.canAnalyse
+                    ? l10n.aiBody(facts.drinks)
+                    : l10n.aiTooEarly(PeriodFacts.minScoredDays),
+                style: geist(15, 400, color: onAuroraSoft, height: 1.45),
+              ),
+              const SizedBox(height: 20),
+              PrimaryButton(
+                label: week ? l10n.analyseWeek : l10n.analyseMonth,
+                icon: needsPlus(context, AiFeature.analysis, plusOnly: !week)
+                    ? AppIcons.lock
+                    : AppIcons.sparkles,
+                color: Colors.white,
+                onColor: Sea.deep,
+                onTap: facts.canAnalyse && state.busy == null
+                    ? () => _analyse(context)
+                    : null,
+              ),
+              if (free != null && facts.canAnalyse)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Center(
+                    child: Text(
+                      free,
+                      textAlign: TextAlign.center,
+                      style: geist(14, 400, color: onAuroraSoft),
+                    ),
                   ),
                 ),
-              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

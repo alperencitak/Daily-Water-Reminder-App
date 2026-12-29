@@ -23,9 +23,8 @@ import 'package:remindertodrinkwaterapp/ui/analysis/plan_page.dart';
 import 'package:remindertodrinkwaterapp/ui/analysis/report_page.dart';
 import 'package:remindertodrinkwaterapp/ui/goal/week_page.dart';
 import 'package:remindertodrinkwaterapp/ui/shell.dart';
-import 'package:remindertodrinkwaterapp/ui/tank/fish_painter.dart';
+import 'package:remindertodrinkwaterapp/ui/bob/bob_clips.dart';
 import 'package:remindertodrinkwaterapp/ui/tank/live_tank.dart';
-import 'package:remindertodrinkwaterapp/ui/tank/swimmer.dart';
 import 'package:remindertodrinkwaterapp/ui/theme.dart';
 import 'package:remindertodrinkwaterapp/ui/widgets/aurora.dart';
 import 'package:remindertodrinkwaterapp/ui/widgets/nav_bar.dart';
@@ -38,7 +37,7 @@ const _slide = Size(1080, 1920);
 
 const _today = 0, _features = 2;
 
-const _ink = Color(0xFF0C1421);
+const _ink = Sea.ink;
 
 void main() {
   setUpAll(loadPreviewFonts);
@@ -421,8 +420,8 @@ class _Slide extends StatelessWidget {
               padding: EdgeInsets.zero,
               child: SizedBox.expand(),
             ),
-            _Look.light => fade(const [Color(0xFFF7F9FC), Color(0xFFD7E4F4)]),
-            _Look.night => fade(const [Color(0xFF0D1320), Color(0xFF05070C)]),
+            _Look.light => fade(const [Color(0xFFF6FBFF), Color(0xFFBFE4FB)]),
+            _Look.night => fade(const [Color(0xFF0A2238), Color(0xFF04101C)]),
           },
         ),
         Positioned(
@@ -461,7 +460,7 @@ class _NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = lookupAppLocalizations(Locale(lang));
     const muted = Color(0xFF5A687A);
-    const accent = Color(0xFF1763E5);
+    const accent = Color(0xFF0A6CB6);
     return Container(
       padding: const EdgeInsets.fromLTRB(44, 36, 44, 38),
       decoration: BoxDecoration(
@@ -520,10 +519,16 @@ class _FeatureGraphic extends StatelessWidget {
     clipBehavior: Clip.hardEdge,
     children: [
       const Positioned.fill(
-        // The fish of the tank itself is too small to see.
-        child: LiveTank(level: 1, fishSize: 0.001),
+        // Bob has his own place here, clear of the writing.
+        child: LiveTank(level: 1, showsBob: false),
       ),
-      const Positioned.fill(child: CustomPaint(painter: _FishPicture())),
+      Positioned(
+        right: 6,
+        top: 0,
+        width: 480,
+        height: 480,
+        child: RawImage(image: BobStill.wave.image),
+      ),
       Positioned(
         left: 64,
         top: 148,
@@ -531,40 +536,14 @@ class _FeatureGraphic extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              copy.title,
-              style: geist(70, 600, color: Colors.white, height: 1.04),
-            ),
+            Text(copy.title, style: geist(70, 600, color: _ink, height: 1.04)),
             const SizedBox(height: 18),
-            Text(
-              copy.tagline,
-              style: geist(
-                27,
-                500,
-                color: const Color(0xE6FFFFFF),
-                height: 1.3,
-              ),
-            ),
+            Text(copy.tagline, style: geist(27, 500, color: _ink, height: 1.3)),
           ],
         ),
       ),
     ],
   );
-}
-
-class _FishPicture extends CustomPainter {
-  const _FishPicture();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    (Swimmer()
-          ..place(const Offset(722, 268))
-          ..time = 1.4)
-        .paint(canvas, FishPainter(FishStyle.of('ember').palette), 206);
-  }
-
-  @override
-  bool shouldRepaint(_FishPicture old) => false;
 }
 
 class _Copy {

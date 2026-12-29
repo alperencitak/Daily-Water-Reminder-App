@@ -26,6 +26,8 @@ void main() {
   const steps = [Module.steps];
   shot('analysis', page);
   shot('analysis_done', page, act: done('tr'), plus: true);
+  shot('analysis_dark_en', page, act: done('en'), dark: true, lang: 'en');
+  shot('analysis_big', page, textScale: 1.6);
   shot('analysis_mid', page, scroll: 760, modules: steps);
   shot('analysis_low', page, scroll: 1500, modules: steps);
   shot(

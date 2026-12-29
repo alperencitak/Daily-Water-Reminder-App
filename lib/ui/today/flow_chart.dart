@@ -194,7 +194,7 @@ class _FlowPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.5
           ..strokeJoin = StrokeJoin.round
-          ..shader = NightSky.line.createShader(
+          ..shader = Sea.rise.createShader(
             Rect.fromLTRB(0, 0, max(1, x(end)), size.height),
           ),
       );
@@ -204,7 +204,7 @@ class _FlowPainter extends CustomPainter {
         ..drawCircle(
           Offset(x(end), y(sum)),
           4.5,
-          Paint()..color = NightSky.line.colors.last,
+          Paint()..color = Sea.rise.colors.first,
         );
     }
 

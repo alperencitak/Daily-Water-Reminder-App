@@ -146,7 +146,7 @@ class _MeasureSheetState extends State<_MeasureSheet> {
                   padding: const EdgeInsets.all(12),
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: const Color(0xB3070C18),
+                      color: const Color(0xB306192B),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: AiTag(label: _busy ? l10n.measureWorking : null),

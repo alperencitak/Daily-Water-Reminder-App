@@ -3,19 +3,90 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../bob/bob.dart';
+import '../bob/speech.dart';
+import '../widgets/shader_image.dart';
 import '../shaders.dart';
 import '../theme.dart';
 import '../widgets/aurora.dart';
-import 'fish_painter.dart';
-import 'swimmer.dart';
 import 'water_sim.dart';
 
-/// The water: the colours of the aurora, from the surface down.
-abstract final class TankLook {
-  static const shallow = Color(0xFF3B63F3);
-  static const mid = Color(0xFF2B35B4);
-  static const deep = Color(0xFF10123F);
-  static const light = 0.72;
+/// The colours of a tank: clear light water with dark writing by day, deep
+/// water with white writing in the dark theme.
+class TankLook {
+  const TankLook._({
+    required this.air,
+    required this.shallow,
+    required this.mid,
+    required this.deep,
+    required this.light,
+    required this.shade,
+    required this.ink,
+    required this.soft,
+    required this.bar,
+    required this.track,
+    required this.ground,
+    required this.skin,
+    required this.edge,
+  });
+
+  static TankLook of(BuildContext context) => context.isDark ? night : day;
+
+  final AuroraLook air;
+
+  /// The water from the surface down.
+  final Color shallow;
+  final Color mid;
+  final Color deep;
+
+  /// Strength of the light in the water, and how much the corners darken.
+  final double light;
+  final double shade;
+
+  /// The writing, and the progress bar under it.
+  final Color ink;
+  final Color soft;
+  final Color bar;
+  final Color track;
+
+  /// Calms the water behind the writing at the bottom.
+  final Color ground;
+
+  /// The surface seen from the side, and the edge of the glass.
+  final Color skin;
+  final Color edge;
+
+  static const day = TankLook._(
+    air: AuroraLook.air,
+    shallow: Color(0xFF93D9FC),
+    mid: Color(0xFF5DBFF7),
+    deep: Color(0xFF35A3EC),
+    light: 0.62,
+    shade: 0.08,
+    ink: Color(0xFF05263F),
+    soft: Color(0xE605263F),
+    bar: Color(0xFF0A6CB6),
+    track: Color(0x240A4A7C),
+    ground: Color(0xFF8AD3FA),
+    skin: Color(0xF2FFFFFF),
+    edge: Color(0x99FFFFFF),
+  );
+
+  static const night = TankLook._(
+    air: AuroraLook.night,
+    shallow: Color(0xFF1B7FC4),
+    mid: Color(0xFF0E5590),
+    deep: Color(0xFF08304F),
+    light: 0.6,
+    shade: 0.3,
+    ink: Color(0xFFFFFFFF),
+    soft: Color(0xE6FFFFFF),
+    bar: Color(0xFFFFFFFF),
+    track: Color(0x3DFFFFFF),
+    ground: Color(0xFF08304F),
+    skin: Color(0xB3BFE8FF),
+    edge: Color(0x24FFFFFF),
+  );
 }
 
 /// Everything written on the glass.
@@ -32,7 +103,9 @@ class TankHud {
     required this.expected,
     required this.title,
     required this.note,
-    required this.line,
+    this.line,
+    this.lineRight = 0,
+    this.lineAge = _shown,
     required this.behind,
   });
 
@@ -52,25 +125,48 @@ class TankHud {
   final String title;
   final String note;
 
-  /// What Bob is saying, in place of [title] and [note].
+  /// What Bob is saying, and since how many seconds: his bubble opens first.
   final String? line;
+  final double Function() lineAge;
+
+  /// Right edge of the bubble.
+  final double lineRight;
+
+  static double _shown() => 1;
   final bool behind;
+}
+
+/// The air and the water of one tank, kept between frames.
+class TankScenery {
+  /// The air is nothing but soft clouds.
+  final air = ShaderImage(scale: 0.2, every: 0.12);
+  final water = ShaderImage(scale: 1.1, every: 0.06);
+
+  void dispose() {
+    air.dispose();
+    water.dispose();
+  }
 }
 
 class TankPainter extends CustomPainter {
   TankPainter({
     required this.sim,
-    required this.fish,
-    required this.fishPainter,
-    required this.length,
+    required this.scenery,
+    this.bob,
+    this.bobSize = 0,
+    required this.look,
     this.hud,
     this.framed = true,
   }) : super(repaint: sim);
 
   final WaterSim sim;
-  final Swimmer fish;
-  final FishPainter fishPainter;
-  final double length;
+  final TankScenery scenery;
+  final Bob? bob;
+
+  /// Side of the square he is drawn in.
+  final double bobSize;
+
+  final TankLook look;
 
   /// Nothing is written on the glass without it.
   final TankHud? hud;
@@ -93,11 +189,10 @@ class TankPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    // Air is the night sky.
-    canvas.drawRect(
-      rect,
-      Paint()..shader = auroraShader(_sky, size, sim.time * 0.8 + 20),
-    );
+    scenery.air.paint(canvas, rect, sim.time, (
+      size,
+      look,
+    ), (size, _) => auroraShader(_sky, look.air, size, sim.time * 0.8 + 20));
 
     final water = Path()..moveTo(0, sim.surface(0));
     final skin = Path()..moveTo(0, sim.surface(0));
@@ -115,7 +210,11 @@ class TankPainter extends CustomPainter {
 
     canvas.save();
     canvas.clipPath(water);
-    canvas.drawRect(rect, _waterPaint(size));
+    scenery.water.paint(canvas, rect, sim.time, (
+      size,
+      look,
+      sim.restY.round(),
+    ), _waterShader);
     for (final b in sim.bubbles) {
       canvas
         ..drawCircle(
@@ -129,9 +228,21 @@ class TankPainter extends CustomPainter {
           Paint()..color = Colors.white.withValues(alpha: 0.5),
         );
     }
-    fish.paint(canvas, fishPainter, length);
+    canvas.restore();
+    // In a puddle his head is in the air.
+    bob?.paint(
+      canvas,
+      bobSize,
+      water: water,
+      surface: sim.restY + 14,
+      tint: look.mid,
+      ink: look.ink,
+    );
+    canvas
+      ..save()
+      ..clipPath(water);
     if (hud != null) {
-      // The writing in the corner needs calm ground; the fish keeps its light.
+      // The writing in the corner needs calm ground.
       final reach = size.width * 0.8;
       canvas.drawRect(
         rect,
@@ -140,9 +251,9 @@ class TankPainter extends CustomPainter {
             Offset.zero,
             reach,
             [
-              TankLook.deep.withValues(alpha: 0.85),
-              TankLook.deep.withValues(alpha: 0.6),
-              TankLook.deep.withValues(alpha: 0),
+              look.ground.withValues(alpha: 0.85),
+              look.ground.withValues(alpha: 0.6),
+              look.ground.withValues(alpha: 0),
             ],
             const [0, 0.45, 1],
             TileMode.clamp,
@@ -161,13 +272,13 @@ class TankPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2
-        ..color = Colors.white.withValues(alpha: 0.62),
+        ..color = look.skin,
     );
     for (final d in sim.droplets) {
       canvas.drawCircle(
         Offset(d.x, d.y),
         d.r,
-        Paint()..color = Color.lerp(TankLook.shallow, Colors.white, 0.45)!,
+        Paint()..color = Color.lerp(look.shallow, Colors.white, 0.45)!,
       );
     }
     _writing(canvas, size);
@@ -179,20 +290,20 @@ class TankPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5
-        ..color = const Color(0x2EFFFFFF),
+        ..color = look.edge,
     );
   }
 
-  Paint _waterPaint(Size size) {
+  ui.Shader _waterShader(Size size, double scale) {
+    final top = sim.restY * scale;
     final program = Shaders.water;
     if (program == null) {
-      return Paint()
-        ..shader = ui.Gradient.linear(
-          Offset(0, sim.restY),
-          Offset(0, size.height),
-          [TankLook.shallow, TankLook.mid, TankLook.deep],
-          const [0, 0.45, 1],
-        );
+      return ui.Gradient.linear(
+        Offset(0, top),
+        Offset(0, size.height),
+        [look.shallow, look.mid, look.deep],
+        const [0, 0.45, 1],
+      );
     }
     final shader = _shader ??= program.fragmentShader();
     var i = 0;
@@ -206,12 +317,13 @@ class TankPainter extends CustomPainter {
     f(size.width);
     f(size.height);
     f(sim.time);
-    f(sim.restY);
-    f(TankLook.light);
-    rgb(TankLook.shallow);
-    rgb(TankLook.mid);
-    rgb(TankLook.deep);
-    return Paint()..shader = shader;
+    f(top);
+    f(look.light);
+    f(look.shade);
+    rgb(look.shallow);
+    rgb(look.mid);
+    rgb(look.deep);
+    return shader;
   }
 
   void _pour(Canvas canvas, Size size) {
@@ -242,9 +354,9 @@ class TankPainter extends CustomPainter {
             Offset(p.x - w, 0),
             Offset(p.x + w, 0),
             [
-              TankLook.shallow.withValues(alpha: 0.85),
-              Color.lerp(TankLook.shallow, Colors.white, 0.6)!,
-              TankLook.shallow.withValues(alpha: 0.85),
+              look.shallow.withValues(alpha: 0.85),
+              Color.lerp(look.shallow, Colors.white, 0.6)!,
+              look.shallow.withValues(alpha: 0.85),
             ],
             const [0, 0.4, 1],
           ),
@@ -275,8 +387,7 @@ class TankPainter extends CustomPainter {
   void _writing(Canvas canvas, Size size) {
     final hud = this.hud;
     if (hud == null) return;
-    const ink = Colors.white;
-    const soft = Color(0xE0FFFFFF);
+    final TankLook(:ink, :soft) = look;
     final s = hud.scale;
     final width = size.width - _pad * 2;
 
@@ -318,11 +429,11 @@ class TankPainter extends CustomPainter {
       y + h,
       const Radius.circular(h / 2),
     );
-    canvas.drawRRect(bar(0, 1), Paint()..color = const Color(0x3DFFFFFF));
+    canvas.drawRRect(bar(0, 1), Paint()..color = look.track);
     if (hud.progress > 0) {
       canvas.drawRRect(
         bar(0, max(hud.progress, h / width)),
-        Paint()..color = Colors.white,
+        Paint()..color = look.bar,
       );
     }
     final expected = hud.expected;
@@ -345,40 +456,37 @@ class TankPainter extends CustomPainter {
     _text(hud.goal, small, width * 0.5).paint(canvas, Offset(_pad, y + h + 12));
   }
 
-  /// What is left, or what Bob has to say.
+  /// What is left, and what Bob has to say.
   void _status(Canvas canvas, Size size) {
     final hud = this.hud;
     if (hud == null) return;
     final s = hud.scale;
     final width = size.width - _pad * 2;
-    final line = hud.line;
-    if (line != null) {
-      final t = _text(
-        line,
-        geist(17 * s, 500, color: Colors.white, height: 1.3),
-        width * 0.94,
-      );
-      t.paint(canvas, Offset(_pad, size.height - 22 - t.height));
-      return;
-    }
-    final note = _text(
-      hud.note,
-      geist(15 * s, 400, color: const Color(0xE0FFFFFF)),
-      width,
-    );
+    final note = _text(hud.note, geist(15 * s, 400, color: look.soft), width);
     final top = size.height - 22 - note.height;
     note.paint(canvas, Offset(_pad, top));
-    final title = _text(
-      hud.title,
-      geist(17 * s, 600, color: Colors.white),
-      width,
-    );
+    final title = _text(hud.title, geist(17 * s, 600, color: look.ink), width);
     title.paint(canvas, Offset(_pad, top - 3 - title.height));
     if (hud.behind) {
       canvas.drawCircle(
         Offset(_pad + title.width + 12, top - 3 - title.height / 2 + 1),
         4,
-        Paint()..color = const Color(0xFFFFB84D),
+        Paint()..color = const Color(0xFFF08A1D),
+      );
+    }
+    if ((hud.line, bob) case (final line?, final bob?)) {
+      paintSpeech(
+        canvas,
+        line,
+        mouth: bob.position + Offset(0, bobSize * 0.05),
+        left: 14,
+        right: hud.lineRight,
+        top: smallLine(s).$2 + 8,
+        bottom: top - title.height - 12,
+        scale: s,
+        grown: Curves.easeOutBack.transform(
+          (hud.lineAge() / 0.32).clamp(0.0, 1.0),
+        ),
       );
     }
   }

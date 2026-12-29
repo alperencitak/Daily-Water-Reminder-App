@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'dart:ui';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,7 +13,7 @@ class NavItem {
   final String label;
 }
 
-/// The tabs, on a pill of frosted glass that floats above the page. The page
+/// The tabs, on a pill that floats above the page. The page
 /// scrolls on behind it; lists leave room with [MediaQuery.paddingOf].
 class NavBar extends StatelessWidget {
   const NavBar({
@@ -63,7 +62,7 @@ class NavBar extends StatelessWidget {
                   BoxShadow(
                     color: dark
                         ? const Color(0x99000000)
-                        : const Color(0x332A3290),
+                        : const Color(0x331B5E93),
                     blurRadius: 30,
                     spreadRadius: -6,
                     offset: const Offset(0, 12),
@@ -72,64 +71,61 @@ class NavBar extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: shape,
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-                  child: Container(
-                    height: _height,
-                    padding: const EdgeInsets.all(_inset),
-                    decoration: BoxDecoration(
+                child: Container(
+                  height: _height,
+                  padding: const EdgeInsets.all(_inset),
+                  decoration: BoxDecoration(
+                    color: dark
+                        ? const Color(0xFF122C45)
+                        : const Color(0xFFFFFFFF),
+                    borderRadius: shape,
+                    border: Border.all(
                       color: dark
-                          ? const Color(0xC2182042)
-                          : const Color(0xCCFFFFFF),
-                      borderRadius: shape,
-                      border: Border.all(
-                        color: dark
-                            ? const Color(0x24FFFFFF)
-                            : const Color(0xE6FFFFFF),
-                      ),
+                          ? const Color(0x24FFFFFF)
+                          : const Color(0xE6FFFFFF),
                     ),
-                    child: Stack(
-                      children: [
-                        AnimatedAlign(
-                          duration: context.reduceMotion
-                              ? Duration.zero
-                              : const Duration(milliseconds: 340),
-                          curve: Curves.easeOutCubic,
-                          alignment: Alignment(
-                            index / (items.length - 1) * 2 - 1,
-                            0,
-                          ),
-                          child: FractionallySizedBox(
-                            widthFactor: 1 / items.length,
-                            heightFactor: 1,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: NightSky.line,
-                                borderRadius: BorderRadius.circular(
-                                  _height / 2 - _inset,
-                                ),
-                                boxShadow: NightSky.glow,
+                  ),
+                  child: Stack(
+                    children: [
+                      AnimatedAlign(
+                        duration: context.reduceMotion
+                            ? Duration.zero
+                            : const Duration(milliseconds: 340),
+                        curve: Curves.easeOutCubic,
+                        alignment: Alignment(
+                          index / (items.length - 1) * 2 - 1,
+                          0,
+                        ),
+                        child: FractionallySizedBox(
+                          widthFactor: 1 / items.length,
+                          heightFactor: 1,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: Sea.line,
+                              borderRadius: BorderRadius.circular(
+                                _height / 2 - _inset,
                               ),
+                              boxShadow: Sea.glow,
                             ),
                           ),
                         ),
-                        Row(
-                          children: [
-                            for (final (i, item) in items.indexed)
-                              Expanded(
-                                child: _Tab(
-                                  item,
-                                  selected: i == index,
-                                  onTap: () {
-                                    HapticFeedback.selectionClick();
-                                    onChanged(i);
-                                  },
-                                ),
+                      ),
+                      Row(
+                        children: [
+                          for (final (i, item) in items.indexed)
+                            Expanded(
+                              child: _Tab(
+                                item,
+                                selected: i == index,
+                                onTap: () {
+                                  HapticFeedback.selectionClick();
+                                  onChanged(i);
+                                },
                               ),
-                          ],
-                        ),
-                      ],
-                    ),
+                            ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -150,7 +146,7 @@ class _Tab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? Colors.white : context.colors.muted;
+    final color = selected ? Sea.ink : context.colors.muted;
     return Pressable(
       selected: selected,
       label: item.label,

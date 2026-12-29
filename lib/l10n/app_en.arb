@@ -209,14 +209,6 @@
     }
   },
   "weekActivities": "Your activities",
-  "weekFreeLimit": "The free version holds {count, plural, =1{1 activity} other{{count} activities}}.",
-  "@weekFreeLimit": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "activityAdd": "Add an activity",
   "activityEdit": "Edit activity",
   "activityDays": "Which days?",
@@ -469,7 +461,7 @@
   "fastStarted": "Started",
   "fastGoalAt": "Goal",
   "fastHistory": "Past fasts",
-  "fastNote": "Water is fine during intermittent fasting. If you are pregnant, have diabetes or take medication, talk to your doctor first.",
+  "fastNote": "Intermittent fasting is not for you if you are under 18, pregnant or breastfeeding, or have had an eating disorder. If you have diabetes or take medication, talk to your doctor first. Stop if you feel unwell.",
   "fastMore": "The free version has the 12-hour fast and your last two entries.",
   "unlockPlus": "Unlock with Plus",
   "aiOffline": "You're offline. This summary was made on your phone.",
@@ -814,11 +806,10 @@
   "plusAnalysisBody": "AI finds your patterns and suggests changes you apply with one tap.",
   "plusPlan": "Personal water plan",
   "plusPlanBody": "Reminders hour by hour, built around work and sleep.",
-  "plusWeek": "A goal that follows your day",
-  "plusWeekHeatBody": "Add as many activities as you like. The goal rises by itself on those days and in the heat.",
+  "plusWeekHeatBody": "Weekly plan, weather and steps: your goal is worked out for each day.",
   "plusMeasure": "Measure by photo",
-  "plusModules": "Breathing, weight, vitamins, fasting",
-  "plusModulesBody": "Every breathing rhythm, the weight chart, any number of vitamins and fasts of up to 18 hours.",
+  "plusModules": "Breathing, weight, vitamins, intermittent fasting",
+  "plusModulesBody": "Every breathing rhythm, the weight chart, any number of vitamins and intermittent fasts of up to 18 hours.",
   "compareFree": "Free",
   "compareAMonth": "{count} a month",
   "@compareAMonth": {
@@ -836,12 +827,10 @@
       }
     }
   },
-  "compareNoLimit": "No limit",
-  "compareModules": "Breathing, weight, vitamins, fasting",
+  "compareModules": "Breathing, weight, vitamins, intermittent fasting",
   "compareBasic": "Basic",
   "compareAll": "All",
   "compareHeat": "Goal follows the weather",
-  "compareFish": "Fish colours",
   "compareNo": "No",
   "compareYes": "Yes",
   "plusNoAds": "No ads",
@@ -912,12 +901,9 @@
   "restoreNone": "No active subscription found on this Google account.",
   "purchaseFailed": "The purchase wasn't completed. You haven't been charged.",
   "storeUnavailable": "Google Play can't be reached right now. Please try again later.",
-  "fishTitle": "Your fish",
   "sectionAppearance": "Appearance",
   "languageTitle": "Language",
   "languageSystem": "Phone language",
-  "testPlusTitle": "Test: Bob Plus",
-  "testPlusBody": "Only shown in test builds. Switches Plus without a subscription.",
   "sectionMore": "More",
   "themeSystem": "System",
   "themeLight": "Light",
@@ -975,9 +961,109 @@
   },
   "onbFinish": "Meet Bob",
   "newsTitle": "A fresh start",
-  "news1": "Bob is a fish now. His tank fills up as you drink, to the brim at your goal.",
+  "news1": "Bob is an octopus now. His tank fills up as you drink, to the brim at your goal.",
   "news2": "Weekly and monthly analyses, and a water plan made for you.",
-  "news3": "Weekly plan: your goal goes up by itself on the days you exercise.",
+  "news3": "With Plus, your goal follows your weekly plan, the weather and your steps.",
   "news4": "Step counter, movement breaks and eye breaks. Turn them on under Features.",
-  "newsButton": "Take a look"
+  "newsButton": "Take a look",
+  "adaptiveTitle": "A goal that follows your day",
+  "adaptiveBody": "Gym days, hot weather, lots of steps: your goal goes up by itself.",
+  "adaptiveButton": "See what Plus adds",
+  "adaptiveWeather": "Weather",
+  "adaptiveSteps": "Steps",
+  "plusWeekBody": "Put gym, walks and work on their days. The goal goes up on those days, with a reminder before and after.",
+  "plusHeatBody": "Pick your city. When it gets hot, your goal goes up with it.",
+  "plusStepsBody": "The more you walk, the more water you need. The goal keeps up with your steps.",
+  "compareSteps": "Goal follows your steps",
+  "nudgeWidgetTitle": "Your water on the home screen",
+  "nudgeWidgetBody": "See where you are without opening the app, and add a glass with one tap.",
+  "nudgeWidgetButton": "Add to home screen",
+  "nudgePlusButton": "Discover Plus",
+  "planCardTitle": "Make a water plan for your week",
+  "planCardBody": "Pick your active days. The water goal goes up on those days by itself.",
+  "planCardButton": "Let's make my plan",
+  "planCardReady": "Your plan is waiting",
+  "planCardOpen": "Open my plan",
+  "planTryTitle": "Tap an activity",
+  "planTryBody": "See right away how your week changes.",
+  "planQuick": "What's in your week?",
+  "planQuickBody": "You can change the days and the length later.",
+  "planPreview": "You're trying it out. Your goal follows the plan with Plus.",
+  "exampleTitle": "Try out a day",
+  "exampleBody": "Your steps and the weather count too. Move the sliders.",
+  "exampleSteps": "{steps} steps",
+  "@exampleSteps": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "exampleTotal": "That day's goal",
+  "nudgePlusTitle": "{name}, this is for you",
+  "@nudgePlusTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nudgePlusTitleNoName": "This is for you",
+  "nudgePlusStreak": "You have reached your goal {count} days in a row. Plus suits you.",
+  "@nudgePlusStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nudgePlusBody": "You drink the water, Plus takes care of the rest.",
+  "passYou": "Made for you",
+  "perkWeek": "A goal that fits your week",
+  "perkWeather": "Adjusts to the weather",
+  "perkAll": "Every feature",
+  "fastIntroTitle": "Water is fine, food waits",
+  "fastIntroBody": "For some hours of the day you don't eat, for the rest you eat as usual. You never stop drinking water.",
+  "fastPlan": "{hours} hours without food, {rest} hours to eat",
+  "@fastPlan": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "rest": {
+        "type": "int"
+      }
+    }
+  },
+  "fastLevel12": "Good to start with. You sleep through most of it.",
+  "fastLevel14": "The next step once 12 hours feel easy.",
+  "fastLevel16": "The best known pattern. Most people skip breakfast.",
+  "fastLevel18": "A long stretch. Get used to the shorter ones first.",
+  "fastBarFast": "No food, water is fine",
+  "fastBarEat": "Time to eat",
+  "fastExample": "Example: last bite at {from}, next meal at {to}.",
+  "@fastExample": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "fastHoursTitle": "While you fast",
+  "fastYes": "Fine",
+  "fastYesList": "Water\nSparkling water\nPlain tea\nBlack coffee",
+  "fastNo": "Can wait",
+  "fastNoList": "Food and snacks\nMilk\nJuice\nSweet drinks",
+  "fastNotTitle": "Often mixed up",
+  "fastNotRamadan": "Not a Ramadan fast",
+  "fastNotRamadanBody": "During Ramadan you don't drink by day either. Here water is always fine.",
+  "fastNotWater": "Not a water fast",
+  "fastNotWaterBody": "On a water fast people have nothing but water for days. Here you eat every day, only at set hours.",
+  "fastDrink": "Keep drinking water",
+  "notifEmptyTitle": "Nothing to drink today?",
+  "notifGoalTitle": "Goal reached!",
+  "notifGoalBody": "Bob's tank is full to the brim. See you tomorrow."
 }

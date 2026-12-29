@@ -109,7 +109,6 @@ class Sample {
     http.Client? aiHttp,
     bool tilt = false,
     List<Module> enabled = const [],
-    String? fish,
     List<WeeklyActivity> week = const [],
     String lang = 'tr',
   }) async {
@@ -125,8 +124,8 @@ class Sample {
       sleepMinutes: 23 * 60,
       name: name,
       tilt: tilt,
-      fish: fish ?? 'ember',
       week: week,
+      adaptive: plus,
     );
     final today = dateOnly(now);
     app.today = DayLog(
@@ -154,7 +153,9 @@ class Sample {
     app.loaded = true;
     final modules = ModuleState(repo, NotificationService.instance);
     modules
-      ..data = _moduleData(now, enabled, lang)
+      ..data = days == 0
+          ? ModuleData(enabled: enabled)
+          : _moduleData(now, enabled, lang)
       ..steps = _steps(now);
     final ai = AiClient(repo, client: aiHttp, baseUrl: aiUrl);
     final analysis = AnalysisState(repo, app, modules, ai)..consented = true;

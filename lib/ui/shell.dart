@@ -5,11 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../ai/period.dart';
+import '../data/models.dart';
 import '../data/water_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../modules/module.dart';
 import '../modules/module_state.dart';
+import '../services/home_widget_service.dart';
 import '../services/notification_service.dart';
+import '../services/nudges.dart';
 import '../state/app_state.dart';
 import '../state/premium_state.dart';
 import 'analysis/analysis_screen.dart';
@@ -17,6 +20,7 @@ import 'features/features_screen.dart';
 import 'features/module_tile.dart';
 import 'icons.dart';
 import 'kit.dart';
+import 'nudge_sheet.dart';
 import 'onboarding/news_sheet.dart';
 import 'onboarding/onboarding_screen.dart';
 import 'settings/settings_screen.dart';
@@ -91,7 +95,7 @@ class AppShell extends StatefulWidget {
   State<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   static const _today = 0;
   static const _analysis = 1;
   static const _features = 2;
@@ -107,9 +111,18 @@ class _AppShellState extends State<AppShell> {
   ValueNotifier<String?> get _notification =>
       NotificationService.instance.opened;
 
+  /// Set once the app has said hello; suggestions come after that.
+  bool _greeted = false;
+
+  /// Something else had the user's attention in this visit.
+  bool _interrupted = false;
+  DateTime? _leftAt;
+  late final PremiumState _premium = context.read<PremiumState>();
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _notification.addListener(_openFromNotification);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _openFromNotification();
@@ -119,9 +132,45 @@ class _AppShellState extends State<AppShell> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _premium.removeListener(_startAds);
     _notification.removeListener(_openFromNotification);
     _jump.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      _leftAt = appNow();
+    } else if (state == AppLifecycleState.resumed && _greeted) {
+      final left = _leftAt;
+      _leftAt = null;
+      _startAds();
+      // A short look at another app is still the same visit.
+      if (left != null && appNow().difference(left).inMinutes >= 30) {
+        _interrupted = false;
+        _suggest();
+      }
+    }
+  }
+
+  /// Now and then the widget or Plus, but never in the way of something else.
+  Future<void> _suggest() async {
+    await Future<void>.delayed(const Duration(milliseconds: 1400));
+    if (!mounted || _interrupted || _index != _today) return;
+    final nudges = Nudges(widget.repo);
+    final next = await nudges.due(
+      appNow(),
+      plus: _premium.isPlus,
+      canAddWidget: canSuggestHomeWidget,
+    );
+    if (next == null || !mounted || _interrupted || _index != _today) return;
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    final app = WidgetsBinding.instance.lifecycleState;
+    if (app != null && app != AppLifecycleState.resumed) return;
+    await nudges.shown(next, appNow());
+    if (mounted) await showNudge(context, next);
   }
 
   /// Goes where the tapped notification points to.
@@ -129,6 +178,7 @@ class _AppShellState extends State<AppShell> {
     final payload = _notification.value;
     if (payload == null || !mounted) return;
     _notification.value = null;
+    _interrupted = true;
     final parts = payload.split(':');
     if (parts.first == 'analysis') {
       _jump.value = Span.values.asNameMap()[parts.last] ?? Span.week;
@@ -144,6 +194,7 @@ class _AppShellState extends State<AppShell> {
 
   Future<void> _greet() async {
     if (widget.news) {
+      _interrupted = true;
       await widget.repo.setFlag(WaterRepository.onboardedKey, true);
       await Future<void>.delayed(const Duration(milliseconds: 600));
       if (!mounted) return;
@@ -152,7 +203,18 @@ class _AppShellState extends State<AppShell> {
     if (!mounted) return;
     await _askForNotifications();
     if (!mounted) return;
-    await _startAds();
+    // Ads wait for the store's answer, so members never see one flash by.
+    var slow = false;
+    await _premium.init().timeout(
+      const Duration(seconds: 5),
+      onTimeout: () => slow = true,
+    );
+    if (!mounted) return;
+    _premium.addListener(_startAds);
+    _startAds();
+    _greeted = true;
+    // By now the user is busy, so the next visit has to do.
+    if (!slow) await _suggest();
   }
 
   /// Explains why before showing the system prompt, once.
@@ -162,6 +224,7 @@ class _AppShellState extends State<AppShell> {
         await widget.repo.getFlag(WaterRepository.permissionAskedKey)) {
       return;
     }
+    _interrupted = true;
     await widget.repo.setFlag(WaterRepository.permissionAskedKey, true);
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
@@ -170,11 +233,9 @@ class _AppShellState extends State<AppShell> {
     }
   }
 
-  /// Ads wait for the store's answer, so members never see one flash by.
-  Future<void> _startAds() async {
-    final premium = context.read<PremiumState>();
-    await premium.init().timeout(const Duration(seconds: 10), onTimeout: () {});
-    if (!premium.isPlus) await Ads.init();
+  /// Also when a subscription ends while the app is open.
+  void _startAds() {
+    if (!_premium.isPlus) unawaited(Ads.init());
   }
 
   void _select(int i) {

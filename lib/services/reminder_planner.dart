@@ -12,6 +12,9 @@ enum ReminderKind {
   /// Last call before bed, when a streak would break.
   streakSaver,
 
+  /// Evening has come and nothing was drunk all day.
+  empty,
+
   /// Around an activity of the weekly plan that has a time.
   beforeActivity,
   afterActivity,
@@ -69,6 +72,10 @@ const _tooClose = 25;
 /// How long before bed time the streak reminder comes: late enough to matter,
 /// early enough to still drink without rushing.
 const _streakSaverLead = Duration(minutes: 150);
+
+/// How long before bed time Bob speaks up when the whole day went by without a
+/// glass. Leaves an hour to the streak reminder.
+const _emptyLead = 210;
 
 /// Android allows ~500 alarms per app, and each scheduled notification is
 /// persisted by the plugin, so keep the window short. The periodic background
@@ -169,6 +176,20 @@ List<PlannedReminder> planReminders({
     }
   }
 
+  // An evening without a single glass. Logging one plans everything anew, so
+  // on the days to come it only rings if that never happened.
+  final calls = <int, DateTime>{};
+  final evening = settings.wakeMinutes + settings.activeMinutes - _emptyLead;
+  if (settings.activeMinutes > 2 * _emptyLead && evening < 24 * 60) {
+    for (var offset = 0; offset < days; offset++) {
+      final time = dayAt(offset, evening);
+      if (!time.isAfter(from) || (offset == 0 && today.totalMl > 0)) continue;
+      if (near(time, around[offset] ?? const [])) continue;
+      calls[offset] = time;
+      result.add(PlannedReminder(time, kind: ReminderKind.empty));
+    }
+  }
+
   // Start at -1 so a window that runs past midnight (e.g. 10:00 → 01:00)
   // still yields tonight's late slots.
   for (var offset = -1; offset < days; offset++) {
@@ -177,6 +198,11 @@ List<PlannedReminder> planReminders({
       if (!time.isAfter(from)) continue;
       final belongsToToday = offset <= 0;
       if (near(time, around[offset] ?? const [])) continue;
+      // It takes the place of its neighbours.
+      if (calls[offset] case final call?
+          when time.difference(call).inMinutes.abs() <= 30) {
+        continue;
+      }
       if (belongsToToday) {
         if (skipToday) continue;
         if (skipUntil != null && time.isBefore(skipUntil)) continue;

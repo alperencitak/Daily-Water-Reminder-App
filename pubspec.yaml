@@ -73,6 +73,9 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # Bob the octopus, see lib/ui/bob.
+  assets:
+    - assets/bob/
   shaders:
     - shaders/water.frag
     - shaders/aurora.frag

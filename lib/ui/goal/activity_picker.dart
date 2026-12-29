@@ -81,12 +81,12 @@ class _Tile extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(4, 12, 4, 9),
         decoration: BoxDecoration(
           color: c.fill,
-          gradient: selected ? NightSky.line : null,
+          gradient: selected ? Sea.line : null,
           borderRadius: BorderRadius.circular(18),
         ),
         child: Column(
           children: [
-            Icon(kind.icon, size: 23, color: selected ? Colors.white : c.ink),
+            Icon(kind.icon, size: 23, color: selected ? Sea.ink : c.ink),
             const SizedBox(height: 7),
             Expanded(
               child: Center(
@@ -98,7 +98,7 @@ class _Tile extends StatelessWidget {
                   style: geist(
                     12.5,
                     500,
-                    color: selected ? Colors.white : c.ink,
+                    color: selected ? Sea.ink : c.ink,
                     height: 1.15,
                   ),
                 ),

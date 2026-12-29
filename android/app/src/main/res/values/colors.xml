@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Same as the page colour in theme.dart, so the app opens without a flash. -->
-    <color name="launch">#F4F5FC</color>
-    <color name="widget_air">#0B1024</color>
-    <color name="widget_soft">#D3D9F5</color>
+    <color name="launch">#F1F8FD</color>
+    <!-- The widget is light in either theme, like TankLook.day. -->
+    <color name="widget_air">#DDF1FD</color>
+    <color name="widget_ink">#05263F</color>
+    <color name="widget_soft">#D905263F</color>
 </resources>

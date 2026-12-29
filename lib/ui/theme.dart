@@ -1,37 +1,38 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The night sky of the app: deep navy with ribbons of blue and violet. It is
-/// the surface of the tank, of everything the AI makes and of Plus, and its
-/// blue to violet runs through buttons, the navigation and progress.
-abstract final class NightSky {
-  static const night = Color(0xFF090D1D);
-  static const panel = Color(0xFF131A30);
+/// The water of the app: clear light blue, and the deep below it. The light
+/// blue runs through buttons, the navigation and progress, always with [ink] on
+/// top: white is too faint on it.
+abstract final class Sea {
+  static const deep = Color(0xFF06192B);
+  static const panel = Color(0xFF0D2740);
+  static const ink = Color(0xFF05263F);
 
   static const line = LinearGradient(
-    colors: [Color(0xFF2C68FF), Color(0xFF6B4DF4), Color(0xFF9A4FF0)],
+    colors: [Color(0xFF86DBFF), Color(0xFF45B9F7)],
   );
 
   /// Bottom to top, for bars.
   static const rise = LinearGradient(
     begin: Alignment.bottomCenter,
     end: Alignment.topCenter,
-    colors: [Color(0xFF2F6BFF), Color(0xFF8B5CF6)],
+    colors: [Color(0xFF2FA6EE), Color(0xFF7DD5FE)],
   );
 
   /// Lifts filled buttons off the page.
   static const glow = [
     BoxShadow(
-      color: Color(0x4D4A50F0),
-      blurRadius: 22,
-      spreadRadius: -4,
-      offset: Offset(0, 9),
+      color: Color(0x4D2A9BE3),
+      blurRadius: 20,
+      spreadRadius: -5,
+      offset: Offset(0, 8),
     ),
   ];
 }
 
-/// Design tokens: quiet surfaces with a hint of the night sky, one indigo for
-/// actions, one coral for the fish and the streak.
+/// Design tokens: quiet surfaces with a hint of water, one light blue for
+/// actions, one coral for Bob and the streak.
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
   const AppColors({
@@ -75,39 +76,39 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color chartSoft;
 
   static const light = AppColors(
-    page: Color(0xFFF4F5FC),
+    page: Color(0xFFF1F8FD),
     card: Color(0xFFFFFFFF),
-    fill: Color(0xFFEDEFF9),
-    ink: Color(0xFF0B1024),
-    muted: Color(0xFF596080),
-    accent: Color(0xFF3F4DE6),
+    fill: Color(0xFFE6F2FB),
+    ink: Color(0xFF0A2033),
+    muted: Color(0xFF4D647A),
+    accent: Color(0xFF0A6CB6),
     onAccent: Color(0xFFFFFFFF),
-    action: Color(0xFF4353EE),
-    line: Color(0xFFE4E7F3),
+    action: Color(0xFF0A6CB6),
+    line: Color(0xFFD8E7F3),
     success: Color(0xFF0E7F55),
     coral: Color(0xFFDB4660),
     danger: Color(0xFFC4303F),
     warning: Color(0xFF9A6200),
-    chart: Color(0xFF4A5CF0),
-    chartSoft: Color(0xFFB9C3FB),
+    chart: Color(0xFF2196E3),
+    chartSoft: Color(0xFFB5DDF8),
   );
 
   static const dark = AppColors(
-    page: Color(0xFF070A15),
-    card: Color(0xFF10162B),
-    fill: Color(0xFF1A2241),
-    ink: Color(0xFFF2F4FD),
-    muted: Color(0xFF9BA5C6),
-    accent: Color(0xFF93A2FF),
-    onAccent: Color(0xFF0A1030),
-    action: Color(0xFF4A59F2),
-    line: Color(0xFF222B4C),
+    page: Color(0xFF06121F),
+    card: Color(0xFF0E1F31),
+    fill: Color(0xFF17304A),
+    ink: Color(0xFFEFF7FD),
+    muted: Color(0xFF99B1C7),
+    accent: Color(0xFF7ACBFF),
+    onAccent: Color(0xFF042038),
+    action: Color(0xFF1673BC),
+    line: Color(0xFF1E3A55),
     success: Color(0xFF4CCB95),
     coral: Color(0xFFFF8095),
     danger: Color(0xFFFF8088),
     warning: Color(0xFFF0B45A),
-    chart: Color(0xFF7081FF),
-    chartSoft: Color(0xFF2D3872),
+    chart: Color(0xFF4DB6F7),
+    chartSoft: Color(0xFF1D4A6E),
   );
 
   @override
@@ -252,9 +253,9 @@ ThemeData buildTheme(Brightness brightness) {
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: const Color(0xFF171E3A),
+      backgroundColor: const Color(0xFF0F2A42),
       contentTextStyle: geist(15, 500, color: Colors.white),
-      actionTextColor: const Color(0xFFA9B6FF),
+      actionTextColor: const Color(0xFF8AD5FF),
       elevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -263,7 +264,7 @@ ThemeData buildTheme(Brightness brightness) {
       thumbColor: const WidgetStatePropertyAll(Colors.white),
       trackColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected)
-            ? const Color(0xFF5A55F2)
+            ? const Color(0xFF1F94E0)
             : c.muted.withValues(alpha: 0.4),
       ),
       trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),

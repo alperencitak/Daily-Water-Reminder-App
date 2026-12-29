@@ -136,12 +136,12 @@ class ChoiceTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: c.fill,
-          gradient: selected ? NightSky.line : null,
+          gradient: selected ? Sea.line : null,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
           children: [
-            Icon(icon, color: selected ? Colors.white : c.muted, size: 21),
+            Icon(icon, color: selected ? Sea.ink : c.muted, size: 21),
             const SizedBox(width: 11),
             Expanded(
               child: Text(
@@ -149,7 +149,7 @@ class ChoiceTile extends StatelessWidget {
                 style: geist(
                   15,
                   500,
-                  color: selected ? Colors.white : c.ink,
+                  color: selected ? Sea.ink : c.ink,
                   height: 1.2,
                 ),
               ),

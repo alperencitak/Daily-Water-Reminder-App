@@ -177,7 +177,7 @@ class _PlanPageState extends State<PlanPage> {
                           ? Colors.white
                           : Colors.white.withValues(alpha: 0.14),
                       onColor: _wishes.text.contains(wish)
-                          ? const Color(0xFF0B1330)
+                          ? Sea.deep
                           : Colors.white,
                       onTap: busy ? null : () => _toggleWish(wish),
                     ),
@@ -191,7 +191,7 @@ class _PlanPageState extends State<PlanPage> {
                     : AppIcons.sparkles,
                 busy: busy,
                 color: Colors.white,
-                onColor: const Color(0xFF0B1330),
+                onColor: Sea.deep,
                 onTap: state.busy == null ? _create : null,
               ),
               if (freeUseText(context, AiFeature.plan) case final text?)
