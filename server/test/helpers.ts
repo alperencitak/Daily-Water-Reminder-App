@@ -76,7 +76,7 @@ export function testEnv(over: Partial<Env> = {}): Env {
     GOOGLE_SERVICE_ACCOUNT: JSON.stringify({ client_email: "bob@test", private_key: key }),
     MODEL: "claude-opus-5-6",
     PACKAGE_NAME: "com.example.water",
-    PLUS_PRODUCTS: "bob_plus_monthly,bob_plus_yearly",
+    PLUS_PRODUCTS: "bob_plus_monthly",
     FREE_ANALYSES_PER_MONTH: "2",
     FREE_PLANS_PER_MONTH: "1",
     FREE_PHOTOS_PER_MONTH: "1",

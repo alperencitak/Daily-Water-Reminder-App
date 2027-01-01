@@ -835,37 +835,12 @@
   "compareYes": "Yes",
   "plusNoAds": "No ads",
   "plusManage": "Manage subscription",
-  "planYearly": "Yearly",
   "planMonthly": "Monthly",
-  "pricePerYear": "{price}/year",
-  "@pricePerYear": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
   "pricePerMonth": "{price}/month",
   "@pricePerMonth": {
     "placeholders": {
       "price": {
         "type": "String"
-      }
-    }
-  },
-  "aboutPerMonth": "about {price} a month",
-  "@aboutPerMonth": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
-  "savePercent": "Save {percent}%",
-  "@savePercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
       }
     }
   },
@@ -877,6 +852,15 @@
       }
     }
   },
+  "trialFirst": "First {days} days",
+  "@trialFirst": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trialThen": "After that",
   "subscribe": "Subscribe",
   "termsTrial": "{days} days free, then {price}. Renews automatically until you cancel. Cancel any time in Google Play; cancel before the trial ends and you pay nothing.",
   "@termsTrial": {
@@ -900,7 +884,9 @@
   "restore": "Restore purchase",
   "restoreNone": "No active subscription found on this Google account.",
   "purchaseFailed": "The purchase wasn't completed. You haven't been charged.",
-  "storeUnavailable": "Google Play can't be reached right now. Please try again later.",
+  "storeUnavailable": "Bob Plus can't be bought right now. Check your connection and Google Play, then try again.",
+  "storeRetry": "Try again",
+  "purchasePending": "Your payment is being processed. Bob Plus turns on by itself as soon as it goes through.",
   "sectionAppearance": "Appearance",
   "languageTitle": "Language",
   "languageSystem": "Phone language",

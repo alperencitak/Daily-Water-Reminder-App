@@ -87,7 +87,7 @@ void main() {
       sample
         ..addAnalysis(Span.week, testNow, lang)
         // ignore: invalid_use_of_visible_for_testing_member
-        ..premium.debugSet(status: StoreStatus.ready, offers: sampleOffers)
+        ..premium.debugSet(status: StoreStatus.ready, offer: sampleOffer)
         // ignore: invalid_use_of_visible_for_testing_member
         ..weather.debugSet(
           Forecast(date: testNow, maxCelsius: 34, fetchedAt: testNow),

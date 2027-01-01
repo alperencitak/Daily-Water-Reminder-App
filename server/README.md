@@ -69,9 +69,11 @@ phone from fixed rules and labelled that way, and measuring by photo is hidden.
 
 ### Google Play
 
-1. In Play Console create two subscriptions, `bob_plus_monthly` and `bob_plus_yearly`,
-   each with an auto-renewing base plan. Prices and free trials are set there; the app
-   shows whatever Play returns.
+1. In Play Console create the subscription `bob_plus_monthly` with one auto-renewing base
+   plan, billed monthly. Add an offer to it for new customers with a free trial of 3 days,
+   and activate both. The app has no price or trial of its own: it shows what Play returns,
+   and nothing can be bought until the plan is active. With another id, change
+   `plusProductId` in `lib/state/premium_state.dart` and `PLUS_PRODUCTS` in `wrangler.jsonc`.
 2. In Google Cloud enable the *Google Play Android Developer API* and create a service
    account with a JSON key.
 3. In Play Console, under *Users and permissions*, invite that account and let it view

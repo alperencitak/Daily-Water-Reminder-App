@@ -15,7 +15,7 @@ Widget page() => const Scaffold(body: SettingsScreen());
 
 Future<void> offers(WidgetTester tester, Sample sample) async {
   // ignore: invalid_use_of_visible_for_testing_member
-  sample.premium.debugSet(status: StoreStatus.ready, offers: sampleOffers);
+  sample.premium.debugSet(status: StoreStatus.ready, offer: sampleOffer);
 }
 
 void main() {
@@ -41,6 +41,13 @@ void main() {
   shot('time_en', () => const RemindersPage(), act: pickTime, lang: 'en');
   shot('time_dark', () => const RemindersPage(), act: pickTime, dark: true);
   shot('paywall', () => const PaywallScreen(), act: offers);
+  shot(
+    'paywall_closed',
+    () => const PaywallScreen(),
+    act: (tester, sample) async =>
+        // ignore: invalid_use_of_visible_for_testing_member
+        sample.premium.debugSet(status: StoreStatus.unavailable),
+  );
   shot('paywall_low', () => const PaywallScreen(), act: offers, scroll: 2000);
   shot(
     'paywall_big_en',

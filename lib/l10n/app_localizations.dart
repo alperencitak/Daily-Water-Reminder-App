@@ -2399,23 +2399,11 @@ abstract class AppLocalizations {
   /// **'Manage subscription'**
   String get plusManage;
 
-  /// No description provided for @planYearly.
-  ///
-  /// In en, this message translates to:
-  /// **'Yearly'**
-  String get planYearly;
-
   /// No description provided for @planMonthly.
   ///
   /// In en, this message translates to:
   /// **'Monthly'**
   String get planMonthly;
-
-  /// No description provided for @pricePerYear.
-  ///
-  /// In en, this message translates to:
-  /// **'{price}/year'**
-  String pricePerYear(String price);
 
   /// No description provided for @pricePerMonth.
   ///
@@ -2423,23 +2411,23 @@ abstract class AppLocalizations {
   /// **'{price}/month'**
   String pricePerMonth(String price);
 
-  /// No description provided for @aboutPerMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'about {price} a month'**
-  String aboutPerMonth(String price);
-
-  /// No description provided for @savePercent.
-  ///
-  /// In en, this message translates to:
-  /// **'Save {percent}%'**
-  String savePercent(int percent);
-
   /// No description provided for @startTrial.
   ///
   /// In en, this message translates to:
   /// **'Try {days} days free'**
   String startTrial(int days);
+
+  /// No description provided for @trialFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First {days} days'**
+  String trialFirst(int days);
+
+  /// No description provided for @trialThen.
+  ///
+  /// In en, this message translates to:
+  /// **'After that'**
+  String get trialThen;
 
   /// No description provided for @subscribe.
   ///
@@ -2480,8 +2468,20 @@ abstract class AppLocalizations {
   /// No description provided for @storeUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Google Play can\'t be reached right now. Please try again later.'**
+  /// **'Bob Plus can\'t be bought right now. Check your connection and Google Play, then try again.'**
   String get storeUnavailable;
+
+  /// No description provided for @storeRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get storeRetry;
+
+  /// No description provided for @purchasePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is being processed. Bob Plus turns on by itself as soon as it goes through.'**
+  String get purchasePending;
 
   /// No description provided for @sectionAppearance.
   ///

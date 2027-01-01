@@ -1,39 +1,28 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:in_app_purchase/in_app_purchase.dart';
-import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
 import '../ai/ai_client.dart';
 import '../data/water_repository.dart';
 
-/// Subscriptions as created in the Play Console. Keep in step with
-/// PLUS_PRODUCTS in server/wrangler.jsonc.
-const plusMonthlyId = 'bob_plus_monthly';
-const plusYearlyId = 'bob_plus_yearly';
+/// The subscription as created in the Play Console, with a monthly base plan.
+/// The same id goes into PLUS_PRODUCTS in server/wrangler.jsonc.
+const plusProductId = 'bob_plus_monthly';
 
-/// One way to subscribe, with everything the paywall has to disclose.
+/// What the subscription costs. Everything here comes from Google Play; the app
+/// knows no price or trial of its own.
 class PlusOffer {
-  const PlusOffer({
-    required this.yearly,
-    required this.price,
-    required this.rawPrice,
-    required this.currency,
-    required this.trialDays,
-    this.product,
-  });
+  const PlusOffer({required this.price, required this.trialDays, this.product});
 
-  final bool yearly;
-
-  /// Regular price as formatted by the store, e.g. "₺49,99".
+  /// Regular price of a month as formatted by the store, e.g. "₺49,99".
   final String price;
-  final double rawPrice;
-  final String currency;
 
   /// 0 when the store offers this user no free trial.
   final int trialDays;
-  final ProductDetails? product;
+  final GooglePlayProductDetails? product;
 }
 
 enum StoreStatus { loading, ready, unavailable }
@@ -52,17 +41,22 @@ class PremiumState extends ChangeNotifier {
   static const _offlineGrace = Duration(days: 4);
 
   StreamSubscription<List<PurchaseDetails>>? _purchases;
-  GooglePlayPurchaseDetails? _active;
+  AppLifecycleListener? _lifecycle;
 
   bool _owned = false;
 
   bool get isPlus => _owned;
   StoreStatus store = StoreStatus.loading;
-  List<PlusOffer> offers = const [];
+
+  /// Null while the store hasn't named a price.
+  PlusOffer? offer;
   bool buying = false;
 
   /// The last purchase attempt failed (not set when the user backed out).
   bool failed = false;
+
+  /// The last purchase waits for its payment, e.g. in cash or by a parent.
+  bool pending = false;
 
   static bool get _supported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -87,28 +81,39 @@ class PremiumState extends ChangeNotifier {
       _onPurchases,
       onError: (Object _) => _finishBuying(failed: true),
     );
+    // Subscribed, cancelled or run out while the app was in the background.
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        if (!buying) unawaited(refresh());
+      },
+    );
     await refresh();
   }
 
   /// Asks the store for prices and for this account's active subscription.
   Future<void> refresh() async {
     if (!_supported) return;
+    if (offer == null) store = StoreStatus.loading;
     try {
       if (!await InAppPurchase.instance.isAvailable()) {
-        store = StoreStatus.unavailable;
+        store = offer == null ? StoreStatus.unavailable : StoreStatus.ready;
         notifyListeners();
         return;
       }
       await _checkOwned();
       final response = await InAppPurchase.instance.queryProductDetails({
-        plusMonthlyId,
-        plusYearlyId,
+        plusProductId,
       });
-      offers = _toOffers(response.productDetails);
-      store = offers.isEmpty ? StoreStatus.unavailable : StoreStatus.ready;
+      if (response.error == null) {
+        offer = offerFrom(response.productDetails);
+        if (offer == null) {
+          debugPrint('No monthly plan for $plusProductId in Google Play');
+        }
+      }
+      store = offer == null ? StoreStatus.unavailable : StoreStatus.ready;
     } catch (e) {
       debugPrint('Store not available: $e');
-      store = StoreStatus.unavailable;
+      store = offer == null ? StoreStatus.unavailable : StoreStatus.ready;
     }
     notifyListeners();
   }
@@ -129,7 +134,7 @@ class PremiumState extends ChangeNotifier {
     // On an error the cached answer stays until it runs out.
     if (owned.error != null) return;
     final active = owned.pastPurchases
-        .where((p) => _isPlus(p.productID))
+        .where((p) => p.productID == plusProductId)
         .where((p) => p.status != PurchaseStatus.pending)
         .firstOrNull;
     if (active == null) {
@@ -142,11 +147,9 @@ class PremiumState extends ChangeNotifier {
     }
   }
 
-  static bool _isPlus(String id) => id == plusMonthlyId || id == plusYearlyId;
-
   Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
     for (final p in purchases) {
-      if (!_isPlus(p.productID)) continue;
+      if (p.productID != plusProductId) continue;
       switch (p.status) {
         case PurchaseStatus.purchased || PurchaseStatus.restored:
           // Unacknowledged purchases are refunded by Google after 3 days.
@@ -157,24 +160,25 @@ class PremiumState extends ChangeNotifier {
           _finishBuying();
         case PurchaseStatus.pending:
           // Paid in cash or waiting for approval: nothing to unlock yet.
-          _finishBuying();
+          _finishBuying(pending: true);
         case PurchaseStatus.canceled:
           _finishBuying();
         case PurchaseStatus.error:
-          _finishBuying(failed: true);
+          // Google also reports an error to someone who already subscribed.
+          _finishBuying(failed: !await restore());
       }
     }
     if (purchases.isEmpty) _finishBuying();
   }
 
-  void _finishBuying({bool failed = false}) {
+  void _finishBuying({bool failed = false, bool pending = false}) {
     buying = false;
     this.failed = failed;
+    this.pending = pending;
     notifyListeners();
   }
 
   Future<void> _setPlus(GooglePlayPurchaseDetails? purchase) async {
-    _active = purchase;
     _ai.purchase = purchase == null
         ? null
         : (
@@ -189,25 +193,18 @@ class PremiumState extends ChangeNotifier {
     await _repo.setString(_cacheKey, '$until');
   }
 
-  Future<void> buy(PlusOffer offer) async {
-    final product = offer.product;
-    if (product is! GooglePlayProductDetails || buying) return;
+  Future<void> buy() async {
+    final product = offer?.product;
+    if (product == null || buying) return;
     buying = true;
     failed = false;
+    pending = false;
     notifyListeners();
-    final current = _active;
     try {
       final started = await InAppPurchase.instance.buyNonConsumable(
         purchaseParam: GooglePlayPurchaseParam(
           productDetails: product,
           offerToken: product.offerToken,
-          changeSubscriptionParam:
-              current != null && current.productID != product.id
-              ? ChangeSubscriptionParam(
-                  oldPurchaseDetails: current,
-                  replacementMode: ReplacementMode.withTimeProration,
-                )
-              : null,
         ),
       );
       if (!started) _finishBuying(failed: true);
@@ -217,34 +214,31 @@ class PremiumState extends ChangeNotifier {
     }
   }
 
-  /// Google returns one entry per offer; keep the best one for each product.
-  static List<PlusOffer> _toOffers(List<ProductDetails> products) {
-    final best = <String, PlusOffer>{};
+  /// Google returns one entry for the base plan and one for each offer this
+  /// account may use. Takes the one with the longest free trial. Plans that
+  /// don't renew monthly are left out, because the app says "a month".
+  @visibleForTesting
+  static PlusOffer? offerFrom(List<ProductDetails> products) {
+    PlusOffer? best;
     for (final p in products.whereType<GooglePlayProductDetails>()) {
       final index = p.subscriptionIndex;
-      final phases = index == null
-          ? null
-          : p.productDetails.subscriptionOfferDetails?[index].pricingPhases;
-      if (phases == null || phases.isEmpty) continue;
-      final regular = phases.last;
-      final trial = phases.first.priceAmountMicros == 0
-          ? _days(phases.first.billingPeriod)
+      if (p.id != plusProductId || index == null) continue;
+      final phases =
+          p.productDetails.subscriptionOfferDetails![index].pricingPhases;
+      if (phases.isEmpty || phases.last.billingPeriod != 'P1M') continue;
+      final first = phases.first;
+      final trial = phases.length > 1 && first.priceAmountMicros == 0
+          ? _days(first.billingPeriod)
           : 0;
-      final offer = PlusOffer(
-        yearly: p.id == plusYearlyId,
-        price: regular.formattedPrice,
-        rawPrice: regular.priceAmountMicros / 1e6,
-        currency: regular.priceCurrencyCode,
-        trialDays: trial,
-        product: p,
-      );
-      final known = best[p.id];
-      if (known == null || offer.trialDays > known.trialDays) {
-        best[p.id] = offer;
+      if (best == null || trial > best.trialDays) {
+        best = PlusOffer(
+          price: phases.last.formattedPrice,
+          trialDays: trial,
+          product: p,
+        );
       }
     }
-    return best.values.toList()
-      ..sort((a, b) => a.yearly == b.yearly ? 0 : (a.yearly ? -1 : 1));
+    return best;
   }
 
   /// Days in an ISO 8601 period such as P7D, P2W or P1M.
@@ -256,16 +250,17 @@ class PremiumState extends ChangeNotifier {
 
   /// Tests and the store screenshot tool.
   @visibleForTesting
-  void debugSet({bool? plus, StoreStatus? status, List<PlusOffer>? offers}) {
+  void debugSet({bool? plus, StoreStatus? status, PlusOffer? offer}) {
     _owned = plus ?? _owned;
     store = status ?? store;
-    this.offers = offers ?? this.offers;
+    this.offer = offer ?? this.offer;
     notifyListeners();
   }
 
   @override
   void dispose() {
     _purchases?.cancel();
+    _lifecycle?.dispose();
     super.dispose();
   }
 }

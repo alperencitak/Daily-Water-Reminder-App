@@ -12,9 +12,10 @@ val keystoreProperties = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }
 
-// AdMob IDs come from gradle properties (-PADMOB_APP_ID=... or ~/.gradle/gradle.properties),
-// same as the native version. Debug builds always use Google's official test IDs.
-fun prop(name: String): String = (project.findProperty(name) as String?).orEmpty()
+// AdMob IDs come from gradle properties (-PADMOB_APP_ID=... or ~/.gradle/gradle.properties)
+// or from key.properties. Debug builds always use Google's official test IDs.
+fun prop(name: String): String =
+    (project.findProperty(name) as String? ?: keystoreProperties.getProperty(name)).orEmpty().trim()
 val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
 val admobTestBannerId = "ca-app-pub-3940256099942544/6300978111"
 

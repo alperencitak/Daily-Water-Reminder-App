@@ -1401,15 +1401,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plusManage => 'Manage subscription';
 
   @override
-  String get planYearly => 'Yearly';
-
-  @override
   String get planMonthly => 'Monthly';
-
-  @override
-  String pricePerYear(String price) {
-    return '$price/year';
-  }
 
   @override
   String pricePerMonth(String price) {
@@ -1417,19 +1409,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String aboutPerMonth(String price) {
-    return 'about $price a month';
-  }
-
-  @override
-  String savePercent(int percent) {
-    return 'Save $percent%';
-  }
-
-  @override
   String startTrial(int days) {
     return 'Try $days days free';
   }
+
+  @override
+  String trialFirst(int days) {
+    return 'First $days days';
+  }
+
+  @override
+  String get trialThen => 'After that';
 
   @override
   String get subscribe => 'Subscribe';
@@ -1457,7 +1447,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storeUnavailable =>
-      'Google Play can\'t be reached right now. Please try again later.';
+      'Bob Plus can\'t be bought right now. Check your connection and Google Play, then try again.';
+
+  @override
+  String get storeRetry => 'Try again';
+
+  @override
+  String get purchasePending =>
+      'Your payment is being processed. Bob Plus turns on by itself as soon as it goes through.';
 
   @override
   String get sectionAppearance => 'Appearance';

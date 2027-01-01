@@ -17,7 +17,7 @@
   "vars": {
     "MODEL": "claude-opus-5-6",
     "PACKAGE_NAME": "com.alperencitak.remindertodrinkwaterapp",
-    "PLUS_PRODUCTS": "bob_plus_monthly,bob_plus_yearly",
+    "PLUS_PRODUCTS": "bob_plus_monthly",
     // What a free user gets every calendar month. The analysis of a month is Plus only.
     "FREE_ANALYSES_PER_MONTH": "1",
     "FREE_PLANS_PER_MONTH": "1",

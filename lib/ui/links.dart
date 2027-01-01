@@ -1,3 +1,5 @@
+import '../state/premium_state.dart' show plusProductId;
+
 /// Pages outside the app.
 final privacyUrl = Uri.parse('https://sites.google.com/view/dwrprivacypolicy');
 
@@ -7,5 +9,5 @@ final weatherSource = Uri.parse('https://api.met.no/doc/License');
 /// Where Google Play lets users change or cancel this app's subscription.
 final subscriptionsUrl = Uri.parse(
   'https://play.google.com/store/account/subscriptions'
-  '?package=com.alperencitak.remindertodrinkwaterapp',
+  '?sku=$plusProductId&package=com.alperencitak.remindertodrinkwaterapp',
 );

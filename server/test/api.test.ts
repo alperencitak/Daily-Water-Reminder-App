@@ -78,7 +78,7 @@ describe("sessions", () => {
 });
 
 describe("subscriptions", () => {
-  const purchase = { product_id: "bob_plus_yearly", token: "purchase-token-1" };
+  const purchase = { product_id: "bob_plus_monthly", token: "purchase-token-1" };
   const inDays = (d: number) => new Date(Date.now() + d * 86_400_000).toISOString();
 
   async function sessionFor(play: { status?: number; body: unknown }) {
@@ -91,7 +91,7 @@ describe("subscriptions", () => {
     google.close();
     return { ...result, google };
   }
-  const active = (state: string, days: number, productId = "bob_plus_yearly") => ({
+  const active = (state: string, days: number, productId = "bob_plus_monthly") => ({
     body: {
       subscriptionState: `SUBSCRIPTION_STATE_${state}`,
       lineItems: [{ productId, expiryTime: inDays(days) }],

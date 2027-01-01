@@ -1330,15 +1330,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get plusManage => 'Aboneliği yönet';
 
   @override
-  String get planYearly => 'Yıllık';
-
-  @override
   String get planMonthly => 'Aylık';
-
-  @override
-  String pricePerYear(String price) {
-    return '$price/yıl';
-  }
 
   @override
   String pricePerMonth(String price) {
@@ -1346,19 +1338,17 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String aboutPerMonth(String price) {
-    return 'ayda yaklaşık $price';
-  }
-
-  @override
-  String savePercent(int percent) {
-    return '%$percent tasarruf';
-  }
-
-  @override
   String startTrial(int days) {
     return '$days gün ücretsiz dene';
   }
+
+  @override
+  String trialFirst(int days) {
+    return 'İlk $days gün';
+  }
+
+  @override
+  String get trialThen => 'Sonrasında';
 
   @override
   String get subscribe => 'Abone ol';
@@ -1385,7 +1375,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get storeUnavailable =>
-      'Google Play\'e şu an ulaşılamıyor. Lütfen sonra tekrar dene.';
+      'Bob Plus şu an satın alınamıyor. İnternetini ve Google Play\'i kontrol edip tekrar dene.';
+
+  @override
+  String get storeRetry => 'Tekrar dene';
+
+  @override
+  String get purchasePending =>
+      'Ödemen işleniyor. Onaylanınca Bob Plus kendiliğinden açılacak.';
 
   @override
   String get sectionAppearance => 'Görünüm';

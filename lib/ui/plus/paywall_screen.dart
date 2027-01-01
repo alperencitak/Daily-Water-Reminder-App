@@ -1,5 +1,4 @@
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -43,9 +42,8 @@ class PaywallScreen extends StatefulWidget {
 }
 
 class _PaywallScreenState extends State<PaywallScreen> {
-  bool _yearly = true;
   bool _wasPlus = false;
-  bool _failureShown = true;
+  bool _resultShown = true;
 
   @override
   void initState() {
@@ -71,13 +69,14 @@ class _PaywallScreenState extends State<PaywallScreen> {
     // Only sell what works in this build.
     final hasAi = context.read<AnalysisState>().aiConfigured;
 
-    if (premium.buying) _failureShown = false;
-    if (premium.failed && !_failureShown) {
-      _failureShown = true;
+    if (premium.buying) _resultShown = false;
+    if ((premium.failed || premium.pending) && !_resultShown) {
+      _resultShown = true;
+      final text = premium.pending ? l10n.purchasePending : l10n.purchaseFailed;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l10n.purchaseFailed)));
+            .showSnackBar(SnackBar(content: Text(text)));
       });
     }
 
@@ -242,10 +241,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
   }
 
   Widget _footer(AppLocalizations l10n, PremiumState premium) {
-    final offers = premium.offers;
-    final yearly = offers.where((o) => o.yearly).firstOrNull;
-    final monthly = offers.where((o) => !o.yearly).firstOrNull;
-    final selected = _yearly ? yearly ?? monthly : monthly ?? yearly;
+    final offer = premium.offer;
 
     return Container(
       decoration: const BoxDecoration(
@@ -278,61 +274,39 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       padding: EdgeInsets.all(26),
                       child: CircularProgressIndicator(color: Colors.white),
                     )
-                  else if (selected == null)
+                  else if (offer == null) ...[
                     Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      padding: const EdgeInsets.fromLTRB(0, 4, 0, 14),
                       child: Text(
                         l10n.storeUnavailable,
                         textAlign: TextAlign.center,
                         style: geist(15, 500, color: Colors.white, height: 1.4),
                       ),
-                    )
-                  else ...[
-                    IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (yearly != null)
-                            Expanded(
-                              child: _Plan(
-                                title: l10n.planYearly,
-                                price: yearly.price,
-                                note: _perMonth(l10n, yearly),
-                                badge: _saving(l10n, yearly, monthly),
-                                selected: selected == yearly,
-                                onTap: () => setState(() => _yearly = true),
-                              ),
-                            ),
-                          if (yearly != null && monthly != null)
-                            const SizedBox(width: 10),
-                          if (monthly != null)
-                            Expanded(
-                              child: _Plan(
-                                title: l10n.planMonthly,
-                                price: monthly.price,
-                                selected: selected == monthly,
-                                onTap: () => setState(() => _yearly = false),
-                              ),
-                            ),
-                        ],
-                      ),
                     ),
+                    PrimaryButton(
+                      label: l10n.storeRetry,
+                      color: Colors.white,
+                      onColor: Sea.deep,
+                      onTap: () => setState(() => premium.refresh()),
+                    ),
+                  ] else ...[
+                    _Price(offer),
                     const SizedBox(height: 14),
                     PrimaryButton(
-                      label: selected.trialDays > 0
-                          ? l10n.startTrial(selected.trialDays)
+                      label: offer.trialDays > 0
+                          ? l10n.startTrial(offer.trialDays)
                           : l10n.subscribe,
                       busy: premium.buying,
-                      onTap: () => premium.buy(selected),
+                      onTap: premium.buy,
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      selected.trialDays > 0
+                      offer.trialDays > 0
                           ? l10n.termsTrial(
-                              selected.trialDays,
-                              _price(l10n, selected),
+                              offer.trialDays,
+                              l10n.pricePerMonth(offer.price),
                             )
-                          : l10n.termsPaid(_price(l10n, selected)),
+                          : l10n.termsPaid(l10n.pricePerMonth(offer.price)),
                       textAlign: TextAlign.center,
                       style: geist(13, 400, color: Colors.white70, height: 1.4),
                     ),
@@ -367,26 +341,6 @@ class _PaywallScreenState extends State<PaywallScreen> {
         ),
       ),
     );
-  }
-
-  String _price(AppLocalizations l10n, PlusOffer o) =>
-      o.yearly ? l10n.pricePerYear(o.price) : l10n.pricePerMonth(o.price);
-
-  String? _perMonth(AppLocalizations l10n, PlusOffer yearly) {
-    if (yearly.currency.isEmpty) return null;
-    final format = NumberFormat.simpleCurrency(
-      locale: Localizations.localeOf(context).toString(),
-      name: yearly.currency,
-    );
-    return l10n.aboutPerMonth(format.format(yearly.rawPrice / 12));
-  }
-
-  /// Compared with twelve months at the monthly price.
-  String? _saving(AppLocalizations l10n, PlusOffer yearly, PlusOffer? monthly) {
-    if (monthly == null || monthly.rawPrice <= 0) return null;
-    final percent = ((1 - yearly.rawPrice / (monthly.rawPrice * 12)) * 100)
-        .floor();
-    return percent >= 5 ? l10n.savePercent(percent) : null;
   }
 }
 
@@ -532,64 +486,61 @@ class _Header extends StatelessWidget {
   );
 }
 
-class _Plan extends StatelessWidget {
-  const _Plan({
-    required this.title,
-    required this.price,
-    required this.selected,
-    required this.onTap,
-    this.note,
-    this.badge,
-  });
+/// What is paid when: the trial, if the store offers one, and the month.
+class _Price extends StatelessWidget {
+  const _Price(this.offer);
 
-  final String title;
-  final String price;
-  final String? note;
-  final String? badge;
-  final bool selected;
-  final VoidCallback onTap;
+  final PlusOffer offer;
 
   @override
-  Widget build(BuildContext context) => Pressable(
-    selected: selected,
-    onTap: onTap,
-    child: AnimatedContainer(
-      duration: const Duration(milliseconds: 160),
-      padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-      decoration: BoxDecoration(
-        color: selected ? const Color(0xFF174A73) : const Color(0xFF12304D),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: selected ? Colors.white : Colors.transparent,
-          width: 2,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            spacing: 8,
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final trial = offer.trialDays > 0;
+
+    Widget line(String name, String price, {Color color = Colors.white}) =>
+        MergeSemantics(
+          child: Row(
             children: [
-              Text(title, style: geist(15, 500, color: Colors.white70)),
-              if (badge != null)
-                Text(
-                  badge!,
-                  style: geist(14, 600, color: const Color(0xFF7FE0C0)),
+              Expanded(
+                child: Text(name, style: geist(16, 500, color: Colors.white70)),
+              ),
+              const SizedBox(width: 12),
+              Flexible(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  heightFactor: 1,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(price, style: geist(20, 600, color: color)),
+                  ),
                 ),
+              ),
             ],
           ),
-          const SizedBox(height: 6),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(price, style: geist(21, 600, color: Colors.white)),
-          ),
-          if (note != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(note!, style: geist(13, 400, color: Colors.white70)),
+        );
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      decoration: BoxDecoration(
+        color: const Color(0xFF12304D),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        children: [
+          if (trial) ...[
+            line(
+              l10n.trialFirst(offer.trialDays),
+              l10n.compareFree,
+              color: const Color(0xFF7FE0C0),
             ),
+            const SizedBox(height: 10),
+          ],
+          line(
+            trial ? l10n.trialThen : l10n.planMonthly,
+            l10n.pricePerMonth(offer.price),
+          ),
         ],
       ),
-    ),
-  );
+    );
+  }
 }

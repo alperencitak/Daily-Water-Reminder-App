@@ -46,22 +46,8 @@ const sampleWeek = [
   ),
 ];
 
-const sampleOffers = [
-  PlusOffer(
-    yearly: true,
-    price: '₺399,99',
-    rawPrice: 399.99,
-    currency: 'TRY',
-    trialDays: 7,
-  ),
-  PlusOffer(
-    yearly: false,
-    price: '₺59,99',
-    rawPrice: 59.99,
-    currency: 'TRY',
-    trialDays: 0,
-  ),
-];
+/// A made-up price, for pictures and tests only.
+const sampleOffer = PlusOffer(price: '₺59,99', trialDays: 3);
 
 /// Today's drinks for a rough share of the goal.
 List<DrinkEntry> _today(DateTime now, double share) {

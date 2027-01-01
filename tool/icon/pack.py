@@ -46,3 +46,5 @@ for density, scale in {
     save(masked(visible, visible.width / 2), folder, "app_icon_round", round(48 * scale))
 
 sized(visible, 512).convert("RGB").save(root / "store/icon-512.png", optimize=True)
+# The App Store wants it twice as large.
+sized(visible, 1024).convert("RGB").save(root / "store/icon-1024.png", optimize=True)

@@ -61,7 +61,8 @@ flutter run                                    # everything except the AI, weath
 flutter run -t tool/demo.dart                  # the same with five weeks of sample history
 flutter test test                              # unit and widget tests
 flutter test tool/preview                      # renders the screens to build/preview
-flutter test tool/store_assets_test.dart       # renders the Play Store images to store/
+flutter test -j 4 tool/store                   # renders the store images to build/store/
+python tool/store/pack.py <folder>             # sorts them for Google Play and the App Store
 flutter test tool/icon/icon_test.dart          # draws the app icon, then: python tool/icon/pack.py
 ```
 
@@ -80,7 +81,7 @@ To see the screens of Plus members without a subscription, use the previews in `
    keyAlias=...
    keyPassword=...
    ```
-2. Provide the AdMob IDs the same way as before, as Gradle properties (for example in `~/.gradle/gradle.properties`):
+2. Put the AdMob IDs in the same file, or provide them as Gradle properties:
    ```properties
    ADMOB_APP_ID=ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy
    ADMOB_AD_UNIT_ID=ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz

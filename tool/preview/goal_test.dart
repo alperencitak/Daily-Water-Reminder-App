@@ -92,7 +92,7 @@ void main() {
     act: (_, sample) async =>
         sample.premium
         // ignore: invalid_use_of_visible_for_testing_member
-        .debugSet(status: StoreStatus.ready, offers: sampleOffers),
+        .debugSet(status: StoreStatus.ready, offer: sampleOffer),
   );
   shot('city', () => const CityPage());
   shot(
