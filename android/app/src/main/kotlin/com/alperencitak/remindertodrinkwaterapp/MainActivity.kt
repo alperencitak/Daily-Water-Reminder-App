@@ -1,17 +1,25 @@
 package com.alperencitak.remindertodrinkwaterapp
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import com.alperencitak.remindertodrinkwaterapp.notification.LegacyMigration
+import com.alperencitak.remindertodrinkwaterapp.steps.StepRecorder
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
 
+    private var steps: StepRecorder? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        steps = StepRecorder(this).also {
+            MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dwr/steps")
+                .setMethodCallHandler(it)
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dwr/native")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -29,14 +37,34 @@ class MainActivity : FlutterActivity() {
                             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                                 .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
                         } else {
-                            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                                .setData(android.net.Uri.fromParts("package", packageName, null))
+                            appSettings()
                         }
                         startActivity(intent)
+                        result.success(null)
+                    }
+                    "openAppSettings" -> {
+                        startActivity(appSettings())
                         result.success(null)
                     }
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun appSettings() = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+        .setData(Uri.fromParts("package", packageName, null))
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        steps?.onPermissionAnswer(requestCode)
+    }
+
+    override fun onDestroy() {
+        steps?.dispose()
+        super.onDestroy()
     }
 }

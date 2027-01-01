@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `npm run local`. Never commit the copy.
+SESSION_SECRET=any-long-random-text
+# Made-up answers from test/mock-ai.mjs, free of charge. Remove the second line
+# and put a real key in the first one to talk to the real model.
+ANTHROPIC_API_KEY=not-used-by-the-mock
+ANTHROPIC_BASE_URL=http://127.0.0.1:9797
+

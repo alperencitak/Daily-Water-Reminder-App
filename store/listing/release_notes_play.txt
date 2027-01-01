@@ -1,18 +1,20 @@
 <tr-TR>
-Sürüm 4.0 ile uygulama yepyeni!
-• Baştan tasarlandı, daha akıcı ve hızlı
-• Uyanma ve yatma saatin arasında daha akıllı hatırlatmalar
-• Bildirimden doğrudan su kaydı
-• Haftalık grafik ve seri takibiyle geçmiş
-• Koyu tema
-• Yeni Bob, artık yüz ifadeleriyle
+Sürüm 5.0: baştan aşağı yeni tasarım.
+• Bob artık bir ahtapot. Sen içtikçe suyu dolar
+• Haftalık ve aylık analiz, sana özel su planı
+• Yeni Özellikler sekmesi: adım sayar, hareket ve göz molası, fazlası
+• Dili ayarlardan seçebilirsin
+• Eski esprili hatırlatmalar duruyor, yenileri eklendi
+• Bob Plus: haftana, havaya ve adımlarına uyan hedef, yapay zekâ analizi, reklamsız
+Kayıtların ve serin seninle geliyor.
 </tr-TR>
 <en-US>
-Version 4.0 is a brand-new app!
-• Completely redesigned, smoother and faster
-• Smarter reminders between your wake-up and bedtime
-• Log water right from the notification
-• History with weekly chart and streaks
-• Dark theme
-• New Bob, now with expressions
+Version 5.0: a new design from top to bottom.
+• Bob is an octopus now, and his water rises as you drink
+• Weekly and monthly analysis, and a water plan made for you
+• New Features tab: step counter, movement and eye breaks, and more
+• Pick the language in the settings
+• The funny reminders are still here, with new ones added
+• Bob Plus: a goal that follows your week, weather and steps, AI analysis, no ads
+Your log and streak come with you.
 </en-US>

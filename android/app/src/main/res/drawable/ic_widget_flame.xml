@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shapes and colours of streak_flame.dart. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="16dp"
+    android:height="16dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:pathData="M13.2,0.8C14,4.3 12.3,6.2 10.3,8.4C9.9,7.5 9.6,6.8 9.5,5.9C6.6,8.3 4.4,11.4 4.4,15C4.4,19.7 7.8,23.2 12,23.2C16.2,23.2 19.6,19.8 19.6,15.2C19.6,12.2 18.3,10 17.1,8.2C16.8,9.5 16.3,10.4 15.4,11C16.2,6.9 15.9,3.2 13.2,0.8z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="12"
+                android:endY="23"
+                android:startX="12"
+                android:startY="1"
+                android:type="linear">
+                <item android:color="#F7452B" android:offset="0.05" />
+                <item android:color="#FF8A1F" android:offset="0.55" />
+                <item android:color="#FFC02E" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFE585"
+        android:pathData="M12.3,11.6C12.3,14 8.4,15 8.4,18.3C8.4,20.7 10,22.2 12,22.2C14,22.2 15.6,20.7 15.6,18.4C15.6,15.6 13.6,14.4 12.3,11.6z" />
+</vector>

@@ -1,44 +1,56 @@
-Su içmeyi mi unutuyorsun? Artık unutmayacaksın.
+Su içmeyi unutuyor musun? Bob'a bak. Bob, ekranındaki suda yaşayan küçük bir ahtapot. Sabah suyu çok azdır, sen içtikçe yükselir ve hedefine ulaştığında tamamen dolar.
 
-Günlük Su Hatırlatıcı, her gün ne kadar su içmen gerektiğini hesaplar ve uyandığın andan yatana kadar nazikçe hatırlatır. Seni neşeyle destekleyen ve ilerlemene göre tepki veren su damlası Bob'la tanış.
+Günlük Su Hatırlatıcı günde ne kadar içmen gerektiğini hesaplar, uyanık olduğun saatlerde hatırlatır ve alışkanlığını anlaşılır grafiklerle gösterir.
 
-NE KADAR SU İÇMELİYİM?
-• Kilona ve aktivite seviyene göre günlük hedefini hesapla
-• Ya da kendi hedefini elle belirle (900 ile 6120 ml arası)
-• Bugün ne kadar kaldığını tek bakışta gör
+TEK DOKUNUŞLA KAYIT
+• Kendi bardağın büyük düğmede, diğer ölçüler hemen altında
+• Yanlış kaydı anında geri al, geçmiş günleri sonradan düzelt
+• Günün temposunu gör: önde misin, geride mi?
 
-GÜNÜNE UYAN HATIRLATMALAR
-• Günün ne zaman başlayıp bittiğini seç, hatırlatmalar yalnızca bu saatlerde gelir
-• Hedefine göre otomatik sıklık ya da 30, 60, 90 veya 120 dakikada bir seç
-• Hedefe ulaşınca o günün hatırlatmaları susar
-• Az önce su içtiysen hatırlatmayı atlar
-• Uygulamayı açmadan, bildirimden suyunu kaydet ya da 15 dakika ertele
-• Telefon yeniden başlasa veya uygulama güncellense de hatırlatmalar çalışmaya devam eder
+GÜNÜNE UYAN HEDEF
+• Hedefini kilona ve ne kadar hareketli olduğuna göre hesapla
+• Beklenmedik bir şey mi çıktı? Yalnızca bugünün hedefini yükselt
+Bob Plus ile hedefin kendiliğinden de artar:
+• Haftalık plan: spor, yürüyüş, yüzme gibi düzenli aktivitelerini günlerine yerleştir, öncesinde ve sonrasında hatırlatılsın
+• Hava durumu: seçtiğin şehirde sıcak günlerde daha fazla
+• Adımlar: çok yürüdüğün günler de hesaba katılır
 
-TEK DOKUNUŞLA KAYDET
-• En sevdiğin bardak boyutuyla tek dokunuşla ekle (150, 200, 250, 330, 500 ml ya da yazdığın herhangi bir boyut)
-• Hızlı miktarlar ve özel miktar
-• Hatayı anında geri al, kayıtları kaydırarak sil
-• Her yudumun saatiyle birlikte bugünkü kayıtların
+GÜLDÜREN HATIRLATMALAR
+• 60'tan fazla esprili hatırlatma. İstersen sade olanları seç
+• Yalnızca uyanık olduğun saatlerde. Hedefe ulaşınca susar
+• Bildirimden kaydet ya da 15 dakika ertele
+• Toplantı ya da sinema için duraklat
 
-İLERLEMENİ TAKİP ET
-• Hedef çizgili son 7 gün grafiği
-• Güncel seri ve en uzun seri
-• Günlük ortalama ve hedefi tutturduğun gün sayısı
+HAFTALIK VE AYLIK ANALİZ
+• Hangi saatlerde içiyorsun, hangi günler geride kalıyorsun?
+• Yapay zekâ kayıtlarını yorumlar ve tek dokunuşla uygulayabileceğin öneriler verir
+• Gününe göre saat saat bir su planı hazırlar
+• Bardağının fotoğrafından kaç ml aldığını tahmin eder
 
-BOB, SU ARKADAŞIN
-• Mutlu, uykulu, şaşkın, aşık ve daha fazlası: ruh halleri olan sevimli bir su damlası
-• Su içmeyi biraz daha eğlenceli yapan komik hatırlatma mesajları
-• Yeni bir söz için Bob'a dokun
+İHTİYACIN OLANI AÇ
+• Adım sayar: günlük adım, km ve hedef
+• Hareket molası: iki dakikalık, görselli esneme
+• Göz molası: 20-20-20 kuralı
+• Nefes egzersizi, kilo takibi, vitamin listesi ve aralıklı oruç sayacı (su hep serbest)
+Kullanmadıkların kapalı kalır, ekranını doldurmaz.
 
-İÇİNİ ISITAN BİR DENEYİM
-• İçtikçe yükselen akıcı, animasyonlu su
-• Açık ve koyu tema
-• Türkçe ve İngilizce dil desteği
-• Hesap ya da üyelik yok. Su kayıtların cihazında kalır.
+HEP ELİNİN ALTINDA
+• Tek dokunuşla su ekleyen ana ekran widget'ı
+• Açık ve koyu tema, ml ve fl oz
+• Türkçe ve İngilizce, dili ayarlardan seçebilirsin
+• Kayıtlarını CSV olarak dışa aktar
+• Hesap açman gerekmez
 
-Uygulama ücretsizdir ve küçük bir banner reklamla desteklenir.
+ÜCRETSİZ SÜRÜMDE
+Su takibi, hatırlatmalar, grafikler, adım sayar, hareket ve göz molası sınırsızdır. Yapay zekâyı her ay birer kez denersin: bir haftalık analiz, bir su planı, bir bardak ölçümü. Nefes, kilo, vitamin ve aralıklı oruç özelliklerinin temel hali de açıktır.
 
-Not: Günlük miktar genel bir tahmindir, tıbbi tavsiye değildir. İhtiyacın sağlığına, iklime ve aktiviteye göre değişebilir. Bir rahatsızlığın varsa doktoruna danış.
+BOB PLUS (İSTEĞE BAĞLI ABONELİK)
+• Her hafta ve her ay yapay zekâ analizi, su planı ve fotoğrafla ölçüm
+• Haftalık plana, havaya ve adımlarına uyan hedef
+• Nefes, kilo, vitamin ve aralıklı oruç özelliklerinin tamamı
+• Reklam yok
+Abonelik otomatik yenilenir, Google Play'den istediğin zaman iptal edebilirsin.
 
-Susuz kalma. Bob sana inanıyor!
+Uygulama ücretsizdir ve küçük bir banner reklamla desteklenir. Kayıtların telefonunda durur. Yapay zekâyı kullanırsan su kayıtlarının özeti, haftalık planındaki aktiviteler, seçtiğin fotoğraf ve yazdığın istekler işlenmek üzere gönderilir; adım sayar açıksa günlük adım sayın da eklenir. Önce sana sorulur, adın gönderilmez. Havaya göre hedefi açarsan şehrini kendin seçersin; konum izni istenmez.
+
+Not: Günlük miktar ve aktivitelere eklenen su genel bir tahmindir, tıbbi tavsiye değildir. Hamileysen, emziriyorsan ya da kalp, böbrek veya karaciğer rahatsızlığın varsa ne kadar içeceğini doktoruna sor.

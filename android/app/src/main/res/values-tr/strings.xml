@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Günlük Su Hatırlatıcı</string>
+    <string name="widget_description">Bugünkü suyun bir bakışta, tek dokunuşla bir bardak daha</string>
+    <string name="widget_open_app">Başlamak için uygulamayı aç</string>
 </resources>

@@ -1,44 +1,56 @@
-Forget to drink water? Not anymore.
+Do you forget to drink water? Look at Bob. He is a little octopus who lives in the water on your screen. In the morning there is hardly any. It rises as you drink, and it is full when you reach your goal.
 
-Daily Water Reminder works out how much water you need every day and gently reminds you to drink it, from the moment you wake up until bedtime. Meet Bob, a cheerful water drop who cheers you on and reacts to your progress.
+Daily Water Reminder works out how much you need, reminds you while you are awake and shows your habit in clear charts.
 
-HOW MUCH SHOULD I DRINK?
-• Calculate your daily goal from your weight and activity level
-• Or set your own goal manually (900 to 6120 ml)
-• See at a glance how much is left for today
+LOG WITH ONE TAP
+• Your own glass on the big button, other sizes right below
+• Undo a mistake at once, or fix past days later
+• See your pace: are you ahead or behind?
 
-REMINDERS THAT FIT YOUR DAY
-• Choose when your day starts and ends, and reminders stay inside that window
-• Automatic interval based on your goal, or pick every 30, 60, 90 or 120 minutes
-• Reminders stop for the day once you reach your goal
-• Skips a reminder if you just had a drink
-• Log your drink or snooze for 15 minutes straight from the notification, no need to open the app
-• Reminders keep working after a restart or an app update
+A GOAL THAT FITS YOUR DAY
+• Work out your goal from your weight and how active you are
+• Something came up? Raise the goal for today only
+With Bob Plus the goal also goes up by itself:
+• Weekly plan: put your regular activities such as gym, walks or swimming on their days, with a reminder before and after
+• Weather: more on hot days in the city you pick
+• Steps: long walks count as well
 
-LOG WATER IN ONE TAP
-• One-tap add with your favourite glass size (150, 200, 250, 330, 500 ml or any size you type)
-• Quick amounts and a custom amount
-• Undo a mistake instantly, swipe to delete entries
-• Today's log with the time of every drink
+REMINDERS WITH A SENSE OF HUMOUR
+• More than 60 funny reminders, or plain ones if you prefer
+• Only while you are awake, and quiet once you reach your goal
+• Log or snooze for 15 minutes from the notification
+• Pause them for a meeting or a film
 
-TRACK YOUR PROGRESS
-• Last 7 days chart with your goal line
-• Current streak and best streak
-• Daily average and how many days you hit your goal
+WEEKLY AND MONTHLY ANALYSIS
+• When do you drink, and which days fall behind?
+• AI reads your log and suggests changes you can apply with one tap
+• It builds an hour-by-hour water plan around your day
+• It estimates how much your glass holds from a photo
 
-BOB, YOUR HYDRATION BUDDY
-• A friendly water drop with moods: happy, sleepy, surprised, in love and more
-• Funny reminder messages that make drinking water a little less boring
-• Tap Bob for a new tip
+TURN ON WHAT YOU NEED
+• Step counter: daily steps, distance and a goal
+• Movement break: a two-minute illustrated stretch
+• Eye break: the 20-20-20 rule
+• Breathing exercise, weight log, vitamin list and intermittent fasting timer (water is always fine)
+Whatever you don't use stays off and out of your way.
 
-MADE TO FEEL GOOD
-• Smooth animated water that rises as you drink
-• Light and dark themes
-• Available in English and Turkish
-• No account and no sign-up. Your drink log stays on your device.
+ALWAYS AT HAND
+• A home screen widget that logs a glass in one tap
+• Light and dark themes, ml and fl oz
+• English and Turkish, and you can pick the language in the settings
+• Export your log as CSV
+• No account needed
 
-The app is free and supported by a small banner ad.
+IN THE FREE VERSION
+Logging, reminders, charts, the step counter, movement breaks and eye breaks have no limits. Every month you can try each AI feature once: one weekly analysis, one water plan, one glass measured. The basics of breathing, weight, vitamins and intermittent fasting are included too.
 
-Please note: the daily amount is a general estimate and not medical advice. Your needs may vary with health, climate and activity. If you have a medical condition, talk to your doctor.
+BOB PLUS (OPTIONAL SUBSCRIPTION)
+• AI analysis for every week and month, water plan and measuring by photo
+• A goal that follows your weekly plan, the weather and your steps
+• Everything in breathing, weight, vitamins and intermittent fasting
+• No ads
+The subscription renews automatically and can be cancelled in Google Play at any time.
 
-Stay hydrated. Bob believes in you!
+The app is free and supported by a small banner ad. Your log stays on your phone. If you use the AI, a summary of your water log, the activities in your weekly plan, the photo you choose and any wishes you type are sent to be processed; your daily step count is added if the step counter is on. The app asks first and never sends your name. If you let the weather raise your goal, you pick your city yourself; the app never asks for your location.
+
+Please note: the daily amount and the water added for activities are general estimates and not medical advice. If you are pregnant or breastfeeding, or have a heart, kidney or liver condition, ask your doctor how much to drink.

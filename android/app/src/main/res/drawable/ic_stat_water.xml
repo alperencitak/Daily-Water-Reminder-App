@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Monochrome status bar icon (water drop). -->
+<!-- Monochrome status bar icon: a glass of water. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
+        android:fillType="evenOdd"
         android:fillColor="#FFFFFFFF"
-        android:pathData="M12,2.5C12,2.5 5,10.2 5,15a7,7 0,0 0,14 0C19,10.2 12,2.5 12,2.5zM9.2,15.4c0.3,1.6 1.6,2.8 3.2,3l-0.2,1.5c-2.3,-0.3 -4.1,-2 -4.5,-4.2z" />
+        android:pathData="M4.6,2.5H19.4C20,2.5 20.5,3 20.4,3.6L18.6,19.4C18.4,20.9 17.2,22 15.7,22H8.3C6.8,22 5.6,20.9 5.4,19.4L3.6,3.6C3.5,3 4,2.5 4.6,2.5ZM5.7,4.4L6.35,10C8.4,8.9 10.2,9 12,9.9C13.9,10.8 15.7,10.9 17.6,10L18.3,4.4Z" />
 </vector>
